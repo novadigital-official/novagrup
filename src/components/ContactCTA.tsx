@@ -118,25 +118,26 @@ export default function ContactCTA() {
     }
     setFormState("sending");
 
+    // Open WhatsApp synchronously on user gesture so iOS Safari never blocks it
+    if (corpData.corpWhatsAppConsent) {
+      const waText = encodeURIComponent(
+        `🏛️ *NOVA GLOBAL — KURUMSAL OPERASYON VE HİZMET TALEBİ*\n\n` +
+        `👤 *Yetkili:* ${corpData.name}\n` +
+        `🏨 *İşletme / Otel / Tesis:* ${corpData.hotelName}\n` +
+        `📞 *İletişim Tel:* ${corpData.phone}\n` +
+        `🏢 *Talep Edilen Hizmet Alanı:* ${corpData.department}\n` +
+        (corpData.message ? `📝 *Talep / Operasyon Notu:* ${corpData.message}\n` : "") +
+        `\n_novaorganizasyon7.com.tr kurumsal operasyon masası üzerinden iletildi._`
+      );
+      window.open(`https://wa.me/905070871789?text=${waText}`, "_blank");
+    }
+
     try {
       await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: "corporate", ...corpData }),
       });
-
-      if (corpData.corpWhatsAppConsent) {
-        const waText = encodeURIComponent(
-          `🏛️ *NOVA GLOBAL — KURUMSAL OPERASYON VE HİZMET TALEBİ*\n\n` +
-          `👤 *Yetkili:* ${corpData.name}\n` +
-          `🏨 *İşletme / Otel / Tesis:* ${corpData.hotelName}\n` +
-          `📞 *İletişim Tel:* ${corpData.phone}\n` +
-          `🏢 *Talep Edilen Hizmet Alanı:* ${corpData.department}\n` +
-          (corpData.message ? `📝 *Talep / Operasyon Notu:* ${corpData.message}\n` : "") +
-          `\n_novaorganizasyon7.com.tr kurumsal operasyon masası üzerinden iletildi._`
-        );
-        window.open(`https://wa.me/905070871789?text=${waText}`, "_blank");
-      }
 
       setFormState("sent");
       setTimeout(() => {
@@ -165,26 +166,27 @@ export default function ContactCTA() {
     }
     setFormState("sending");
 
+    // Open WhatsApp synchronously on user gesture so iOS Safari never blocks it
+    if (candidateData.candWhatsAppConsent) {
+      const waText = encodeURIComponent(
+        `👷 *NOVA GLOBAL — KADRO İSTİHDAM VE İŞ BAŞVURUSU*\n\n` +
+        `👤 *Aday Adı Soyadı:* ${candidateData.name}\n` +
+        `📞 *İletişim Tel:* ${candidateData.phone}\n` +
+        `📍 *İkamet İlçesi:* ${candidateData.district}\n` +
+        `🏢 *Çalışmak İstenen Alan:* ${candidateData.department}\n` +
+        `⏱️ *İşe Başlama Durumu:* ${candidateData.availability}\n` +
+        (candidateData.notes ? `📝 *Deneyim / Not:* ${candidateData.notes}\n` : "") +
+        `\n_NOVA GLOBAL kendi bünyesinde SGK'lı istihdam değerlendirmesi için iletilmiştir._`
+      );
+      window.open(`https://wa.me/905070871789?text=${waText}`, "_blank");
+    }
+
     try {
       await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: "candidate", ...candidateData }),
       });
-
-      if (candidateData.candWhatsAppConsent) {
-        const waText = encodeURIComponent(
-          `👷 *NOVA GLOBAL — KADRO İSTİHDAM VE İŞ BAŞVURUSU*\n\n` +
-          `👤 *Aday Adı Soyadı:* ${candidateData.name}\n` +
-          `📞 *İletişim Tel:* ${candidateData.phone}\n` +
-          `📍 *İkamet İlçesi:* ${candidateData.district}\n` +
-          `🏢 *Çalışmak İstenen Alan:* ${candidateData.department}\n` +
-          `⏱️ *İşe Başlama Durumu:* ${candidateData.availability}\n` +
-          (candidateData.notes ? `📝 *Deneyim / Not:* ${candidateData.notes}\n` : "") +
-          `\n_NOVA GLOBAL kendi bünyesinde SGK'lı istihdam değerlendirmesi için iletilmiştir._`
-        );
-        window.open(`https://wa.me/905070871789?text=${waText}`, "_blank");
-      }
 
       setFormState("sent");
       setTimeout(() => {

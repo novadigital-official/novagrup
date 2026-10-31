@@ -1,4 +1,4 @@
-﻿export const siteConfig = {
+export const siteConfig = {
   domain: "novaorganizasyon7.com.tr",
   url: "https://novaorganizasyon7.com.tr",
   company: {
@@ -14,7 +14,7 @@
   },
   contact: {
     phone: "0507 087 17 89",
-    phoneIntl: "+90 505 410 48 00",
+    phoneIntl: "+90 507 087 17 89",
     phoneRaw: "905070871789",
     secondaryPhone: "0507 087 17 89",
     email: "iknovaofis@gmail.com",
