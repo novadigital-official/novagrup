@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
+
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || "G-8Q9GMZWFK6";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -10,9 +13,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NOVA GLOBAL | Antalya & Ege Otel Departman İşletimi, Kongre, Fuar & Etkinlik Saha Hizmetleri",
+  title: "NOVA GLOBAL | Uluslararası İşgücü Koordinasyonu, Sanayi, Maden & Otel Saha Süreç Danışmanlığı",
   description:
-    "Antalya (Belek, Kundu, Kemer, Alanya) ve Ege (Bodrum, Marmaris, Kuşadası, Didim) 5 yıldızlı resort otelleri için 4857 sayılı İş Kanunu kapsamında kurumsal alt işverenlik ve departman işletimi; ANFAŞ ve Türkiye genelinde kongre, fuar, konser etkinlik saha lojistiği ve dış kaynak (outsourcing) operasyonları.",
+    "Sanayi fabrikaları, maden işletmeleri ve 4-5 yıldızlı oteller için 6735 sayılı Kanun kapsamında uluslararası işgücü idari süreç koordinasyonu; 4857 sayılı İş Kanunu çerçevesinde entegre tesis destek, departman işletimi ve kurumsal saha danışmanlığı.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
     "nova global",
   ],
   authors: [{ name: "NOVA GLOBAL", url: "https://www.novaorganizasyon7.com.tr" }],
-  creator: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ",
+  creator: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ",
   metadataBase: new URL("https://www.novaorganizasyon7.com.tr"),
   alternates: {
     canonical: "https://www.novaorganizasyon7.com.tr",
@@ -91,8 +94,8 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": "https://www.novaorganizasyon7.com.tr/#organization",
-      name: "NOVA ORGANİZASYON",
-      legalName: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ",
+      name: "NOVA GLOBAL",
+      legalName: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ",
       url: "https://www.novaorganizasyon7.com.tr",
       logo: "https://www.novaorganizasyon7.com.tr/images/nova-emblem.jpg",
       telephone: "+905070871789",
@@ -100,7 +103,7 @@ const jsonLd = {
         "@type": "Organization",
         "@id": "https://novadigital.com.tr/#organization",
         name: "NOVA GLOBAL",
-        legalName: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ",
+        legalName: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ",
         url: "https://novadigital.com.tr"
       },
       contactPoint: {
@@ -161,6 +164,14 @@ const jsonLd = {
     },
     {
       "@type": "Service",
+      name: "Uluslararası İşgücü İdari Süreç ve Saha Koordinasyon Danışmanlığı",
+      description: "Sanayi fabrikaları, maden işletmeleri ve turizm tesisleri için 6735 sayılı Uluslararası İşgücü Kanunu kapsamında çalışma izni dosya hazırlığı, konsolosluk referans takibi ve saha uyum koordinasyonu.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Türkiye"],
+      serviceType: "İdari Süreç Koordinasyon ve Danışmanlık Hizmeti",
+    },
+    {
+      "@type": "Service",
       name: "Devlet Destekleri ve Teşvik Danışmanlığı",
       description: "SGK prim teşvikleri, KOSGEB hibe ve kredi başvuruları, Ticaret Bakanlığı ihracat destekleri ve fuar desteği dosya yönetimi. Resmi kurum süreçlerinin uçtan uca takibi.",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
@@ -182,6 +193,18 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="nova-ga4" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}', { page_path: window.location.pathname });
+          `}
+        </Script>
       </head>
       <body className={`${inter.variable} antialiased selection:bg-[#D4AF37] selection:text-[#2E0A11]`}>
         <LanguageProvider>{children}</LanguageProvider>

@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { dispatchLeadNotification } from '@/lib/leadMailer';
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { type = 'corporate', name, phone } = body;
 
-    // Validate base required fields
     if (!name || !phone) {
       return NextResponse.json(
         { error: 'Lütfen ad soyad ve telefon numaranızı girin.' },
@@ -13,20 +13,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-
-
-    // Internal Candidate Application
     if (type === 'candidate') {
       const { district, department, availability, notes } = body;
-      console.log('👷 Yeni NOVA Bünyesi Kadro / İş Başvurusu:', {
-        type: 'INTERNAL_CANDIDATE_APPLICATION',
-        name,
-        phone,
-        district: district || 'Belirtilmedi',
-        department: department || 'Genel Başvuru',
-        availability: availability || 'Hemen',
-        notes: notes || '',
-        timestamp: new Date().toISOString(),
+      await dispatchLeadNotification({
+        site: 'novaorganizasyon7.com.tr',
+        subject: `[NOVA ADAY BAŞVURUSU] ${name} - ${department || 'Genel'} (${phone})`,
+        fields: {
+          'Başvuru Tipi': 'Kadro / İş Başvurusu',
+          'Ad Soyad': name,
+          'Telefon': phone,
+          'İlçe': district || 'Belirtilmedi',
+          'Departman': department || 'Genel Başvuru',
+          'Müsaitlik': availability || 'Hemen',
+          'Not': notes || '-'
+        }
       });
 
       return NextResponse.json(
@@ -38,19 +38,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Corporate Proposal Request
     const { hotel, hotelName, email, department, message } = body;
     const resolvedHotel = hotel || hotelName || 'Belirtilmedi';
 
-    console.log('🏛️ Yeni Kurumsal Teklif Talebi:', {
-      type: 'CORPORATE_PROPOSAL',
-      name,
-      hotel: resolvedHotel,
-      phone,
-      email: email || 'Belirtilmedi',
-      department: department || 'Tüm Departmanlar',
-      message: message || '',
-      timestamp: new Date().toISOString(),
+    await dispatchLeadNotification({
+      site: 'novaorganizasyon7.com.tr',
+      subject: `🔥 [NOVA KURUMSAL TEKLİF] ${resolvedHotel} - ${name} (${phone})`,
+      fields: {
+        'Talep Tipi': 'Kurumsal İşveren / Tesis Teklif Talebi',
+        'İşletme / Tesis / Fabrika': resolvedHotel,
+        'Yetkili Ad Soyad': name,
+        'Telefon': phone,
+        'E-Posta': email || 'Belirtilmedi',
+        'Hizmet Alanı': department || 'Tüm Operasyon Alanları',
+        'Kapsam / Not': message || '-'
+      }
     });
 
     return NextResponse.json(

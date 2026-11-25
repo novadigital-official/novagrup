@@ -52,7 +52,7 @@ export default function ContactCTA() {
     name: "",
     hotelName: "",
     phone: "",
-    department: "Tüm Operasyon Alanları (Entegre Tesis İşletimi)",
+    department: "Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)",
     message: "",
     corpKvkkConsent: true,
     corpWhatsAppConsent: true,
@@ -132,6 +132,12 @@ export default function ContactCTA() {
       window.open(`https://wa.me/905070871789?text=${waText}`, "_blank");
     }
 
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", "generate_lead", {
+      event_category: "Corporate_B2B",
+      department: corpData.department,
+    });
+
     try {
       await fetch("/api/contact", {
         method: "POST",
@@ -146,7 +152,7 @@ export default function ContactCTA() {
           name: "",
           hotelName: "",
           phone: "",
-          department: "Tüm Operasyon Alanları (Entegre Tesis İşletimi)",
+          department: "Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)",
           message: "",
           corpKvkkConsent: true,
           corpWhatsAppConsent: true,
@@ -180,6 +186,12 @@ export default function ContactCTA() {
       );
       window.open(`https://wa.me/905070871789?text=${waText}`, "_blank");
     }
+
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", "generate_lead", {
+      event_category: "Corporate_B2B",
+      department: corpData.department,
+    });
 
     try {
       await fetch("/api/contact", {
@@ -479,6 +491,7 @@ export default function ContactCTA() {
                           onChange={handleCorpChange}
                           className="w-full pl-9 pr-3 py-2 bg-brand-dark border border-white/15 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:border-gold transition-all cursor-pointer"
                         >
+                          <option value="Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)">Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)</option>
                           <option value="Tüm Operasyon Alanları (Entegre Tesis İşletimi)">Tüm Operasyon Alanları (Entegre Tesis İşletimi)</option>
                           <option value="Kat Hizmetleri & Housekeeping Operasyonu">Kat Hizmetleri & Housekeeping Operasyonu</option>
                           <option value="Restoran & Ziyafet Servis Operasyonu">Restoran & Ziyafet Servis Operasyonu</option>

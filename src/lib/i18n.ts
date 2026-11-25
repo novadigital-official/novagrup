@@ -14,15 +14,15 @@ export const content = {
       mobileCta: "Teklif Alın",
     },
     hero: {
-      badge: "Kurumsal Tesis Operasyon Çözümleri",
-      headlinePart1: "Otel, Tesis ve Kurumsal İşletmeler İçin ",
-      headlineGold: "Departman İşletim ve ",
-      headlinePart2: "Hizmet Alım Çözümleri.",
+      badge: "Sanayi, Maden & Turizm Kurumsal Süreç Çözümleri",
+      headlinePart1: "Sanayi, Maden ve Otel İşletmeleri İçin ",
+      headlineGold: "Uluslararası İşgücü & ",
+      headlinePart2: "Entegre Saha Koordinasyonu.",
       subheadline:
-        "Otel ve kurumsal tesisler için tanımlı kapsamda departman işletimi ve götürü bedelli operasyon hizmetleri.",
-      badge1: "Kendi SGK'lı Kadromuz",
-      badge2: "Götürü Bedelli Sözleşme",
-      badge3: "Saha Amiri Koordinasyonu",
+        "Fabrikalar, maden ocakları ve turizm tesisleri için 6735 sayılı Kanun kapsamında uluslararası işgücü idari süreç danışmanlığı ve 4857 m.2 çerçevesinde entegre tesis destek çözümleri.",
+      badge1: "6735 Yasal Süreç Uyumu",
+      badge2: "0$ İşveren Uçak Maliyeti",
+      badge3: "Saha & İdari Koordinasyon",
       primaryCta: "Hizmet Teklifi İsteyin",
       secondaryCta: "Hizmetlerimizi İnceleyin",
       photo1Tag: "Housekeeping",
@@ -58,6 +58,18 @@ export const content = {
       ctaCard: "Teklif Alın",
       cardBadge: "Götürü Bedel",
       departments: [
+        {
+          tag: "Uluslararası İşgücü",
+          title: "Yabancı İşgücü İdari Süreç & Saha Koordinasyonu",
+          description:
+            "Fabrika, plastik/ambalaj tesisleri, maden işletmeleri ve oteller için Nepal, Sri Lanka, Pakistan ve Türkmenistan kaynaklı aday ön eleme, canlı mülakat ve çalışma izni süreç danışmanlığı.",
+          features: [
+            "6735 Sayılı Kanun Kapsamında Doğrudan İşveren SGK Tescili",
+            "İşverene 0 USD Uçak Bileti & Sıfır Ön Ödeme Avantajı",
+            "Ön Onaylı CV & Canlı Görüntülü Mülakat Organizasyonu",
+            "60 Gün Saha Uyum ve Koordinasyon Takibi",
+          ],
+        },
         {
           tag: "Housekeeping",
           title: "Kat Hizmetleri & Housekeeping",
@@ -296,7 +308,7 @@ export const content = {
       phonePlaceholder: "Telefon Numaranız (05XX...)",
       emailPlaceholder: "Kurumsal E-Posta Adresiniz",
       deptPlaceholder: "İhtiyaç Duyulan Hizmet Alanı",
-      deptOption1: "Tüm Operasyon Alanları (Entegre Tesis İşletimi)",
+      deptOption1: "Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)",
       deptOption2: "Kat Hizmetleri & Housekeeping Operasyonu",
       deptOption3: "Restoran & Ziyafet Servis Operasyonu",
       deptOption4: "Bulaşıkhane & Mutfak Sanitasyon Operasyonu",
@@ -313,7 +325,7 @@ export const content = {
     },
     footer: {
       description:
-        "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, 4857 sayılı İş Kanunu çerçevesinde tesis, bina ve işletmelere tanımlı kapsamda ve götürü bedel karşılığı anahtar teslim departman işletimi ve hizmet alım çözümleri sunan bir hizmet taahhüt firmasıdır.",
+        "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ, sanayi tesisleri, maden işletmeleri ve otellere 6735 sayılı Kanun kapsamında uluslararası işgücü idari süreç danışmanlığı ve 4857 sayılı İş Kanunu çerçevesinde entegre tesis destek çözümleri sunar.",
       col1Title: "Hizmetlerimiz",
       col1Link1: "Kat Hizmetleri & Housekeeping",
       col1Link2: "Restoran & Ziyafet Servisi",
@@ -336,7 +348,7 @@ export const content = {
       col3Link3: "Tel: 0507 087 17 89",
       col3Link4: "iknovaofis@gmail.com",
       col3Link5: "Instagram: @novaofisss",
-      copyright: "© 2026 NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ. Tüm hakları saklıdır.",
+      copyright: "© 2026 NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ. Tüm hakları saklıdır.",
       tagline: "Kurumsal Tesis Departman İşletimi & Hizmet Alım Çözümleri",
     },
     whatsapp: {
@@ -401,6 +413,18 @@ export const content = {
       ctaCard: "Request Quote",
       cardBadge: "Lump-Sum",
       departments: [
+        {
+          tag: "International Workforce",
+          title: "International Workforce Administrative & Field Coordination",
+          description:
+            "Candidate pre-screening, live video interviews, and work permit filing coordination from Nepal, Sri Lanka, Pakistan, and Turkmenistan for factories, mines, and hotels.",
+          features: [
+            "Direct Employer Payroll Registration under Law No. 6735",
+            "0 USD Employer Flight Cost & Zero Upfront Fee",
+            "Pre-Vetted CVs & Live Video Interview Scheduling",
+            "60-Day Onboarding & Replacement Coordination",
+          ],
+        },
         {
           tag: "Housekeeping",
           title: "Housekeeping & Public Areas",
@@ -639,7 +663,7 @@ export const content = {
       phonePlaceholder: "Phone Number (+90...)",
       emailPlaceholder: "Corporate Email Address",
       deptPlaceholder: "Required Service Sector",
-      deptOption1: "All Operational Areas (Turnkey Management)",
+      deptOption1: "International Workforce Coordination (Industrial / Mining / Hotel)",
       deptOption2: "Housekeeping & Public Areas Operations",
       deptOption3: "Restaurant & Banquet Service Operations",
       deptOption4: "Stewarding & Kitchen Sanitation Operations",
