@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ChevronRight, Globe } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,10 +14,9 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -29,141 +28,146 @@ export default function Navbar() {
     { label: t.nav.contact, href: "#iletisim" },
   ];
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     setIsMobileMenuOpen(false);
     scrollToSection(e, href);
   };
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         isScrolled
-          ? "bg-brand-deeper/95 backdrop-blur-xl shadow-xl shadow-black/30 border-b border-gold/15"
-          : "bg-gradient-to-b from-brand-deeper/90 via-brand-deeper/50 to-transparent"
+          ? "bg-brand-deeper/95 backdrop-blur-md border-b border-white/[0.08]"
+          : "bg-brand-deeper/80 backdrop-blur-sm border-b border-white/[0.05]"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-18">
-          {/* Logo */}
-          <Link href="/#hero" onClick={(e) => handleNavClick(e, "/#hero")} className="flex items-center gap-3.5 group">
-            <div className="relative w-12 sm:w-14 h-12 sm:h-14 rounded-xl overflow-hidden shadow-lg shadow-black/50 border-2 border-gold/60 bg-white flex items-center justify-center group-hover:border-gold group-hover:shadow-gold/30 transition-all duration-300">
+        <div className="flex items-center justify-between h-16 sm:h-[72px]">
+          {/* Brand Mark */}
+          <Link
+            href="/#hero"
+            onClick={(e) => handleNavClick(e, "/#hero")}
+            className="flex items-center gap-3 group"
+          >
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg overflow-hidden border border-gold/40 bg-white flex items-center justify-center shrink-0">
               <Image
                 src="/images/nova-emblem.jpg"
-                alt="NOVA Grup Logo"
-                width={56}
-                height={56}
-                className="object-contain w-full h-full scale-135 group-hover:scale-145 transition-transform duration-300"
+                alt="NOVA Global Logo"
+                width={44}
+                height={44}
+                className="object-contain w-full h-full scale-125"
                 priority
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-white font-black text-xl sm:text-2xl tracking-wider leading-none">
-                NOVA <span className="text-gold font-semibold text-sm">GLOBAL</span>
+              <span className="text-white font-semibold text-base sm:text-lg tracking-[0.06em] leading-none">
+                NOVA{" "}
+                <span className="text-gold font-medium text-xs tracking-[0.14em]">
+                  GLOBAL
+                </span>
               </span>
-              <span className="text-gold/90 text-[10px] font-bold tracking-[0.2em] uppercase mt-0.5">
-                {language === "tr" ? "Turizm • İnşaat • Sanayi" : "Hospitality • Construction • Industry"}
+              <span className="text-white/50 text-[10px] font-medium tracking-[0.14em] uppercase mt-1">
+                {language === "tr"
+                  ? "Turizm • İnşaat • Sanayi"
+                  : "Hospitality • Construction • Industry"}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-1"
+          >
             {navLinks.map((link) => (
               <Link
                 key={link.href + link.label}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="relative px-3.5 py-2 text-sm font-medium transition-all duration-300 group cursor-pointer flex items-center gap-1.5 text-white/80 hover:text-white"
+                className="px-3.5 py-2 text-[13px] font-medium text-white/75 hover:text-white transition-colors cursor-pointer"
               >
-                <span>{link.label}</span>
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent group-hover:w-3/4 transition-all duration-300" />
+                {link.label}
               </Link>
             ))}
 
-            {/* Language Switcher Toggle */}
             <button
               type="button"
               onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
-              className="flex items-center gap-1.5 ml-2 mr-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white transition-all duration-200 cursor-pointer"
-              aria-label={language === "tr" ? "Switch to English" : "Türkçe Diline Geç"}
+              className="flex items-center gap-1.5 ml-2 mr-3 px-2.5 py-1.5 rounded-md border border-white/15 hover:border-white/30 text-xs font-medium text-white/80 hover:text-white transition-colors cursor-pointer"
+              aria-label={
+                language === "tr" ? "Switch to English" : "Türkçe Diline Geç"
+              }
             >
               <Globe size={13} className="text-gold" />
               <span>{language === "tr" ? "EN" : "TR"}</span>
             </button>
 
-            {/* CTA Button */}
-            <div className="flex items-center">
-              <Link
-                href="#iletisim"
-                onClick={(e) => handleNavClick(e, "#iletisim")}
-                className="px-5 py-2.5 bg-gradient-to-r from-gold to-gold-light text-brand-deeper font-bold text-sm rounded-lg hover:shadow-lg hover:shadow-gold/25 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-              >
-                {t.nav.ctaButton}
-              </Link>
-            </div>
-          </div>
+            <Link
+              href="#iletisim"
+              onClick={(e) => handleNavClick(e, "#iletisim")}
+              className="px-4 py-2 bg-gold hover:bg-gold-light text-brand-deeper font-semibold text-[13px] rounded-lg transition-colors cursor-pointer"
+            >
+              {t.nav.ctaButton}
+            </Link>
+          </nav>
 
-          {/* Mobile Actions: Language & Hamburger */}
+          {/* Mobile Controls */}
           <div className="flex md:hidden items-center gap-2">
-            {/* Mobile Language Switcher */}
             <button
               type="button"
               onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-xs font-bold text-white"
-              aria-label={language === "tr" ? "Switch to English" : "Türkçe Diline Geç"}
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-white/15 text-xs font-medium text-white/85"
+              aria-label={
+                language === "tr" ? "Switch to English" : "Türkçe Diline Geç"
+              }
             >
-              <Globe size={11} className="text-gold" />
+              <Globe size={12} className="text-gold" />
               <span>{language === "tr" ? "EN" : "TR"}</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="relative w-10 h-10 flex items-center justify-center text-white/90 hover:text-white transition-colors"
+              className="w-10 h-10 flex items-center justify-center text-white/85 hover:text-white transition-colors"
               aria-label="Menüyü aç/kapat"
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden bg-brand-deeper/98 backdrop-blur-2xl border-t border-gold/15 overflow-hidden"
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="md:hidden bg-brand-deeper border-t border-white/10 overflow-hidden"
           >
-            <nav aria-label="Mobile navigation" className="px-4 py-5 space-y-1">
-              {navLinks.map((link, index) => (
-                <motion.div
+            <nav aria-label="Mobile navigation" className="px-4 py-4 space-y-1">
+              {navLinks.map((link) => (
+                <Link
                   key={link.href + link.label}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.06 }}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-white/80 hover:text-white hover:bg-white/[0.04] rounded-lg transition-colors cursor-pointer"
                 >
-                  <Link
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="flex items-center justify-between px-4 py-2.5 text-white/85 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-200 cursor-pointer"
-                  >
-                    <span className="font-medium">{link.label}</span>
-                    <ChevronRight size={16} className="text-gold/60" />
-                  </Link>
-                </motion.div>
+                  <span>{link.label}</span>
+                  <ChevronRight size={15} className="text-gold/70" />
+                </Link>
               ))}
 
               <div className="pt-3">
                 <Link
                   href="#iletisim"
                   onClick={(e) => handleNavClick(e, "#iletisim")}
-                  className="block w-full text-center px-6 py-3 bg-gradient-to-r from-gold to-gold-light text-brand-deeper font-bold rounded-lg shadow-lg text-sm cursor-pointer"
+                  className="block w-full text-center px-5 py-2.5 bg-gold hover:bg-gold-light text-brand-deeper font-semibold rounded-lg text-sm transition-colors cursor-pointer"
                 >
                   {t.nav.mobileCta}
                 </Link>
@@ -172,6 +176,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 }

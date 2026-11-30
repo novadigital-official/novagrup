@@ -1,36 +1,35 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* === NOVA Brand Colors (from logo: Deep Burgundy/Wine) === */
-  --color-burgundy: #6B1525;
-  --color-burgundy-light: #8A1E32;
-  --color-burgundy-dark: #4A0F1A;
-  --color-burgundy-deeper: #2E0A11;
-  
-  /* Accent: Warm Gold (pairs perfectly with burgundy) */
-  --color-gold: #D4AF37;
-  --color-gold-light: #E8C84A;
-  --color-gold-dark: #B8952E;
-  
+  /* === NOVA Brand Colors (Refined Matte Oxblood & Champagne Gold) === */
+  --color-burgundy: #5C1321;
+  --color-burgundy-light: #761A2B;
+  --color-burgundy-dark: #3B0B15;
+  --color-burgundy-deeper: #23070D;
+
+  /* Accent: Restrained Champagne Gold */
+  --color-gold: #C9A557;
+  --color-gold-light: #D8BA74;
+  --color-gold-dark: #A8843B;
+
   /* Neutrals */
-  --color-cream: #FBF8F4;
-  --color-warm-gray: #F5F0EB;
+  --color-cream: #FAF8F5;
+  --color-warm-gray: #F2EEE8;
   --color-background: #ffffff;
-  --color-foreground: #1a1a1a;
+  --color-foreground: #171516;
   --font-sans: var(--font-inter);
 
   /* Semantic Brand Colors */
-  --color-brand-darkest: #1E050B;
-  --color-brand-deeper: #2E0A11;
-  --color-brand-dark: #4A0F1A;
-  --color-brand-base: #6B1525;
-  --color-brand-light: #8A1E32;
-  --color-gold-bright: #F5D769;
+  --color-brand-darkest: #170408;
+  --color-brand-deeper: #23070D;
+  --color-brand-dark: #340A13;
+  --color-brand-base: #5C1321;
+  --color-brand-light: #761A2B;
+  --color-gold-bright: #DFC381;
   --color-surface-warm: #FAF8F5;
-  --color-surface-cream: #FBF8F4;
+  --color-surface-cream: #FAF8F5;
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
@@ -41,89 +40,27 @@ body {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #4A0F1A;
+  background: #23070D;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4AF37;
-  border-radius: 4px;
+  background: #C9A557;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #E8C84A;
+  background: #D8BA74;
 }
 
-/* Gold text gradient utility */
-.text-gradient-gold {
-  background: linear-gradient(135deg, #D4AF37 0%, #F5D769 50%, #D4AF37 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Burgundy text gradient */
-.text-gradient-burgundy {
-  background: linear-gradient(135deg, #6B1525 0%, #8A1E32 50%, #6B1525 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Mesh gradient background for hero (burgundy theme) */
+/* Subtle matte architectural backdrop for dark sections */
 .hero-mesh {
-  background: 
-    radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(107, 21, 37, 0.4) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(212, 175, 55, 0.04) 0%, transparent 50%),
-    linear-gradient(180deg, #2E0A11 0%, #4A0F1A 30%, #6B1525 70%, #4A0F1A 100%);
-}
-
-/* Animated gold shimmer */
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-.gold-shimmer {
-  background: linear-gradient(
-    90deg,
-    #D4AF37 0%,
-    #F5D769 25%,
-    #D4AF37 50%,
-    #F5D769 75%,
-    #D4AF37 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 4s linear infinite;
-}
-
-/* Floating animation for WhatsApp button */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-/* Subtle pulse for stats */
-@keyframes subtle-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
-
-.animate-subtle-pulse {
-  animation: subtle-pulse 3s ease-in-out infinite;
+  background: linear-gradient(160deg, #1E050A 0%, #2B0911 52%, #21060C 100%);
 }

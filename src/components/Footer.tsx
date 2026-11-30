@@ -171,7 +171,7 @@ export default function Footer() {
         {/* NOVA GRUP Çözüm Ekosistemi & İştirak Portalları Bar */}
         <div className="py-3.5 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-gold/90 font-semibold tracking-wider uppercase text-[11px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
             <span>{language === "tr" ? "NOVA GRUP Çözüm Ekosistemi:" : "NOVA GROUP Solution Ecosystem:"}</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-white/70">

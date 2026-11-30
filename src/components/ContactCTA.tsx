@@ -243,188 +243,158 @@ export default function ContactCTA() {
   };
 
   return (
-    <section id="iletisim" className="scroll-mt-20 relative py-5 sm:py-6 bg-gradient-to-b from-brand-deeper via-brand-dark to-brand-darkest overflow-hidden text-white">
+    <section id="iletisim" className="scroll-mt-16 relative py-16 sm:py-24 bg-brand-deeper text-white">
       {/* Anchor for Candidate jump */}
       <div id="kadro-basvuru" className="absolute -top-20" />
 
-      {/* Subtle background grid & glowing accents */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(212,175,55,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.3) 1px, transparent 1px)`,
-            backgroundSize: "60px 60px",
-          }}
-        />
-        <div className="absolute top-0 right-1/4 w-[380px] h-[380px] bg-gold/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-1/4 w-[320px] h-[320px] bg-brand-light/20 rounded-full blur-3xl" />
-      </div>
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* LEFT COLUMN: Fast Info & Direct Contact Channels (5 Cols) */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-5 flex flex-col justify-between space-y-3"
-          >
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-gold/10 text-gold border border-gold/30 mb-1.5">
-                {activeTab === "corporate" ? (
-                  <>
-                    <Clock size={11} className="text-gold" />
-                    <span>{language === "tr" ? "Hızlı İletişim & Teklif" : "Direct Advisory & Proposal"}</span>
-                  </>
-                ) : (
-                  <>
-                    <Users size={11} className="text-gold" />
-                    <span>{language === "tr" ? "Kariyer & İşe Alım" : "Careers & Hiring"}</span>
-                  </>
-                )}
-              </span>
+              <div className="inline-flex items-center gap-3 mb-3">
+                <span className="h-px w-6 bg-gold" aria-hidden="true" />
+                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-gold">
+                  {activeTab === "corporate"
+                    ? (language === "tr" ? "Hızlı İletişim & Teklif" : "Direct Advisory & Proposal")
+                    : (language === "tr" ? "Kariyer & İşe Alım" : "Careers & Hiring")}
+                </span>
+              </div>
 
-              <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-white tracking-tight leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-[-0.025em] leading-[1.15]">
                 {activeTab === "corporate" ? (
                   language === "tr" ? (
                     <>
-                      Tesisiniz İçin <span className="text-gradient-gold">Hemen Teklif Alın</span>
+                      İşletmeniz İçin <span className="text-gold">Teklif Alın</span>
                     </>
                   ) : (
                     <>
-                      Request an <span className="text-gradient-gold">Operations Proposal</span>
+                      Request a <span className="text-gold">Proposal</span>
                     </>
                   )
                 ) : (
                   language === "tr" ? (
                     <>
-                      Kendi SGK&apos;lı <span className="text-gradient-gold">Kadromuza Katılın</span>
+                      Kadroya <span className="text-gold">Katılın</span>
                     </>
                   ) : (
                     <>
-                      Join Our <span className="text-gradient-gold">Direct Payroll Team</span>
+                      Join Our <span className="text-gold">Team</span>
                     </>
                   )
                 )}
               </h2>
 
-              <p className="mt-1.5 text-white/70 text-xs font-light leading-relaxed">
+              <p className="mt-3 text-white/65 text-sm leading-relaxed">
                 {activeTab === "corporate" ? (
                   language === "tr"
-                    ? "Otel ve kurumsal tesisler için tanımlı kapsamda departman işletimi sunuyoruz. Detayları iletin, en geç 24 saat içinde teklifimizi hazırlayalım."
-                    : "Defined-scope department management and facility operations. Submit your scope to receive a tailored proposal within 24 hours."
+                    ? "İhtiyacınızı kısaca iletin; en geç 24 saat içinde kapsamı ve bütçesi net yazılı teklifimizi sunalım."
+                    : "Share your requirements briefly and receive a clear written proposal within 24 hours."
                 ) : (
                   language === "tr"
-                    ? "Otel ve tesis departman operasyonlarımızda, NOVA GLOBAL bordrosunda tam SGK, servis ve yemek olanaklarıyla görev alacak çalışma arkadaşları arıyoruz."
-                    : "Join our dedicated operational teams across our partner facilities, directly employed under NOVA GLOBAL payroll with statutory benefits."
+                    ? "Otel, sanayi ve etkinlik operasyonlarımızda görev almak için bilgilerinizi bırakın."
+                    : "Apply to join our operational teams across partner hotels, industrial sites, and events."
                 )}
               </p>
             </div>
 
-            {/* Direct Contact Cards */}
-            <div className="space-y-2">
-              {/* WhatsApp Card */}
+            {/* Direct Contact Links */}
+            <div className="space-y-3 pt-2 border-t border-white/10">
+              {/* WhatsApp */}
               <a
                 href={siteConfig.social.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Saha Koordinasyon WhatsApp"
-                className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.04] backdrop-blur-xl border border-white/10 hover:border-gold/50 hover:bg-white/[0.08] transition-all duration-300 group shadow-md"
+                className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold/50 transition-colors group"
               >
-                <div className="w-9 h-9 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:scale-105 group-hover:bg-gold group-hover:text-brand-deeper transition-all duration-300 text-gold">
+                <div className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0 text-gold">
                   <MessageCircle size={17} />
                 </div>
                 <div>
-                  <p className="text-gold/80 text-[10px] font-bold uppercase tracking-wider">
+                  <p className="text-white/50 text-[11px] font-medium">
                     {activeTab === "corporate"
-                      ? (language === "tr" ? "Saha Koordinasyon WhatsApp" : "Field Coordination WhatsApp")
-                      : (language === "tr" ? "İK & Başvuru Danışma" : "HR & Recruitment WhatsApp")}
+                      ? (language === "tr" ? "WhatsApp Hızlı Hat" : "WhatsApp Direct Line")
+                      : (language === "tr" ? "İK & Başvuru Hattı" : "HR WhatsApp")}
                   </p>
-                  <p className="text-white font-black text-sm group-hover:text-gold transition-colors">
+                  <p className="text-white font-semibold text-sm group-hover:text-gold transition-colors">
                     0507 087 17 89
                   </p>
                 </div>
               </a>
 
-              {/* Email Card */}
+              {/* Email */}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
                 aria-label="Email"
-                className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.04] backdrop-blur-xl border border-white/10 hover:border-gold/50 hover:bg-white/[0.08] transition-all duration-300 group shadow-md"
+                className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold/50 transition-colors group"
               >
-                <div className="w-9 h-9 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:scale-105 group-hover:bg-gold group-hover:text-brand-deeper transition-all duration-300 text-gold">
+                <div className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0 text-gold">
                   <Mail size={17} />
                 </div>
                 <div>
-                  <p className="text-gold/80 text-[10px] font-bold uppercase tracking-wider">
+                  <p className="text-white/50 text-[11px] font-medium">
                     {activeTab === "corporate"
                       ? (language === "tr" ? "Kurumsal E-Posta" : "Corporate Email")
                       : (language === "tr" ? "İnsan Kaynakları" : "HR Email")}
                   </p>
-                  <p className="text-white font-black text-sm group-hover:text-gold transition-colors">
+                  <p className="text-white font-semibold text-sm group-hover:text-gold transition-colors">
                     iknovaofis@gmail.com
                   </p>
                 </div>
               </a>
 
-              {/* Instagram Card */}
+              {/* Instagram */}
               <a
                 href={siteConfig.social.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.04] backdrop-blur-xl border border-white/10 hover:border-gold/50 hover:bg-white/[0.08] transition-all duration-300 group shadow-md"
+                className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold/50 transition-colors group"
               >
-                <div className="w-9 h-9 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:scale-105 group-hover:bg-gold group-hover:text-brand-deeper transition-all duration-300 text-gold">
+                <div className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0 text-gold">
                   <InstagramIcon size={17} />
                 </div>
                 <div>
-                  <p className="text-gold/80 text-[10px] font-bold uppercase tracking-wider">
+                  <p className="text-white/50 text-[11px] font-medium">
                     {language === "tr" ? "Sosyal Medya" : "Social Media"}
                   </p>
-                  <p className="text-white font-black text-sm group-hover:text-gold transition-colors">
+                  <p className="text-white font-semibold text-sm group-hover:text-gold transition-colors">
                     @novaofisss
                   </p>
                 </div>
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          {/* RIGHT COLUMN: Dual Tab Segmented Card (7 Cols) */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="lg:col-span-7 flex flex-col justify-between"
-          >
-            <div className="bg-white/[0.04] backdrop-blur-2xl rounded-2xl p-3.5 sm:p-5 border border-white/15 shadow-xl relative h-full flex flex-col justify-between">
+          {/* RIGHT COLUMN: Dual Tab Form Card (7 Cols) */}
+          <div className="lg:col-span-7">
+            <div className="bg-brand-darkest/80 rounded-2xl p-5 sm:p-7 border border-white/10">
               
-              {/* Apple-style Segmented Tab Switcher with Clear Gap and Separation */}
-              <div className="grid grid-cols-2 gap-2 p-1 mb-3 rounded-xl bg-black/50 border border-white/15">
+              {/* Clean Segmented Tab Switcher */}
+              <div className="grid grid-cols-2 gap-1.5 p-1 mb-5 rounded-lg bg-black/35 border border-white/10">
                 <button
                   type="button"
                   onClick={() => setActiveTab("corporate")}
-                  className={`py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold text-center transition-all cursor-pointer ${
+                  className={`py-2 px-3 rounded-md text-xs sm:text-[13px] font-semibold text-center transition-colors cursor-pointer ${
                     activeTab === "corporate"
-                      ? "bg-gradient-to-r from-gold to-gold-light text-brand-deeper shadow-md"
-                      : "text-white/65 hover:text-white hover:bg-white/5"
+                      ? "bg-gold text-brand-deeper"
+                      : "text-white/65 hover:text-white"
                   }`}
                 >
-                  {language === "tr" ? "Kurumsal Hizmet Teklifi (B2B)" : "Corporate Proposal (B2B)"}
+                  {language === "tr" ? "Kurumsal Teklif" : "Corporate Proposal"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("candidate")}
-                  className={`py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold text-center transition-all cursor-pointer ${
+                  className={`py-2 px-3 rounded-md text-xs sm:text-[13px] font-semibold text-center transition-colors cursor-pointer ${
                     activeTab === "candidate"
-                      ? "bg-gradient-to-r from-gold to-gold-light text-brand-deeper shadow-md"
-                      : "text-white/65 hover:text-white hover:bg-white/5"
+                      ? "bg-gold text-brand-deeper"
+                      : "text-white/65 hover:text-white"
                   }`}
                 >
-                  {language === "tr" ? "Kadromuza Katılın (İş)" : "Join Our Payroll"}
+                  {language === "tr" ? "İş Başvurusu" : "Job Application"}
                 </button>
               </div>
 
@@ -584,7 +554,7 @@ export default function ContactCTA() {
                     <button
                       type="submit"
                       disabled={formState !== "idle"}
-                      className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold via-gold-bright to-gold text-brand-deeper font-extrabold text-xs sm:text-sm hover:shadow-xl hover:shadow-gold/30 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                      className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-gold hover:bg-gold-light text-brand-deeper font-semibold text-sm transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {formState === "idle" && (
                         <>
@@ -608,10 +578,10 @@ export default function ContactCTA() {
                   </form>
 
                   {/* Corporate Legal Notice */}
-                  <p className="mt-1.5 text-center text-[10px] text-white/40 leading-normal">
+                  <p className="mt-2 text-center text-[11px] text-white/45 leading-normal">
                     {language === "tr"
-                      ? "Operasyonlar NOVA GLOBAL’in kendi bordrolu kadrosu ve saha amirleriyle 4857 sayılı İş Kanunu kapsamında yürütülür."
-                      : "All operations are executed under independent service contracts with NOVA GLOBAL's direct payroll teams."}
+                      ? "Tüm süreçler 6735 ve 4857 sayılı kanunlar kapsamında %100 yazılı sözleşmeli ve faturalı yürütülür."
+                      : "All engagements are 100% contracted and invoiced under Laws No. 6735 and 4857."}
                   </p>
                 </div>
               )}
@@ -794,7 +764,7 @@ export default function ContactCTA() {
                     <button
                       type="submit"
                       disabled={formState !== "idle"}
-                      className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold via-gold-bright to-gold text-brand-deeper font-extrabold text-xs sm:text-sm hover:shadow-xl hover:shadow-gold/30 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                      className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-gold hover:bg-gold-light text-brand-deeper font-semibold text-sm transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {formState === "idle" && (
                         <>
@@ -825,7 +795,7 @@ export default function ContactCTA() {
               )}
 
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>
