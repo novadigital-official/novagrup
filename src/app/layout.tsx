@@ -174,7 +174,7 @@ const jsonLd = {
         },
         {
           "@type": "Question",
-          name: "2027 sezonu için otellere hangi sahne şovlarını ve canlı müzik gruplarını sunuyorsunuz?",
+          name: "Otellere hangi sahne şovlarını ve canlı müzik gruplarını sunuyorsunuz?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "Haftalık veya sezonluk periyotlarla uluslararası dans grupları (Latin, Samba, Etnik), akrobasi/LED/ateş ve sirk şovları, lobi duo-trio canlı müzik orkestraları, DJ + elektro keman performansları ve konsept gece partileri sunuyoruz.",
@@ -192,7 +192,7 @@ const jsonLd = {
     },
     {
       "@type": "Service",
-      name: "Otel Sahne Şovları, Dans Grupları ve Canlı Müzik Prodüksiyonu (2027 Sezonu)",
+      name: "Otel Sahne Şovları, Dans Grupları ve Canlı Müzik Prodüksiyonu",
       description:
         "Antalya ve Ege 5 yıldızlı resort otelleri için profesyonel uluslararası dans revüleri (Latin, Samba, Etnik), akrobasi/LED/ateş şovları, canlı müzik orkestraları (lobi duo-trio & after-show), DJ + elektro keman performansları ve konsept parti prodüksiyonları. (NACE 90.20.03)",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
@@ -212,7 +212,7 @@ const jsonLd = {
       "@type": "Service",
       name: "Otel Kat Hizmetleri, F&B Servis ve Entegre Tesis Destek Operasyonları",
       description:
-        "Antalya ve Ege Rivierası 5 yıldızlı otellerinde ve kurumsal tesislerde 4857 sayılı İş Kanunu m.2 kapsamında götürü bedelli kat hizmetleri, restoran/ziyafet servisi, mutfak hijyeni, depo/lojistik ve kongre/fuar saha operasyonları.",
+        "Antalya ve Ege Rivierası 5 yıldızlı otellerinde ve kurumsal tesislerde 4857 sayılı İş Kanunu m.2 kapsamında götürü bedelli kat hizmetleri, restoran/ziyafet servisi, depo/lojistik ve kongre/fuar saha operasyonları.",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Kundu", "Bodrum", "Marmaris", "Türkiye"],
       serviceType: "Entegre Tesis Destek ve Departman İşletimi",

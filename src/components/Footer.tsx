@@ -49,8 +49,8 @@ export default function Footer() {
       links: [
         { label: t.footer.col2Link1, href: "#neden-nova" },
         { label: t.footer.col2Link2, href: "#is-akisi" },
-        { label: t.footer.col2Link3, href: "#neden-nova" },
-        { label: t.footer.col2Link4, href: "#neden-nova" },
+        { label: t.footer.col2Link3, href: "#sss" },
+        { label: t.footer.col2Link4, href: "#iletisim" },
         { label: t.footer.col2Link5, href: "#kadro-basvuru" },
       ],
     },

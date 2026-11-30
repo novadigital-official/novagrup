@@ -70,8 +70,27 @@ export default function ContactCTA() {
     candWhatsAppConsent: true,
   });
 
-  // URL Hash Listener for smooth direct jumps
+  // URL Hash Listener & Service Card Pre-selection Listener
   useEffect(() => {
+    const serviceKeyToOption: Record<string, string> = {
+      international_workforce: "Uluslararası İşgücü Koordinasyonu (Otel / Sanayi / İnşaat)",
+      animation_concert: "Otel Sahne Şovları, Dans Grupları & Canlı Müzik",
+      housekeeping: "Kat Hizmetleri (Housekeeping)",
+      fb_service: "Restoran & Ziyafet Servisi",
+      warehouse_logistics: "Depo, Paketleme & Sevkiyat",
+      congress_events: "Kongre, Fuar & Etkinlik Yönetimi",
+      government_incentives: "Devlet Destekleri & Teşvik Danışmanlığı",
+    };
+
+    const handleServiceSelect = (evt: Event) => {
+      const key = (evt as CustomEvent<string>).detail;
+      const mapped = serviceKeyToOption[key];
+      if (mapped) {
+        setActiveTab("corporate");
+        setCorpData((prev) => ({ ...prev, department: mapped }));
+      }
+    };
+
     const handleHash = () => {
       const hash = window.location.hash;
       if (hash === "#kadro-basvuru" || hash === "#kariyer") {
@@ -82,7 +101,11 @@ export default function ContactCTA() {
     };
     handleHash();
     window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
+    window.addEventListener("nova-select-service", handleServiceSelect);
+    return () => {
+      window.removeEventListener("hashchange", handleHash);
+      window.removeEventListener("nova-select-service", handleServiceSelect);
+    };
   }, []);
 
   const handleCorpChange = (
@@ -492,16 +515,13 @@ export default function ContactCTA() {
                           className="w-full pl-9 pr-3 py-2 bg-brand-dark border border-white/15 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:border-gold transition-all cursor-pointer"
                         >
                           <option value="Uluslararası İşgücü Koordinasyonu (Otel / Sanayi / İnşaat)">Uluslararası İşgücü Koordinasyonu (Otel / Sanayi / İnşaat)</option>
-                          <option value="Tüm Operasyon Alanları (Entegre Tesis İşletimi)">Tüm Operasyon Alanları (Entegre Tesis İşletimi)</option>
-                          <option value="Kat Hizmetleri & Housekeeping Operasyonu">Kat Hizmetleri & Housekeeping Operasyonu</option>
-                          <option value="Restoran & Ziyafet Servis Operasyonu">Restoran & Ziyafet Servis Operasyonu</option>
-                          <option value="Bulaşıkhane & Mutfak Sanitasyon Operasyonu">Bulaşıkhane & Mutfak Sanitasyon Operasyonu</option>
-                          <option value="Otel Sahne Şovları, Dans Grupları & Canlı Müzik (2027)">Otel Sahne Şovları, Dans Grupları & Canlı Müzik (2027)</option>
-                          <option value="İnşaat, Tadilat & Tesis Bakım Hizmetleri">İnşaat, Tadilat & Tesis Bakım Hizmetleri</option>
-                          <option value="Depo, Paketleme & Sevkiyat Operasyonları">Depo, Paketleme & Sevkiyat Operasyonları</option>
-                          <option value="Kongre, Fuar & Etkinlik Saha Operasyonları">Kongre, Fuar & Etkinlik Saha Operasyonları</option>
-                          <option value="B2B Satış Geliştirme & İletişim Operasyonu">B2B Satış Geliştirme & İletişim Operasyonu</option>
+                          <option value="Otel Sahne Şovları, Dans Grupları & Canlı Müzik">Otel Sahne Şovları, Dans Grupları & Canlı Müzik</option>
+                          <option value="Kat Hizmetleri (Housekeeping)">Kat Hizmetleri (Housekeeping)</option>
+                          <option value="Restoran & Ziyafet Servisi">Restoran & Ziyafet Servisi</option>
+                          <option value="Depo, Paketleme & Sevkiyat">Depo, Paketleme & Sevkiyat</option>
+                          <option value="Kongre, Fuar & Etkinlik Yönetimi">Kongre, Fuar & Etkinlik Yönetimi</option>
                           <option value="Devlet Destekleri & Teşvik Danışmanlığı">Devlet Destekleri & Teşvik Danışmanlığı</option>
+                          <option value="Tüm Operasyon Alanları (Entegre Tesis Destek)">Tüm Operasyon Alanları (Entegre Tesis Destek)</option>
                         </select>
                       </div>
 
@@ -705,12 +725,11 @@ export default function ContactCTA() {
                           onChange={handleCandidateChange}
                           className="w-full pl-9 pr-3 py-2 bg-brand-dark border border-white/15 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:border-gold transition-all cursor-pointer"
                         >
-                          <option value="Kat Hizmetleri & Housekeeping Ekipleri">Kat Hizmetleri & Housekeeping Operasyonu</option>
-                          <option value="Restoran Servis & Ziyafet Ekipleri">Restoran & Ziyafet Servis Operasyonu</option>
-                          <option value="Bulaşıkhane & Mutfak Sanitasyon Ekipleri">Bulaşıkhane & Mutfak Sanitasyon Operasyonu</option>
-                          <option value="Animasyon, Sahne & Konser Ekipleri">Animasyon, Sahne Şovları & Konser Koordinasyonu</option>
-                          <option value="Tesis Tadilat, Boya & Bakım Ekipleri">İnşaat, Tadilat & Tesis Bakım Hizmetleri</option>
-                          <option value="Depo İçi Paketleme & Sevkiyat Ekipleri">Depo, Paketleme & Sevkiyat Operasyonları</option>
+                          <option value="Kat Hizmetleri & Housekeeping Ekipleri">Kat Hizmetleri (Housekeeping)</option>
+                          <option value="Restoran Servis & Ziyafet Ekipleri">Restoran & Ziyafet Servisi</option>
+                          <option value="Otel Sahne Şovları & Canlı Müzik Ekipleri">Otel Sahne Şovları & Canlı Müzik</option>
+                          <option value="Depo İçi Paketleme & Sevkiyat Ekipleri">Depo, Paketleme & Sevkiyat</option>
+                          <option value="Kongre & Fuar Saha Ekipleri">Kongre, Fuar & Etkinlik</option>
                           <option value="Genel Başvuru (Açık Pozisyonlar)">Genel Başvuru (En Uygun Açık Pozisyon)</option>
                         </select>
                       </div>
