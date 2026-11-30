@@ -131,11 +131,11 @@ export default function Hero() {
               {/* Photo Showcase Grid */}
               <div className="grid grid-cols-2 gap-2 p-2 rounded-2xl bg-gradient-to-br from-white/10 via-white/5 to-white/0 backdrop-blur-xl border border-white/15 shadow-xl shadow-black/40">
                 
-                {/* Photo 1: Housekeeping Maid */}
+                {/* Photo 1: International Workforce */}
                 <div className="relative h-28 sm:h-32 rounded-xl overflow-hidden group">
                   <Image
-                    src="/images/hotel-housekeeping.png"
-                    alt="NOVA Housekeeping"
+                    src="/images/international-workforce.jpg"
+                    alt="NOVA Uluslararası İşgücü (Otel ve Fabrika)"
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -150,11 +150,11 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Photo 2: F&B Waiter */}
+                {/* Photo 2: Construction & Contracting Crews */}
                 <div className="relative h-28 sm:h-32 rounded-xl overflow-hidden group">
                   <Image
-                    src="/images/hotel-waiter.png"
-                    alt="NOVA F&B Service"
+                    src="/images/construction-renovation.jpg"
+                    alt="NOVA Şantiye ve Taahhüt Kadroları"
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -169,11 +169,11 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Photo 3: Warehouse & Logistics */}
+                {/* Photo 3: Hotel Stage Shows & Live Music */}
                 <div className="relative h-28 sm:h-32 rounded-xl overflow-hidden group">
                   <Image
-                    src="/images/factory-operations.jpg"
-                    alt="NOVA Warehouse Operations"
+                    src="/images/hotel-animation-concert.jpg"
+                    alt="NOVA Otel Sahne Şovları ve Canlı Müzik"
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -187,11 +187,11 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Photo 4: Facility Renovation */}
+                {/* Photo 4: Integrated Facility Support */}
                 <div className="relative h-28 sm:h-32 rounded-xl overflow-hidden group">
                   <Image
-                    src="/images/construction-renovation.jpg"
-                    alt="NOVA Facility Care"
+                    src="/images/hotel-housekeeping.png"
+                    alt="NOVA Entegre Tesis Destek"
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

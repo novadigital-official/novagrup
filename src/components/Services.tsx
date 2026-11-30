@@ -5,43 +5,58 @@ import {
   BedDouble,
   UtensilsCrossed,
   Sparkles,
-  Award,
-  Wrench,
+  Music,
   Factory,
   Headphones,
   Users,
   Landmark,
+  Globe,
   Hotel,
-  Check,
   ArrowRight,
+  type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/lib/LanguageContext";
 import { scrollToSection } from "@/lib/scroll";
 
-const departmentImages = [
-  "/images/hotel-housekeeping.png",
-  "/images/hotel-waiter.png",
-  "/images/hotel-steward.jpg",
-  "/images/hotel-animation-concert.jpg",
-  "/images/construction-renovation.jpg",
-  "/images/factory-operations.jpg",
-  "/images/hotel-event.png",
-  "/images/call-center-lead.jpg",
-  "/images/grant-incentive-consulting.jpg",
-];
-
-const departmentIcons = [
-  BedDouble,
-  UtensilsCrossed,
-  Sparkles,
-  Award,
-  Wrench,
-  Factory,
-  Headphones,
-  Users,
-  Landmark,
-];
+const departmentMedia: Record<string, { image: string; icon: LucideIcon }> = {
+  international_workforce: {
+    image: "/images/international-workforce.jpg",
+    icon: Globe,
+  },
+  housekeeping: {
+    image: "/images/hotel-housekeeping.png",
+    icon: BedDouble,
+  },
+  fb_service: {
+    image: "/images/hotel-waiter.png",
+    icon: UtensilsCrossed,
+  },
+  kitchen_hygiene: {
+    image: "/images/hotel-steward.jpg",
+    icon: Sparkles,
+  },
+  animation_concert: {
+    image: "/images/hotel-animation-concert.jpg",
+    icon: Music,
+  },
+  warehouse_logistics: {
+    image: "/images/factory-operations.jpg",
+    icon: Factory,
+  },
+  congress_events: {
+    image: "/images/hotel-event.png",
+    icon: Users,
+  },
+  b2b_sales: {
+    image: "/images/call-center-lead.jpg",
+    icon: Headphones,
+  },
+  government_incentives: {
+    image: "/images/grant-incentive-consulting.jpg",
+    icon: Landmark,
+  },
+};
 
 export default function Services() {
   const { t } = useLanguage();
@@ -73,12 +88,13 @@ export default function Services() {
         {/* Department Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {t.services.departments.map((dept, index) => {
-            const Icon = departmentIcons[index] || Hotel;
-            const imageSrc = departmentImages[index] || "/images/hotel-housekeeping.png";
+            const media = departmentMedia[dept.key];
+            const Icon = media?.icon || Hotel;
+            const imageSrc = media?.image || "/images/hotel-housekeeping.png";
 
             return (
               <motion.div
-                key={dept.title}
+                key={dept.key}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
@@ -109,7 +125,7 @@ export default function Services() {
                       {dept.title}
                     </h3>
                     
-                    <p className="text-black/60 text-xs leading-relaxed mt-1 font-normal line-clamp-2">
+                    <p className="text-black/60 text-xs leading-relaxed mt-1 font-normal line-clamp-5">
                       {dept.description}
                     </p>
                   </div>

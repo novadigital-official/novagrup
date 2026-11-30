@@ -13,9 +13,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NOVA GLOBAL | Uluslararası İşgücü Koordinasyonu, Sanayi, Maden & Otel Saha Süreç Danışmanlığı",
+  title: "NOVA GLOBAL | Otel, Sanayi ve İnşaat Projeleri İçin Uluslararası İşgücü & Sahne Prodüksiyon Çözümleri",
   description:
-    "Sanayi fabrikaları, maden işletmeleri ve 4-5 yıldızlı oteller için 6735 sayılı Kanun kapsamında uluslararası işgücü idari süreç koordinasyonu; 4857 sayılı İş Kanunu çerçevesinde entegre tesis destek, departman işletimi ve kurumsal saha danışmanlığı.",
+    "Otel, sanayi fabrikaları ve büyük ölçekli inşaat şantiyeleri için 6735 sayılı Kanun kapsamında uluslararası işgücü koordinasyonu (NACE 70.20.01), 2027 sezonu otel sahne şovları & canlı müzik (NACE 90.20.03) ve 4857 m.2 entegre tesis destek çözümleri.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -29,20 +29,16 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
   },
   keywords: [
+    "yabancı personel çalışma izni koordinasyonu 6735",
+    "inşaat şantiyesi yabancı işgücü nepal sri lanka pakistan",
+    "50 milyon tl ciro yabancı istihdam kotası",
+    "otel sahne şovları dans grupları canlı müzik 2027",
+    "antalya ege resort animasyon sahne prodüksiyon nace 90.20.03",
+    "fabrika sanayi uluslararası işgücü tedariki",
     "antalya otel departman işletimi",
-    "bodrum otel departman işletimi",
-    "marmaris kuşadası didim otel saha ekibi",
-    "4857 alt işverenlik antalya ege",
-    "dış kaynak outsourcing saha operasyonları",
-    "antalya kongre saha personeli",
-    "anfaş fuar operasyon ekibi",
-    "belek bodrum otel housekeeping işletimi",
-    "kemer marmaris restoran ziyafet servisi",
-    "konser festival saha lojistiği antalya bodrum",
-    "steward mutfak hijyeni operasyonu",
-    "b2b satış geliştirme çağrı operasyonu",
-    "devlet teşvikleri danışmanlığı",
-    "nova global",
+    "4857 alt işverenlik entegre tesis destek",
+    "nace 70.20.01 idari danışmanlık",
+    "nova global antalya",
   ],
   authors: [{ name: "NOVA GLOBAL", url: "https://www.novaorganizasyon7.com.tr" }],
   creator: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ",
@@ -68,23 +64,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: "https://www.novaorganizasyon7.com.tr",
-    title: "NOVA GLOBAL | Saha Koordinasyonu & Kurumsal Danışmanlık",
+    title: "NOVA GLOBAL | Uluslararası İşgücü, Şantiye & Otel Sahne Prodüksiyon",
     description:
-      "5 yıldızlı oteller, şantiyeler ve sanayi tesisleri için profesyonel departman işletim hizmeti, saha koordinasyonu, B2B satış geliştirme ve kurumsal danışmanlık.",
+      "Otel, sanayi ve inşaat projeleri için 6735 sayılı Kanun kapsamında uluslararası işgücü koordinasyonu, 2027 sezonu otel sahne şovları & canlı müzik ve entegre tesis destek.",
     siteName: "NOVA GLOBAL",
     images: [
       {
-        url: "/images/hotel-housekeeping.png",
+        url: "/images/international-workforce.jpg",
         width: 1200,
         height: 630,
-        alt: "NOVA GLOBAL Departman İşletimi ve Danışmanlık",
+        alt: "NOVA GLOBAL Uluslararası İşgücü ve Sahne Prodüksiyon Çözümleri",
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'NOVA GLOBAL | Otel Departman İşletimi & Danışmanlık',
-    description: '5 yıldızlı oteller ve sanayi tesisleri için profesyonel departman işletimi, saha koordinasyonu ve kurumsal danışmanlık hizmetleri.',
+    card: "summary_large_image",
+    title: "NOVA GLOBAL | Uluslararası İşgücü, Şantiye & Sahne Prodüksiyon",
+    description:
+      "Otel, sanayi ve inşaat projeleri için 6735 uluslararası işgücü koordinasyonu, 2027 sahne şovları (NACE 90.20.03) ve entegre tesis destek.",
   },
 };
 
@@ -99,18 +96,50 @@ const jsonLd = {
       url: "https://www.novaorganizasyon7.com.tr",
       logo: "https://www.novaorganizasyon7.com.tr/images/nova-emblem.jpg",
       telephone: "+905070871789",
+      email: "iknovaofis@gmail.com",
       parentOrganization: {
         "@type": "Organization",
         "@id": "https://novadigital.com.tr/#organization",
         name: "NOVA GLOBAL",
         legalName: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ",
-        url: "https://novadigital.com.tr"
+        url: "https://novadigital.com.tr",
       },
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+905070871789",
         contactType: "customer service",
         availableLanguage: ["Turkish", "English"],
+      },
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://www.novaorganizasyon7.com.tr/#localbusiness",
+      name: "NOVA GLOBAL Antalya — Uluslararası İşgücü & Sahne Prodüksiyon",
+      image: "https://www.novaorganizasyon7.com.tr/images/international-workforce.jpg",
+      url: "https://www.novaorganizasyon7.com.tr",
+      telephone: "+905070871789",
+      email: "iknovaofis@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Kültür Mah. 3856 Sk. 1. Yeşil Yayla Apt. No:2 İç Kapı No:1",
+        addressLocality: "Kepez",
+        addressRegion: "Antalya",
+        addressCountry: "TR",
+      },
+      areaServed: [
+        "Antalya",
+        "Belek",
+        "Kundu",
+        "Kemer",
+        "Alanya",
+        "Bodrum",
+        "Marmaris",
+        "İstanbul",
+        "Ankara",
+        "Türkiye",
+      ],
+      parentOrganization: {
+        "@id": "https://www.novaorganizasyon7.com.tr/#organization",
       },
     },
     {
@@ -123,57 +152,76 @@ const jsonLd = {
       },
     },
     {
-      "@type": "Service",
-      name: "Kongre, Fuar ve Konser Saha Operasyonu",
-      description: "Kongre otelleri, ANFAŞ Fuar Merkezi, Bodrum ve Antalya festival/konser alanlarında salon koordinasyonu, sahne kurulum desteği, akreditasyon yönetimi, VIP karşılama ve saha lojistiği. Antalya, Muğla, Aydın, İzmir ve Türkiye genelinde profesyonel etkinlik saha ekibi.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Antalya", "Bodrum", "Marmaris", "Kuşadası", "Didim", "İzmir", "İstanbul", "Türkiye"],
-      serviceType: "Fuar, Kongre ve Konser Saha Koordinasyonu",
+      "@type": "FAQPage",
+      "@id": "https://www.novaorganizasyon7.com.tr/#faq",
+      inLanguage: "tr-TR",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Oteller, fabrikalar ve inşaat şantiyeleri için yabancı personel süreci nasıl işler?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Nepal, Sri Lanka, Pakistan ve Türkmenistan kaynaklı ekiplerde işverene 0 $ uçak bileti maliyeti, ön onaylı CV/canlı mülakat ve 6735 sayılı Kanun kapsamında yasal çalışma izni koordinasyonu sunuyoruz. Çalışma izinleri doğrudan işletmenizin SGK siciline tescil edilir.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "50 Milyon TL üzeri cirosu olan şirketlerde yabancı istihdam kotası nedir?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Çalışma Bakanlığı kriterlerine göre yıllık net satışı 50 Milyon TL ve üzeri işletmelerde ilk 5 yabancı için 5 Türk çalışan kotası aranmamaktadır.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "2027 sezonu için otellere hangi sahne şovlarını ve canlı müzik gruplarını sunuyorsunuz?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Haftalık veya sezonluk periyotlarla uluslararası dans grupları (Latin, Samba, Etnik), akrobasi/LED/ateş ve sirk şovları, lobi duo-trio canlı müzik orkestraları, DJ + elektro keman performansları ve konsept gece partileri sunuyoruz.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Fatura ve sözleşme modeli mevzuata nasıl uyumludur?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Tüm operasyonlar NACE 70.20.01 (İdari Danışmanlık) ve 90.20.03 (Canlı Sahne Şovları) kapsamında %100 sözleşmeli ve faturalı yürütülür.",
+          },
+        },
+      ],
     },
     {
       "@type": "Service",
-      name: "Animasyon, Sahne Şovları ve Konser Organizasyonu",
-      description: "5 yıldızlı oteller ve tatil köyleri için gündüz spor animasyonu, mini club programları ve akşam profesyonel sahne gösterileri koordinasyonu. Dans, akrobasi, tematik şov ve konser organizasyonu.",
+      name: "Otel Sahne Şovları, Dans Grupları ve Canlı Müzik Prodüksiyonu (2027 Sezonu)",
+      description:
+        "Antalya ve Ege 5 yıldızlı resort otelleri için profesyonel uluslararası dans revüleri (Latin, Samba, Etnik), akrobasi/LED/ateş şovları, canlı müzik orkestraları (lobi duo-trio & after-show), DJ + elektro keman performansları ve konsept parti prodüksiyonları. (NACE 90.20.03)",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Kundu", "Bodrum", "Marmaris", "Kuşadası", "Didim"],
-      serviceType: "Otel Animasyon ve Sahne Organizasyonu",
-    },
-    {
-      "@type": "Service",
-      name: "Otel Kat Hizmetleri ve Housekeeping Departman İşletimi",
-      description: "Antalya ve Ege Rivierası (Bodrum, Marmaris, Kuşadası, Didim) 5 yıldızlı otel standartlarında oda hijyeni, kat ve genel alan bakımı, çamaşırhane yönetimi. NOVA saha amiri gözetiminde götürü bedelli anahtar teslim departman işletimi.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Kundu", "Bodrum", "Marmaris", "Kuşadası", "Didim"],
-      serviceType: "Otel Housekeeping Departman İşletimi",
-    },
-    {
-      "@type": "Service",
-      name: "Restoran ve Ziyafet Servis Operasyonu",
-      description: "Alakart restoranlar, açık büfe, banket, kokteyl ve gala etkinliklerinde servis akış yönetimi. Antalya ve Ege resort tesislerinde profesyonel F&B saha operasyonu.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Antalya", "Bodrum", "Marmaris", "Kuşadası", "Didim", "Türkiye"],
-      serviceType: "F&B Servis Departman Operasyonu",
-    },
-    {
-      "@type": "Service",
-      name: "B2B Satış Geliştirme ve Kurumsal İletişim Operasyonu",
-      description: "Kurumsal işletmeler için hedef pazar araştırması, karar verici haritalama ve ön teyitli ticari randevu organizasyonu. KVKK uyumlu B2B satış geliştirme ve çağrı operasyonu.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Türkiye"],
-      serviceType: "B2B Satış Geliştirme ve Çağrı Operasyonu",
+      serviceType: "Canlı Sahne Şovları ve Müzik Prodüksiyonu (NACE 90.20.03)",
     },
     {
       "@type": "Service",
       name: "Uluslararası İşgücü İdari Süreç ve Saha Koordinasyon Danışmanlığı",
-      description: "Sanayi fabrikaları, maden işletmeleri ve turizm tesisleri için 6735 sayılı Uluslararası İşgücü Kanunu kapsamında çalışma izni dosya hazırlığı, konsolosluk referans takibi ve saha uyum koordinasyonu.",
+      description:
+        "Oteller, sanayi fabrikaları, maden işletmeleri ve inşaat şantiyeleri için Nepal, Sri Lanka, Pakistan ve Türkmenistan kaynaklı ekiplerde 6735 sayılı Uluslararası İşgücü Kanunu kapsamında çalışma izni dosya hazırlığı, 0 USD işveren uçak maliyeti ve saha uyum koordinasyonu. (NACE 70.20.01)",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Türkiye"],
-      serviceType: "İdari Süreç Koordinasyon ve Danışmanlık Hizmeti",
+      serviceType: "İdari Süreç Koordinasyon ve Danışmanlık Hizmeti (NACE 70.20.01)",
+    },
+    {
+      "@type": "Service",
+      name: "Otel Kat Hizmetleri, F&B Servis ve Entegre Tesis Destek Operasyonları",
+      description:
+        "Antalya ve Ege Rivierası 5 yıldızlı otellerinde ve kurumsal tesislerde 4857 sayılı İş Kanunu m.2 kapsamında götürü bedelli kat hizmetleri, restoran/ziyafet servisi, mutfak hijyeni, depo/lojistik ve kongre/fuar saha operasyonları.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Kundu", "Bodrum", "Marmaris", "Türkiye"],
+      serviceType: "Entegre Tesis Destek ve Departman İşletimi",
     },
     {
       "@type": "Service",
       name: "Devlet Destekleri ve Teşvik Danışmanlığı",
-      description: "SGK prim teşvikleri, KOSGEB hibe ve kredi başvuruları, Ticaret Bakanlığı ihracat destekleri ve fuar desteği dosya yönetimi. Resmi kurum süreçlerinin uçtan uca takibi.",
+      description:
+        "SGK prim teşvikleri, KOSGEB hibe ve kredi başvuruları, Ticaret Bakanlığı ihracat destekleri ve fuar desteği dosya yönetimi.",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Türkiye"],
       serviceType: "Devlet Teşvikleri ve Hibe Danışmanlığı",

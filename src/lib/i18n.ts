@@ -14,25 +14,25 @@ export const content = {
       mobileCta: "Teklif Alın",
     },
     hero: {
-      badge: "Sanayi, Maden & Turizm Kurumsal Süreç Çözümleri",
-      headlinePart1: "Sanayi, Maden ve Otel İşletmeleri İçin ",
+      badge: "Otel, Sanayi, İnşaat & Sahne Prodüksiyon Çözümleri",
+      headlinePart1: "Otel, Sanayi ve İnşaat Projeleri İçin ",
       headlineGold: "Uluslararası İşgücü & ",
-      headlinePart2: "Entegre Saha Koordinasyonu.",
+      headlinePart2: "Sahne Prodüksiyon Çözümleri",
       subheadline:
-        "Fabrikalar, maden ocakları ve turizm tesisleri için 6735 sayılı Kanun kapsamında uluslararası işgücü idari süreç danışmanlığı ve 4857 m.2 çerçevesinde entegre tesis destek çözümleri.",
-      badge1: "6735 Yasal Süreç Uyumu",
+        "5 yıldızlı oteller, sanayi fabrikaları ve büyük ölçekli inşaat şantiyeleri için 6735 sayılı Kanun kapsamında uluslararası işgücü koordinasyonu, 2027 sezonu profesyonel sahne şovları (NACE 90.20.03) ve 4857 m.2 entegre tesis destek çözümleri.",
+      badge1: "6735 & 4857 Çift Model",
       badge2: "0$ İşveren Uçak Maliyeti",
-      badge3: "Saha & İdari Koordinasyon",
+      badge3: "NACE 70.20.01 & 90.20.03",
       primaryCta: "Hizmet Teklifi İsteyin",
       secondaryCta: "Hizmetlerimizi İnceleyin",
-      photo1Tag: "Housekeeping",
-      photo1Title: "Kat Hizmetleri & Meydan",
-      photo2Tag: "F&B Servis",
-      photo2Title: "Restoran & Ziyafet Servisi",
-      photo3Tag: "Depo & Lojistik",
-      photo3Title: "Depo, Paketleme & Sevkiyat",
-      photo4Tag: "İnşaat & Bakım",
-      photo4Title: "Tesis Bakım & Yenileme",
+      photo1Tag: "Uluslararası İşgücü",
+      photo1Title: "Yabancı İşgücü (Otel & Fabrika)",
+      photo2Tag: "İnşaat & Şantiye",
+      photo2Title: "Şantiye & Taahhüt Kadroları",
+      photo3Tag: "Sahne & Canlı Müzik",
+      photo3Title: "Otel Sahne Şovları & Canlı Müzik",
+      photo4Tag: "Tesis Destek",
+      photo4Title: "Entegre Tesis Destek",
       housingBadge: "NOVA Saha Amirleri Gözetiminde",
     },
     stats: {
@@ -42,9 +42,9 @@ export const content = {
       stat2Value: "Götürü Bedel",
       stat2Label: "Sürprizsiz Sabit Fiyatlama",
       stat2Sub: "Oda, kuver veya metraj bazlı net bütçe",
-      stat3Value: "Kendi Kadromuz",
-      stat3Label: "Doğrudan SGK Bordrolu",
-      stat3Sub: "Bordro ve işçilik süreçleri NOVA sorumluluğunda",
+      stat3Value: "Çift Hukuki Model",
+      stat3Label: "6735 & 4857 Tam Uyumu",
+      stat3Sub: "Model A işveren SGK tescili, Model B götürü fatura",
       stat4Value: "7/24 Kesintisiz",
       stat4Label: "Hızlı Koordinasyon & Yönetim",
       stat4Sub: "Tüm operasyonlarımızda kesintisiz süreklilik",
@@ -59,10 +59,11 @@ export const content = {
       cardBadge: "Götürü Bedel",
       departments: [
         {
+          key: "international_workforce",
           tag: "Uluslararası İşgücü",
           title: "Yabancı İşgücü İdari Süreç & Saha Koordinasyonu",
           description:
-            "Fabrika, plastik/ambalaj tesisleri, maden işletmeleri ve oteller için Nepal, Sri Lanka, Pakistan ve Türkmenistan kaynaklı aday ön eleme, canlı mülakat ve çalışma izni süreç danışmanlığı.",
+            "İnşaat şantiyeleri, taahhüt projeleri, fabrikalar, maden işletmeleri ve oteller için Nepal, Sri Lanka, Pakistan ve Türkmenistan kaynaklı aday ön eleme, canlı mülakat ve 6735 çalışma izni koordinasyonu.",
           features: [
             "6735 Sayılı Kanun Kapsamında Doğrudan İşveren SGK Tescili",
             "İşverene 0 USD Uçak Bileti & Sıfır Ön Ödeme Avantajı",
@@ -71,6 +72,7 @@ export const content = {
           ],
         },
         {
+          key: "housekeeping",
           tag: "Housekeeping",
           title: "Kat Hizmetleri & Housekeeping",
           description:
@@ -83,6 +85,7 @@ export const content = {
           ],
         },
         {
+          key: "fb_service",
           tag: "F&B Servis",
           title: "Restoran & Ziyafet Servisi",
           description:
@@ -95,6 +98,7 @@ export const content = {
           ],
         },
         {
+          key: "kitchen_hygiene",
           tag: "Mutfak Hijyeni",
           title: "Mutfak Hijyeni & Sanitasyon",
           description:
@@ -107,30 +111,20 @@ export const content = {
           ],
         },
         {
-          tag: "Sahne & Konser",
-          title: "Animasyon, Sahne Şovları & Konser",
+          key: "animation_concert",
+          tag: "Sahne & Canlı Müzik",
+          title: "Otel Sahne Şovları, Dans Grupları & Canlı Müzik (2027 Sezonu)",
           description:
-            "Antalya ve Ege bölgesi resort otelleri ile etkinlik alanlarında konser, festival, çocuk kulübü ve sahne gösterileri saha yönetimi.",
+            "Antalya ve Ege 5 yıldızlı resort otelleri için profesyonel uluslararası dans revüleri (Latin, Samba, Etnik), akrobasi/LED/ateş şovları, canlı müzik orkestraları (lobi duo-trio & after-show), DJ + elektro keman performansları ve konsept parti prodüksiyonları. (NACE 90.20.03)",
           features: [
-            "Konser & Sahne Lojistiği Planlama",
-            "Dans, Akrobasi & Tematik Akşam Şovları",
-            "Mini Club Pedagojik Aktivite Programı",
-            "NOVA Etkinlik Koordinatörü Denetimi",
+            "Uluslararası Dans Revüleri (Latin, Samba, Etnik)",
+            "Akrobasi, Sirk, LED & Ateş Şov Prodüksiyonları",
+            "Canlı Müzik Orkestraları, Lobi Duo-Trio & DJ + Elektro Keman",
+            "NACE 90.20.03 Kapsamında %100 Sözleşmeli ve Faturalı",
           ],
         },
         {
-          tag: "İnşaat & Bakım",
-          title: "Tesis Bakım, Tadilat & Onarım",
-          description:
-            "Sezon öncesi oda yenilemeleri, boya-alçı uygulamaları ve teslim öncesi detaylı temizlik.",
-          features: [
-            "Oda Yenileme, Alçıpan & Boya İşleri",
-            "İnşaat / Tadilat Sonrası Teslim Temizliği",
-            "Sezon Öncesi Genel Tesis Revizyonu",
-            "İş Teslim Tutanağı & Metraj Hak Edişi",
-          ],
-        },
-        {
+          key: "warehouse_logistics",
           tag: "Depo & Lojistik",
           title: "Depo, Paketleme & Sevkiyat",
           description:
@@ -143,6 +137,7 @@ export const content = {
           ],
         },
         {
+          key: "congress_events",
           tag: "Kongre & Fuar",
           title: "Kongre, Fuar & Etkinlik",
           description:
@@ -155,6 +150,7 @@ export const content = {
           ],
         },
         {
+          key: "b2b_sales",
           tag: "B2B Satış",
           title: "B2B Satış Geliştirme",
           description:
@@ -167,6 +163,7 @@ export const content = {
           ],
         },
         {
+          key: "government_incentives",
           tag: "Teşvik & Hibe",
           title: "Devlet Destekleri & Teşvik",
           description:
@@ -220,67 +217,71 @@ export const content = {
     },
     faq: {
       badge: "Sıkça Sorulan Sorular",
-      title: "Hizmetlerimiz Hakkında Kısa Yanıtlar",
+      title: "Yabancı İşgücü, 2027 Sahne Şovları & Mevzuat Hakkında",
       items: [
         {
-          q: "Kongre ve fuar organizasyonlarında hangi hizmetleri sunuyorsunuz?",
-          a: "Kongre otelleri, ANFAŞ Fuar Merkezi ve etkinlik alanlarında salon koordinasyonu, karşılama, akreditasyon yönetimi, sahne kurulum desteği, VIP protokol ve saha lojistiği hizmetleri sunuyoruz.",
+          q: "Oteller, fabrikalar ve inşaat şantiyeleri için yabancı personel süreci nasıl işler?",
+          a: "Nepal, Sri Lanka, Pakistan ve Türkmenistan kaynaklı ekiplerde işverene 0 $ uçak bileti maliyeti, ön onaylı CV/canlı mülakat ve 6735 sayılı Kanun kapsamında yasal çalışma izni koordinasyonu sunuyoruz. Çalışma izinleri doğrudan işletmenizin SGK siciline tescil edilir.",
         },
         {
-          q: "Konser ve festival etkinliklerinde saha koordinasyonu yapıyor musunuz?",
-          a: "Evet. Konser, festival ve sahne etkinliklerinde saha koordinasyonu, yönlendirme, sahne destek operasyonu ve organizasyon lojistiği hizmetleri veriyoruz.",
+          q: "50 Milyon TL üzeri cirosu olan şirketlerde yabancı istihdam kotası nedir?",
+          a: "Çalışma Bakanlığı kriterlerine göre yıllık net satışı 50 Milyon TL ve üzeri işletmelerde ilk 5 yabancı için 5 Türk çalışan kotası aranmamaktadır.",
+        },
+        {
+          q: "2027 sezonu için otellere hangi sahne şovlarını ve canlı müzik gruplarını sunuyorsunuz?",
+          a: "Haftalık veya sezonluk periyotlarla uluslararası dans grupları (Latin, Samba, Etnik), akrobasi/LED/ateş ve sirk şovları, lobi duo-trio canlı müzik orkestraları, DJ + elektro keman performansları ve konsept gece partileri sunuyoruz.",
+        },
+        {
+          q: "Fatura ve sözleşme modeli mevzuata nasıl uyumludur?",
+          a: "Tüm operasyonlar NACE 70.20.01 (İdari Danışmanlık) ve 90.20.03 (Canlı Sahne Şovları) kapsamında %100 sözleşmeli ve faturalı yürütülür.",
         },
         {
           q: "Hangi bölgelerde hizmet veriyorsunuz?",
-          a: "Antalya (Belek, Kundu, Kemer, Manavgat, Alanya), Ege (Bodrum, Marmaris, Kuşadası, Didim) ve Türkiye genelindeki kongre ile fuar merkezlerinde hizmet veriyoruz.",
-        },
-        {
-          q: "Otellerde departman işletimini nasıl sunuyorsunuz?",
-          a: "Kat hizmetleri, restoran ve ziyafet servisi gibi departmanları tanımlı kapsam ve götürü bedelle, NOVA saha amirleri yönetiminde işletiyoruz.",
+          a: "Antalya (Belek, Kundu, Kemer, Manavgat, Alanya), Ege (Bodrum, Marmaris, Kuşadası, Didim) ve Türkiye genelindeki inşaat şantiyeleri, organize sanayi bölgeleri ile kongre/fuar merkezlerinde hizmet veriyoruz.",
         },
         {
           q: "Teklif nasıl alabilirim?",
-          a: "Sitedeki kurumsal teklif formunu doldurabilir, WhatsApp hattımızdan veya e-posta ile ulaşabilirsiniz. Tesisinizi yerinde inceleyip kapsamı netleştirilmiş yazılı teklifimizi en geç 24 saat içinde sunarız.",
+          a: "Sitedeki kurumsal teklif formunu doldurabilir, WhatsApp hattımızdan veya e-posta ile ulaşabilirsiniz. Projenizin kapsamını inceleyip yazılı teklifimizi en geç 24 saat içinde sunarız.",
         },
       ],
     },
     whyUs: {
       badge: "Neden NOVA?",
-      titlePart1: "Tesisiniz İçin Güvenli, Şeffaf ve ",
-      titlePart2: "Götürü Bedelli Hizmet Ortaklığı",
+      titlePart1: "Tesisiniz ve Şantiyeniz İçin ",
+      titlePart2: "Çift Modelli Hukuki & Operasyonel Güvence",
       subtitle:
-        "İş gücü belirsizliği ve mevzuat riskini geride bırakın; sözleşmeli, amir denetimli kurumsal çözüm.",
+        "6735 sayılı Kanun (Model A) ve 4857 sayılı İş Kanunu (Model B) çerçevesinde şeffaf, sözleşmeli ve mevzuata tam uyumlu çözüm ortaklığı.",
       visualTag: "Kurumsal Güvence",
-      visualHeading: "Sözleşmeye Bağlı Hizmet Seviyesi (SLA)",
+      visualHeading: "Çift Modelli Sözleşmeli Yapı (6735 & 4857)",
       visualSub:
-        "Tüm departmanlarda NOVA saha amirleri gözetiminde kesintisiz operasyon.",
-      visualBadge1Title: "Kendi SGK'lı Kadromuz",
-      visualBadge1Sub: "İşverenlik Sorumluluğu NOVA'da",
+        "Yabancı işgücünde doğrudan işveren SGK tescili, entegre tesis destek ve sahne prodüksiyonlarında götürü bedel.",
+      visualBadge1Title: "Model A & Model B",
+      visualBadge1Sub: "6735 ve 4857 Tam Uyumu",
       advantages: [
         {
-          title: "Bordro ve İşçilik Süreçleri NOVA Sorumluluğundadır",
+          title: "Esnek Hukuki Model (6735 & 4857 Uyumu)",
           description:
-            "Sahanızdaki tüm ekipler NOVA GLOBAL bordrosundadır. SGK primleri, maaş ve tüm işçilik hakları şirketimizce yönetilir.",
+            "Uluslararası işgücü projelerinde çalışma izinleri doğrudan işletmenizin SGK siciline tescil edilir (Model A); entegre tesis destek ve sahne prodüksiyonlarında ise götürü bedelli faturalı hizmet sunulur (Model B).",
         },
         {
           title: "Saha Amirleriyle Birebir Takip",
           description:
-            "Her operasyonun başında kadrolu saha amirimiz yer alır. Tesis yönetiminiz sahada tek bir profesyonel muhatapla iletişim kurar.",
+            "Her operasyonun başında kadrolu saha amirimiz yer alır. Tesis veya şantiye yönetiminiz sahada tek bir profesyonel muhatapla iletişim kurar.",
         },
         {
-          title: "Götürü Bedel, Sürprizsiz Fiyat",
+          title: "Şeffaf Maliyet, Sürprizsiz Fiyatlama",
           description:
-            "Kişi/gün değil; hizmete göre oda, kuver, alan veya tanımlı servis paketi bazında sabit götürü bedelle faturalandırılır. Bütçeniz dönemin başında nettir.",
+            "Model A'da işverene 0 $ uçak bileti maliyeti ve net danışmanlık modeli; Model B'de oda, kuver, alan veya şov paketi bazında sabit götürü bedel ile faturalandırılır.",
         },
         {
-          title: "Mevzuata Uyumlu Süreç Yönetimi",
+          title: "NACE 70.20.01 & 90.20.03 Mevzuat Uyumu",
           description:
-            "4857 sayılı İş Kanunu ve 6331 sayılı İSG mevzuatına uygun, yazılı sözleşmelerle yapılandırılmış bağımsız hizmet alım modeli.",
+            "Tüm süreçler NACE 70.20.01 (İdari Danışmanlık) ve NACE 90.20.03 (Canlı Sahne Şovları) kapsamında %100 yazılı sözleşmeli ve faturalı yürütülür.",
         },
         {
           title: "Esnek Kapsam ve Sezonluk Ölçek",
           description:
-            "Sezonluk doluluk değişimlerine ve operasyonel ihtiyaçlara göre sözleşme kapsamı karşılıklı mutabakatla hızla uyarlanabilir.",
+            "Şantiye etaplarına, fabrika vardiyalarına ve otel sezonluk doluluk değişimlerine göre ekip ve şov programı hızla ölçeklenir.",
         },
       ],
     },
@@ -369,25 +370,25 @@ export const content = {
       mobileCta: "Get Proposal",
     },
     hero: {
-      badge: "Enterprise Facility Operations & Advisory",
-      headlinePart1: "Turnkey Department Operations & ",
-      headlineGold: "Outsource Solutions ",
-      headlinePart2: "For Hotels & Facilities.",
+      badge: "Hotels, Industry, Construction & Stage Production",
+      headlinePart1: "International Workforce & ",
+      headlineGold: "Stage Production ",
+      headlinePart2: "For Hotels, Industry & Construction",
       subheadline:
-        "Delivering defined-scope department management across housekeeping, F&B service, kitchen sanitation, facility maintenance, and logistics under fixed-scope lump-sum contracts with dedicated NOVA field supervisors.",
-      badge1: "Directly Employed Payroll",
-      badge2: "Lump-Sum Service Contracts",
-      badge3: "SLA Standards & Daily Audits",
+        "Law No. 6735 international workforce coordination for 5-star hotels, factories, and construction sites, 2027 season live stage shows (NACE 90.20.03), and Law No. 4857 integrated facility support.",
+      badge1: "6735 & 4857 Dual Model",
+      badge2: "$0 Employer Flight Cost",
+      badge3: "NACE 70.20.01 & 90.20.03",
       primaryCta: "Request Service Proposal",
       secondaryCta: "Explore Services",
-      photo1Tag: "Housekeeping",
-      photo1Title: "Housekeeping & Public Areas",
-      photo2Tag: "F&B Service",
-      photo2Title: "Restaurant & Banquet Service",
-      photo3Tag: "Warehouse & Logistics",
-      photo3Title: "Warehouse Packing & Dispatch",
-      photo4Tag: "Renovation & Care",
-      photo4Title: "Facility Care & Overhaul",
+      photo1Tag: "Global Workforce",
+      photo1Title: "International Staff (Hotel & Factory)",
+      photo2Tag: "Construction",
+      photo2Title: "Site & Contracting Crews",
+      photo3Tag: "Stage & Live Music",
+      photo3Title: "Hotel Stage Shows & Live Music",
+      photo4Tag: "Facility Support",
+      photo4Title: "Integrated Facility Support",
       housingBadge: "Under NOVA Field Supervision",
     },
     stats: {
@@ -396,13 +397,13 @@ export const content = {
       stat1Sub: "NOVA supervisor active on every operation",
       stat2Value: "Lump-Sum Pricing",
       stat2Label: "Transparent Fixed Budget",
-      stat2Sub: "Billing by room, cover, or sqm metrics",
-      stat3Value: "Own Payroll Staff",
-      stat3Label: "Direct Employment & SGK",
-      stat3Sub: "Full labor & legal liability borne by NOVA",
+      stat2Sub: "Billing by room, cover, or show package",
+      stat3Value: "Dual Legal Model",
+      stat3Label: "6735 & 4857 Compliant",
+      stat3Sub: "Model A direct employer SGK, Model B lump-sum",
       stat4Value: "24/7 Continuity",
       stat4Label: "Rapid Response & Management",
-      stat4Sub: "Operational continuity across all partner facilities",
+      stat4Sub: "Operational continuity across all partner sites",
     },
     services: {
       badge: "Services",
@@ -414,10 +415,11 @@ export const content = {
       cardBadge: "Lump-Sum",
       departments: [
         {
+          key: "international_workforce",
           tag: "International Workforce",
           title: "International Workforce Administrative & Field Coordination",
           description:
-            "Candidate pre-screening, live video interviews, and work permit filing coordination from Nepal, Sri Lanka, Pakistan, and Turkmenistan for factories, mines, and hotels.",
+            "Candidate pre-screening, live video interviews, and Law No. 6735 work permit coordination from Nepal, Sri Lanka, Pakistan, and Turkmenistan for construction sites, factories, mines, and hotels.",
           features: [
             "Direct Employer Payroll Registration under Law No. 6735",
             "0 USD Employer Flight Cost & Zero Upfront Fee",
@@ -426,6 +428,7 @@ export const content = {
           ],
         },
         {
+          key: "housekeeping",
           tag: "Housekeeping",
           title: "Housekeeping & Public Areas",
           description:
@@ -438,6 +441,7 @@ export const content = {
           ],
         },
         {
+          key: "fb_service",
           tag: "F&B Service",
           title: "Restaurant & Banquet Service",
           description:
@@ -450,6 +454,7 @@ export const content = {
           ],
         },
         {
+          key: "kitchen_hygiene",
           tag: "Kitchen Hygiene",
           title: "Stewarding & Kitchen Sanitation",
           description:
@@ -462,30 +467,20 @@ export const content = {
           ],
         },
         {
-          tag: "Entertainment",
-          title: "Animation, Stage Shows & Concerts",
+          key: "animation_concert",
+          tag: "Stage & Live Music",
+          title: "Hotel Stage Shows, Dance Troupes & Live Music (2027 Season)",
           description:
-            "Daytime sports, kids club programs, and high-energy evening stage performances.",
+            "Professional international dance revues (Latin, Samba, Ethnic), acrobatics/LED/fire shows, live music orchestras (lobby duo-trio & after-show), DJ + electric violin acts, and concept party productions for 5-star Antalya & Aegean resorts. (NACE 90.20.03)",
           features: [
-            "Seasonal Entertainment Concept",
-            "Dance, Acrobatics & Thematic Shows",
-            "Mini Club Pedagogical Program",
-            "NOVA Event Coordinator Management",
+            "International Dance Revues (Latin, Samba, Ethnic)",
+            "Acrobatics, Circus, LED & Fire Stage Shows",
+            "Live Music Bands, Lobby Duo-Trio & DJ + Electric Violin",
+            "100% Contracted & Invoiced under NACE 90.20.03",
           ],
         },
         {
-          tag: "Renovation & Care",
-          title: "Facility Care & Renovation",
-          description:
-            "Pre-season room overhauls, painting, repairs, and post-renovation deep cleaning.",
-          features: [
-            "Room Renovation, Drywall & Paint",
-            "Post-Construction Turnkey Cleaning",
-            "Pre-Season Facility Overhaul",
-            "Delivery Protocol & Area-Based Settlement",
-          ],
-        },
-        {
+          key: "warehouse_logistics",
           tag: "Warehouse & Logistics",
           title: "Warehouse & Packaging Logistics",
           description:
@@ -498,6 +493,7 @@ export const content = {
           ],
         },
         {
+          key: "congress_events",
           tag: "Congress & Events",
           title: "Congress & Event Operations",
           description:
@@ -510,6 +506,7 @@ export const content = {
           ],
         },
         {
+          key: "b2b_sales",
           tag: "B2B Sales",
           title: "B2B Sales Development",
           description:
@@ -522,6 +519,7 @@ export const content = {
           ],
         },
         {
+          key: "government_incentives",
           tag: "Grants & Subsidies",
           title: "Government Incentives Advisory",
           description:
@@ -575,67 +573,71 @@ export const content = {
     },
     faq: {
       badge: "Frequently Asked Questions",
-      title: "Quick Answers About Our Services",
+      title: "International Workforce, 2027 Stage Shows & Compliance",
       items: [
         {
-          q: "What services do you provide for congress and trade fair events?",
-          a: "We provide hall coordination, guest reception, accreditation management, stage setup support, VIP protocol and field logistics at congress hotels, the ANFAS Fair Center and other event venues.",
+          q: "How does the international workforce process work for hotels, factories, and construction sites?",
+          a: "For teams sourced from Nepal, Sri Lanka, Pakistan, and Turkmenistan, we provide $0 employer flight ticket cost, pre-vetted CVs/live video interviews, and statutory Law No. 6735 work permit coordination with direct registration onto the employer's SGK payroll.",
         },
         {
-          q: "Do you provide field coordination for concerts and festivals?",
-          a: "Yes. We provide field coordination, guest guidance, stage support operations and event logistics for concerts, festivals and stage events.",
+          q: "What is the foreign employment quota for companies with turnover above 50 Million TL?",
+          a: "Under Ministry of Labor criteria, enterprises with annual net sales of 50 Million TL or above are exempt from the 5-Turkish-staff-per-foreigner quota for their first 5 foreign employees.",
+        },
+        {
+          q: "Which stage shows and live music acts do you offer hotels for the 2027 season?",
+          a: "We provide weekly or seasonal international dance troupes (Latin, Samba, Ethnic), acrobatics/LED/fire and circus acts, lobby duo-trio live bands, DJ + electric violin performances, and concept night parties.",
+        },
+        {
+          q: "How are invoicing and contracts structured for legal compliance?",
+          a: "All operations are 100% contracted and invoiced under NACE 70.20.01 (Management & Administrative Consulting) and NACE 90.20.03 (Live Stage Shows).",
         },
         {
           q: "Which regions do you serve?",
-          a: "We serve Antalya (Belek, Kundu, Kemer, Manavgat, Alanya), the Aegean coast (Bodrum, Marmaris, Kusadasi, Didim) and congress and fair centers across Turkey.",
-        },
-        {
-          q: "How do you run hotel department operations?",
-          a: "We operate departments such as housekeeping and restaurant banquet service with a defined scope and lump-sum fee, under the management of NOVA field supervisors.",
+          a: "We serve Antalya (Belek, Kundu, Kemer, Manavgat, Alanya), the Aegean coast (Bodrum, Marmaris, Kusadasi, Didim), and construction sites, industrial zones, and congress centers across Turkey.",
         },
         {
           q: "How can I request a proposal?",
-          a: "You can fill in the corporate proposal form on this site, or reach us via our WhatsApp line or e-mail. After an on-site review of your facility, we present a written proposal with a defined scope within 24 hours.",
+          a: "Submit the corporate proposal form on this page or reach us via WhatsApp or e-mail. We deliver a written, defined-scope proposal within 24 hours.",
         },
       ],
     },
     whyUs: {
       badge: "Why NOVA?",
-      titlePart1: "Reliable, Transparent & ",
-      titlePart2: "Lump-Sum Service Partnership",
+      titlePart1: "Dual-Model Legal & ",
+      titlePart2: "Operational Assurance for Your Site",
       subtitle:
-        "Eliminate labor friction and legal liabilities through contractual, supervisor-led outsourcing.",
+        "Transparent, contracted partnership fully compliant with Law No. 6735 (Model A) and Labor Law No. 4857 (Model B).",
       visualTag: "Corporate SLA",
-      visualHeading: "Contractual Service Level (SLA)",
+      visualHeading: "Dual-Model Contractual Structure (6735 & 4857)",
       visualSub:
-        "Flawless operations overseen directly by on-site NOVA field supervisors.",
-      visualBadge1Title: "Own Payroll Staff",
-      visualBadge1Sub: "Employer Liabilities on NOVA",
+        "Direct employer SGK registration for international staff; lump-sum invoicing for integrated facility support and stage shows.",
+      visualBadge1Title: "Model A & Model B",
+      visualBadge1Sub: "6735 & 4857 Full Compliance",
       advantages: [
         {
-          title: "Direct Payroll & Labor Liabilities on NOVA",
+          title: "Flexible Legal Model (6735 & 4857 Compliance)",
           description:
-            "All operational staff are directly employed on NOVA GLOBAL payroll. Social security and statutory labor liabilities are fully our responsibility.",
+            "For international workforce projects, work permits are registered directly under your company's SGK payroll (Model A); for integrated facility support and stage productions, fixed lump-sum invoiced services are delivered (Model B).",
         },
         {
           title: "Dedicated On-Site Field Supervisors",
           description:
-            "Operations are led on-site by our field supervisor. Your management coordinates with a single accountable partner.",
+            "Operations are led on-site by our field supervisor. Your facility or construction management coordinates with a single accountable partner.",
         },
         {
-          title: "Fixed Lump-Sum, Predictable Pricing",
+          title: "Transparent Costs, No Surprises",
           description:
-            "Invoiced by defined deliverables—such as rooms, covers, areas, or service packages—never unpredictable daily man-rates.",
+            "$0 employer flight cost and clear advisory terms under Model A; fixed lump-sum pricing by room, cover, area, or show package under Model B.",
         },
         {
-          title: "Strict Labor & OHS Compliance",
+          title: "NACE 70.20.01 & 90.20.03 Compliance",
           description:
-            "Processes are structured under written contracts complying with Turkish Labor Law No. 4857 and OHS regulations.",
+            "All engagements are 100% contracted and invoiced under NACE 70.20.01 (Administrative Consulting) and NACE 90.20.03 (Live Stage Shows).",
         },
         {
           title: "Flexible Scope & Peak Scalability",
           description:
-            "Contract scope adapts smoothly to seasonal occupancy fluctuations through rapid mutual agreement.",
+            "Rapid scaling aligned with construction phases, factory shifts, and seasonal hotel occupancy.",
         },
       ],
     },

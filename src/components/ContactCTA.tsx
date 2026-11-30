@@ -52,7 +52,7 @@ export default function ContactCTA() {
     name: "",
     hotelName: "",
     phone: "",
-    department: "Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)",
+    department: "Uluslararası İşgücü Koordinasyonu (Otel / Sanayi / İnşaat)",
     message: "",
     corpKvkkConsent: true,
     corpWhatsAppConsent: true,
@@ -152,7 +152,7 @@ export default function ContactCTA() {
           name: "",
           hotelName: "",
           phone: "",
-          department: "Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)",
+          department: "Uluslararası İşgücü Koordinasyonu (Otel / Sanayi / İnşaat)",
           message: "",
           corpKvkkConsent: true,
           corpWhatsAppConsent: true,
@@ -491,12 +491,12 @@ export default function ContactCTA() {
                           onChange={handleCorpChange}
                           className="w-full pl-9 pr-3 py-2 bg-brand-dark border border-white/15 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:border-gold transition-all cursor-pointer"
                         >
-                          <option value="Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)">Uluslararası İşgücü Koordinasyonu (Sanayi / Maden / Otel)</option>
+                          <option value="Uluslararası İşgücü Koordinasyonu (Otel / Sanayi / İnşaat)">Uluslararası İşgücü Koordinasyonu (Otel / Sanayi / İnşaat)</option>
                           <option value="Tüm Operasyon Alanları (Entegre Tesis İşletimi)">Tüm Operasyon Alanları (Entegre Tesis İşletimi)</option>
                           <option value="Kat Hizmetleri & Housekeeping Operasyonu">Kat Hizmetleri & Housekeeping Operasyonu</option>
                           <option value="Restoran & Ziyafet Servis Operasyonu">Restoran & Ziyafet Servis Operasyonu</option>
                           <option value="Bulaşıkhane & Mutfak Sanitasyon Operasyonu">Bulaşıkhane & Mutfak Sanitasyon Operasyonu</option>
-                          <option value="Animasyon, Sahne Şovları & Konser Koordinasyonu">Animasyon, Sahne Şovları & Konser Koordinasyonu</option>
+                          <option value="Otel Sahne Şovları, Dans Grupları & Canlı Müzik (2027)">Otel Sahne Şovları, Dans Grupları & Canlı Müzik (2027)</option>
                           <option value="İnşaat, Tadilat & Tesis Bakım Hizmetleri">İnşaat, Tadilat & Tesis Bakım Hizmetleri</option>
                           <option value="Depo, Paketleme & Sevkiyat Operasyonları">Depo, Paketleme & Sevkiyat Operasyonları</option>
                           <option value="Kongre, Fuar & Etkinlik Saha Operasyonları">Kongre, Fuar & Etkinlik Saha Operasyonları</option>

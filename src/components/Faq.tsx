@@ -4,29 +4,10 @@ import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Faq() {
-  const { t, language } = useLanguage();
-
-  // Structured data is generated from the same items that are rendered below,
-  // so the markup always matches the visible text.
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage: language === "tr" ? "tr-TR" : "en",
-    mainEntity: t.faq.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
+  const { t } = useLanguage();
 
   return (
     <section id="sss" className="py-8 sm:py-10 bg-surface-warm/50 border-b border-black/[0.05]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-5 sm:mb-6">
           <span className="inline-block px-3 py-0.5 rounded-full bg-brand-base/10 text-brand-base text-[11px] font-bold tracking-[0.16em] uppercase mb-2">
