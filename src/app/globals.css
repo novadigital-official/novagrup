@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* === NOVA Brand Colors (Refined Matte Oxblood & Champagne Gold) === */
-  --color-burgundy: #5C1321;
-  --color-burgundy-light: #761A2B;
-  --color-burgundy-dark: #3B0B15;
-  --color-burgundy-deeper: #23070D;
+  /* === NOVA Signature Palette (True Rich Wine Burgundy & Luxury Gold) === */
+  --color-burgundy: #6B1525;
+  --color-burgundy-light: #8A1E32;
+  --color-burgundy-dark: #4A0F1A;
+  --color-burgundy-deeper: #2E0A11;
 
-  /* Accent: Restrained Champagne Gold */
-  --color-gold: #C9A557;
-  --color-gold-light: #D8BA74;
-  --color-gold-dark: #A8843B;
+  /* Accent: True Luxury Gold */
+  --color-gold: #D4AF37;
+  --color-gold-light: #E4C35A;
+  --color-gold-dark: #B08E26;
 
   /* Neutrals */
-  --color-cream: #FAF8F5;
-  --color-warm-gray: #F2EEE8;
+  --color-cream: #FBF8F4;
+  --color-warm-gray: #F4EFE8;
   --color-background: #ffffff;
-  --color-foreground: #171516;
+  --color-foreground: #1a1617;
   --font-sans: var(--font-inter);
 
   /* Semantic Brand Colors */
-  --color-brand-darkest: #170408;
-  --color-brand-deeper: #23070D;
-  --color-brand-dark: #340A13;
-  --color-brand-base: #5C1321;
-  --color-brand-light: #761A2B;
-  --color-gold-bright: #DFC381;
-  --color-surface-warm: #FAF8F5;
-  --color-surface-cream: #FAF8F5;
+  --color-brand-darkest: #1E060B;
+  --color-brand-deeper: #2E0A11;
+  --color-brand-dark: #4A0F1A;
+  --color-brand-base: #6B1525;
+  --color-brand-light: #8A1E32;
+  --color-gold-bright: #ECCD6B;
+  --color-surface-warm: #FAF7F2;
+  --color-surface-cream: #FBF8F4;
 }
 
 html {
@@ -48,19 +48,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #23070D;
+  background: #2E0A11;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C9A557;
+  background: #D4AF37;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D8BA74;
+  background: #E4C35A;
 }
 
-/* Subtle matte architectural backdrop for dark sections */
+/* Rich Velvet Wine-Burgundy Hero Backdrop (Matches NOVA Logo Seamlessly) */
 .hero-mesh {
-  background: linear-gradient(160deg, #1E050A 0%, #2B0911 52%, #21060C 100%);
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 22%, rgba(212, 175, 55, 0.08) 0%, transparent 65%),
+    linear-gradient(145deg, #2B0910 0%, #4A0F1A 52%, #5F1322 100%);
 }

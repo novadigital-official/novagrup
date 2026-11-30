@@ -243,7 +243,7 @@ export default function ContactCTA() {
   };
 
   return (
-    <section id="iletisim" className="scroll-mt-16 relative py-16 sm:py-24 bg-brand-deeper text-white">
+    <section id="iletisim" className="scroll-mt-16 relative py-16 sm:py-24 bg-gradient-to-b from-brand-deeper via-brand-dark to-brand-deeper text-white">
       {/* Anchor for Candidate jump */}
       <div id="kadro-basvuru" className="absolute -top-20" />
 
@@ -370,7 +370,7 @@ export default function ContactCTA() {
 
           {/* RIGHT COLUMN: Dual Tab Form Card (7 Cols) */}
           <div className="lg:col-span-7">
-            <div className="bg-brand-darkest/80 rounded-2xl p-5 sm:p-7 border border-white/10">
+            <div className="bg-brand-darkest/75 rounded-2xl p-5 sm:p-7 border border-gold/20 shadow-xl shadow-black/25">
               
               {/* Clean Segmented Tab Switcher */}
               <div className="grid grid-cols-2 gap-1.5 p-1 mb-5 rounded-lg bg-black/35 border border-white/10">
