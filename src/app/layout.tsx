@@ -13,9 +13,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NOVA GLOBAL | Otel, Sanayi ve İnşaat Projeleri İçin Uluslararası İşgücü & Sahne Prodüksiyon Çözümleri",
+  title: "NOVA GLOBAL | Uluslararası İşgücü & Sahne Prodüksiyon",
   description:
-    "Otel, sanayi fabrikaları ve büyük ölçekli inşaat şantiyeleri için 6735 sayılı Kanun kapsamında uluslararası işgücü koordinasyonu (NACE 70.20.01), 2027 sezonu otel sahne şovları & canlı müzik (NACE 90.20.03) ve 4857 m.2 entegre tesis destek çözümleri.",
+    "Antalya otel, sanayi ve inşaat projeleri için 6735 uluslararası işgücü koordinasyonu, sahne şovları & canlı müzik ve entegre tesis destek çözümleri.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
