@@ -127,10 +127,8 @@ const jsonLd = {
       priceRange: "₺₺₺",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Kültür Mah. 3856 Sk. 1. Yeşil Yayla Apt. No:2 İç Kapı No:1",
-        addressLocality: "Kepez",
+        addressLocality: "Antalya",
         addressRegion: "Antalya",
-        postalCode: "07090",
         addressCountry: "TR",
       },
       areaServed: ["Antalya", "Belek", "Kundu", "Kemer", "Alanya", "Bodrum", "Marmaris", "Türkiye"],
@@ -160,6 +158,15 @@ const jsonLd = {
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Antalya", "Türkiye"],
       serviceType: "Kurumsal Etkinlik ve Banket Operasyonu",
+    },
+    {
+      "@type": "Service",
+      name: "Fabrika, Paketleme ve Depo Saha Operasyonu",
+      description:
+        "Antalya OSB ve sanayi tesislerinde paketleme, ayrıştırma ve vardiya uyumlu yardımcı saha operasyon hizmetleri.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Antalya OSB", "Türkiye"],
+      serviceType: "Fabrika ve Tesis Saha Operasyonu",
     },
     {
       "@type": "Service",

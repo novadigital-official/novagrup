@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/lib/LanguageContext";
+import { Reveal } from "./Reveal";
 
 export default function Workflow() {
   const { t } = useLanguage();
@@ -8,23 +9,23 @@ export default function Workflow() {
   return (
     <section
       id="is-akisi"
-      className="py-16 sm:py-24 lg:py-28 bg-[#F7F3EE] text-[#1A1315] border-b border-[#5B0810]/12 scroll-mt-16 sm:scroll-mt-20"
+      className="py-16 sm:py-24 lg:py-28 bg-ivory-editorial text-[#1A1315] border-b border-[#5B0810]/12 scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        <div className="max-w-2xl mx-auto text-center space-y-2.5 mb-10 sm:mb-14">
+        <Reveal className="max-w-2xl mx-auto text-center space-y-2.5 mb-10 sm:mb-14">
           <h2 className="text-2xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.025em]">
             {t.workflow.title}
           </h2>
           <p className="text-[15px] sm:text-base text-neutral-700 leading-relaxed">
             {t.workflow.subtitle}
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {t.workflow.steps.map((step) => (
+          {t.workflow.steps.map((step, idx) => (
+            <Reveal key={step.number} delayMs={idx * 75} className="h-full">
             <div
-              key={step.number}
-              className="bg-white border border-[#5B0810]/12 rounded-md p-5 sm:p-6 space-y-3 text-center"
+              className="h-full bg-white border border-[#5B0810]/12 hover:border-[#5B0810]/30 hover:-translate-y-1 hover:shadow-md transition-all duration-300 rounded-md p-5 sm:p-6 space-y-3 text-center"
             >
               <span className="inline-block text-2xl sm:text-3xl font-light tracking-[-0.03em] text-[#5B0810]">
                 {step.number}
@@ -36,6 +37,7 @@ export default function Workflow() {
                 {step.description}
               </p>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

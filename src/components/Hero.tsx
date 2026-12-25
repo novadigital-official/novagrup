@@ -23,7 +23,7 @@ export default function Hero() {
       id="hero"
       className="relative md:min-h-[86vh] flex flex-col justify-between bg-[#240307] text-white overflow-hidden border-b border-white/10"
     >
-      {/* Desktop Full-Bleed Documentary Photography */}
+      {/* Desktop Full-Bleed Documentary Photography with Gentle 22s Ambient Drift */}
       <div className="hidden md:block">
         <Image
           src="/images/nova-hero-service.jpg"
@@ -31,7 +31,7 @@ export default function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[68%_center] lg:object-right"
+          className="object-cover object-[68%_center] lg:object-right animate-hero-drift"
         />
         <div
           aria-hidden="true"

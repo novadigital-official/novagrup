@@ -86,14 +86,11 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
         <div className="space-y-3 text-xs sm:text-sm text-neutral-700 leading-relaxed">
           <div className="p-4 rounded-xl bg-[#F8F5F0] border border-black/10 space-y-2">
             <p><strong>Ticaret Ünvanı:</strong> NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ</p>
-            <p><strong>MERSİS No:</strong> 0632159982000001</p>
-            <p><strong>Vergi Dairesi ve No:</strong> Antalya Kurumlar V.D. / 632 159 9820</p>
-            <p><strong>Adres:</strong> Kültür Mah. 3856 Sk. 1. Yeşil Yayla Apt. No:2 İç Kapı No:1, Kepez, Antalya</p>
-            <p><strong>Yetkili:</strong> Çelebi ASAL</p>
+            <p><strong>Merkez:</strong> Antalya / Türkiye</p>
             <p><strong>Telefon:</strong> 0507 087 17 89</p>
             <p><strong>E-Posta:</strong> iknovaofis@gmail.com</p>
             <p><strong>Web:</strong> https://www.novaorganizasyon7.com.tr</p>
-            <p><strong>Faaliyet Kapsamı:</strong> Otel ve tesis operasyon hizmetleri, banket ve kongre organizasyonu, çalışma izni / ikamet / öğrenci vizesi dosya danışmanlığı ve devlet teşvik danışmanlığı (4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir).</p>
+            <p><strong>Faaliyet Kapsamı:</strong> Otel ve fabrika operasyon hizmetleri, sahne/animasyon prodüksiyonu, kongre organizasyonu, çalışma izni / ikamet / öğrenci vizesi dosya danışmanlığı ve devlet teşvik danışmanlığı (4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir). Resmi fatura ve ticari künye bilgileri yazılı teklif/sözleşme aşamasında paylaşılır.</p>
           </div>
         </div>
       ),

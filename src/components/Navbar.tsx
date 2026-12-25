@@ -10,10 +10,16 @@ import { scrollToSection } from "@/lib/scroll";
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 36);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 36);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0);
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -189,6 +195,12 @@ export default function Navbar() {
           </div>
         </div>
       )}
+      {/* Razor-thin Architectural Reading Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="h-[2px] bg-[#5B0810] transition-[width] duration-150 ease-out"
+        style={{ width: `${scrollProgress}%`, opacity: isScrolled ? 1 : 0 }}
+      />
     </header>
   );
 }

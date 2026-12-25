@@ -65,10 +65,7 @@ export default function Footer() {
               {siteConfig.company.legalName}
             </p>
             <p className="text-xs text-white/65 leading-relaxed">
-              {siteConfig.company.address}
-            </p>
-            <p className="text-xs text-white/65">
-              MERSİS: {siteConfig.company.mersis} | {siteConfig.company.taxOffice} {siteConfig.company.taxNo}
+              Antalya / Türkiye
             </p>
           </div>
 

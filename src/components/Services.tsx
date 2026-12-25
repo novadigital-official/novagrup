@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { ServiceCategory } from "@/lib/i18n";
 import { scrollToSection } from "@/lib/scroll";
+import { Reveal } from "./Reveal";
 
 const departmentMedia: Record<string, { image: string; objectPos: string }> = {
   fb_service: { image: "/images/nova-banquet-hall.jpg", objectPos: "object-center" },
@@ -48,11 +49,11 @@ export default function Services() {
   return (
     <section
       id="hizmetler"
-      className="py-16 sm:py-24 lg:py-28 bg-[#3B060D] text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
+      className="py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         {/* Centered Header & Centered Filter Pills */}
-        <div className="max-w-2xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
+        <Reveal className="max-w-2xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
             {t.services.badge}
           </h2>
@@ -81,19 +82,19 @@ export default function Services() {
               })}
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* 6 Crisp Centered Warm-Ivory Cards (Zero Redundant Eyebrow Tags) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-          {visibleDepartments.map((dept) => {
+          {visibleDepartments.map((dept, idx) => {
             const media = departmentMedia[dept.key];
             const imageSrc = media?.image || "/images/nova-office-advisory.jpg";
             const objectPos = media?.objectPos || "object-center";
 
             return (
+              <Reveal key={dept.key} delayMs={(idx % 3) * 80} className="h-full">
               <article
-                key={dept.key}
-                className="group bg-[#F7F3EE] text-[#1A1315] rounded-md overflow-hidden shadow-lg shadow-black/25 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+                className="group h-full bg-[#F7F3EE] text-[#1A1315] rounded-md overflow-hidden shadow-lg shadow-black/25 hover:shadow-2xl hover:shadow-black/40 ring-1 ring-white/10 hover:ring-[#E8C9CE]/40 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5"
               >
                 <div>
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2B0409]">
@@ -113,46 +114,46 @@ export default function Services() {
                     <p className="text-sm text-neutral-700 leading-relaxed">
                       {dept.description}
                     </p>
+                    {dept.key === "permit_visa_advisory" && (
+                      <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#5B0810] pt-1.5">
+                        <Link
+                          href="/calisma-izni-dosya-danismanligi"
+                          className="hover:text-[#2B0409] underline underline-offset-4"
+                        >
+                          {language === "tr" ? "Çalışma İzni" : "Work Permit"}
+                        </Link>
+                        <span className="text-[#5B0810]/35">·</span>
+                        <Link
+                          href="/antalya-ikamet-izni-danismanligi"
+                          className="hover:text-[#2B0409] underline underline-offset-4"
+                        >
+                          {language === "tr" ? "İkamet" : "Residence"}
+                        </Link>
+                        <span className="text-[#5B0810]/35">·</span>
+                        <Link
+                          href="/ogrenci-vizesi-danismanligi"
+                          className="hover:text-[#2B0409] underline underline-offset-4"
+                        >
+                          {language === "tr" ? "Öğrenci Vizesi" : "Student Visa"}
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* Clean Centered Card Footer With Dedicated SEO Guide Links on the Permit/Visa Card */}
-                <div className="px-5 sm:px-6 py-3.5 border-t border-[#5B0810]/12 bg-[#EFE9E1]/70 flex flex-col items-center gap-2">
+                {/* Uniform Card Footer Bar — Every Card's "Teklif Al" Aligns Exactly */}
+                <div className="px-5 sm:px-6 py-3.5 border-t border-[#5B0810]/12 bg-[#EFE9E1]/70 group-hover:bg-[#EFE9E1] transition-colors flex items-center justify-center">
                   <a
                     href="#iletisim"
                     onClick={(e) => handleSelectService(e, dept.key)}
                     className="inline-flex items-center justify-center gap-1.5 min-h-[36px] text-sm font-semibold text-[#5B0810] hover:text-[#2B0409] transition-colors cursor-pointer"
                   >
                     <span>{t.services.ctaCard}</span>
-                    <ArrowRight size={14} />
+                    <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
-
-                  {dept.key === "permit_visa_advisory" && (
-                    <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-700 pt-1 border-t border-[#5B0810]/10 w-full">
-                      <Link
-                        href="/calisma-izni-dosya-danismanligi"
-                        className="hover:text-[#5B0810] underline underline-offset-4"
-                      >
-                        {language === "tr" ? "Çalışma İzni" : "Work Permit"}
-                      </Link>
-                      <span className="text-[#5B0810]/30">·</span>
-                      <Link
-                        href="/antalya-ikamet-izni-danismanligi"
-                        className="hover:text-[#5B0810] underline underline-offset-4"
-                      >
-                        {language === "tr" ? "İkamet" : "Residence"}
-                      </Link>
-                      <span className="text-[#5B0810]/30">·</span>
-                      <Link
-                        href="/ogrenci-vizesi-danismanligi"
-                        className="hover:text-[#5B0810] underline underline-offset-4"
-                      >
-                        {language === "tr" ? "Öğrenci Vizesi" : "Student Visa"}
-                      </Link>
-                    </div>
-                  )}
                 </div>
               </article>
+              </Reveal>
             );
           })}
         </div>

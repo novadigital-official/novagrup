@@ -50,7 +50,7 @@ const homeFaqJsonLd = {
       name: "Hangi il ve ilçelerde hizmet veriyorsunuz?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Merkez ofisimiz Antalya Kepez'dedir. Saha operasyonlarında Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya Organize Sanayi Bölgesi (OSB) ile Ege'de Bodrum, Marmaris ve Fethiye'ye hizmet veriyoruz. İzin, vize ve teşvik dosya danışmanlığında Türkiye geneli çevrimiçi ve yüz yüze destek sağlıyoruz.",
+        text: "Merkezimiz Antalya'dadır. Saha operasyonları ve otel animasyon prodüksiyonlarında Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya Organize Sanayi Bölgesi (OSB) ile Ege'de Bodrum, Marmaris ve Fethiye'ye hizmet veriyoruz. İzin, vize ve teşvik dosya danışmanlığında Türkiye geneli çevrimiçi ve yüz yüze destek sağlıyoruz.",
       },
     },
     {

@@ -5,6 +5,7 @@ import { Phone, Mail, MapPin, CheckCircle2, Loader2 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/lib/LanguageContext";
 import { LegalModal, LegalModalType } from "./LegalModals";
+import { Reveal } from "./Reveal";
 
 export default function ContactCTA() {
   const { language } = useLanguage();
@@ -119,12 +120,12 @@ export default function ContactCTA() {
   return (
     <section
       id="iletisim"
-      className="py-16 sm:py-24 lg:py-28 bg-[#2B0409] text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
+      className="py-16 sm:py-24 lg:py-28 bg-wine-deep text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left: Direct Office Info & Google Map */}
-          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+          {/* Left: Direct Office Info & Appointments */}
+          <Reveal className="lg:col-span-5 space-y-5 sm:space-y-6">
             <div className="space-y-3">
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E8C9CE]">
                 {language === "tr" ? "Merkez Ofis ve İletişim" : "Head Office & Contact"}
@@ -152,23 +153,27 @@ export default function ContactCTA() {
 
             <div className="rounded-md border border-white/15 bg-[#3B060D] p-5 space-y-3">
               <div className="flex items-center justify-between text-xs text-[#E8C9CE] uppercase tracking-[0.14em] font-semibold">
-                <span>{language === "tr" ? "Ofis Konumu" : "Office Location"}</span>
-                <span>Kepez · Antalya</span>
+                <span>{language === "tr" ? "Hizmet Bölgesi ve Görüşme" : "Service Area & Appointments"}</span>
+                <span>Antalya · Ege</span>
               </div>
               <p className="text-sm text-white/85 leading-relaxed">
-                {siteConfig.company.address}
+                {language === "tr"
+                  ? "Antalya merkezli ekibimizle işletme yerinde keşif yapıyor veya randevulu yüz yüze/çevrimiçi görüşme sağlıyoruz."
+                  : "Our Antalya-based team provides on-site briefings and scheduled in-person or online consultations."}
               </p>
-              <p className="text-xs text-white/60">
-                Pazartesi - Cumartesi, 09:00 - 18:30 | MERSİS: {siteConfig.company.mersis}
+              <p className="text-xs text-white/65">
+                {language === "tr" ? "Çalışma Saatleri: Pazartesi - Cumartesi, 09:00 - 18:30" : "Hours: Monday - Saturday, 09:00 - 18:30"}
               </p>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=K%C3%BClt%C3%BCr+Mahallesi+3856+Sokak+Kepez+Antalya"
+                href={`https://wa.me/905070871789?text=${encodeURIComponent(
+                  "Merhaba, NOVA Global ile görüşme ve randevu planlamak istiyorum."
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-sm px-4 py-2.5 transition-colors"
               >
                 <MapPin size={14} className="text-[#E8C9CE]" />
-                <span>{language === "tr" ? "Google Haritalar'da Yol Tarifi Al" : "Open in Google Maps"}</span>
+                <span>{language === "tr" ? "WhatsApp'tan Randevu Planla" : "Schedule via WhatsApp"}</span>
               </a>
             </div>
 
@@ -177,10 +182,18 @@ export default function ContactCTA() {
                 ? "Şirketimiz 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş bulma aracılığı yapmaz. Vize, ikamet ve çalışma izni süreçlerinde yalnızca dosya hazırlık rehberliği sunulur; nihai karar yetkisi ilgili resmi kurumlara aittir."
                 : "NOVA Global is not a private employment agency under Turkish Law No. 4904. For visa and permit applications, we strictly provide document guidance; final decisions rest solely with official authorities."}
             </p>
-          </div>
+          </Reveal>
 
           {/* Right: Warm Ivory Form Sheet (16px inputs prevent iOS auto-zoom) */}
-          <div className="lg:col-span-7 bg-[#F7F3EE] text-[#1A1315] rounded-md shadow-xl shadow-black/25 p-6 sm:p-9 lg:p-11">
+          <Reveal delayMs={100} className="lg:col-span-7 bg-[#F7F3EE] text-[#1A1315] rounded-md shadow-xl shadow-black/25 p-6 sm:p-9 lg:p-11">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[#5B0810]/15">
+              <h3 className="text-base sm:text-lg font-semibold text-[#1A1315]">
+                {language === "tr" ? "Hızlı Teklif ve Ön Değerlendirme" : "Quick Proposal Request"}
+              </h3>
+              <span className="text-xs font-medium text-[#5B0810]">
+                {language === "tr" ? "Aynı iş günü içinde dönüş" : "Same-day response"}
+              </span>
+            </div>
             {formState === "sent" ? (
               <div className="py-14 text-center space-y-3">
                 <CheckCircle2 size={34} className="text-[#5B0810] mx-auto" />
@@ -359,7 +372,7 @@ export default function ContactCTA() {
                 </button>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { scrollToSection } from "@/lib/scroll";
+import { Reveal } from "./Reveal";
 
 export default function StatsBar() {
   const { t } = useLanguage();
@@ -17,12 +18,12 @@ export default function StatsBar() {
   return (
     <section
       aria-label="Hizmet kanalları"
-      className="py-16 sm:py-24 lg:py-28 bg-[#F7F3EE] text-[#1A1315] border-b border-[#5B0810]/12"
+      className="py-16 sm:py-24 lg:py-28 bg-ivory-editorial text-[#1A1315] border-b border-[#5B0810]/12"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left: Clear Audience Routing (Businesses vs Individuals) */}
-          <div className="lg:col-span-6 space-y-6 sm:space-y-8">
+          <Reveal className="lg:col-span-6 space-y-6 sm:space-y-8">
             <div className="space-y-3">
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#5B0810]">
                 {t.overview.eyebrow}
@@ -37,7 +38,7 @@ export default function StatsBar() {
 
             {/* Two Distinct Structured Audience Lanes (Zero Overlap With WhyUs) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="bg-white border border-[#5B0810]/12 rounded-md p-5 flex flex-col justify-between gap-4">
+              <div className="bg-white border border-[#5B0810]/12 hover:border-[#5B0810]/30 hover:shadow-md transition-all duration-300 rounded-md p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5B0810]">
                     01 · Kurumsal
@@ -59,7 +60,7 @@ export default function StatsBar() {
                 </a>
               </div>
 
-              <div className="bg-white border border-[#5B0810]/12 rounded-md p-5 flex flex-col justify-between gap-4">
+              <div className="bg-white border border-[#5B0810]/12 hover:border-[#5B0810]/30 hover:shadow-md transition-all duration-300 rounded-md p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5B0810]">
                     02 · Bireysel
@@ -81,10 +82,10 @@ export default function StatsBar() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Documentary Factory Floor Visual Bridging Into Services */}
-          <div className="lg:col-span-6 space-y-2.5">
+          <Reveal delayMs={120} className="lg:col-span-6 space-y-2.5">
             <div className="relative aspect-[16/10] w-full rounded-md overflow-hidden bg-[#2B0409] ring-1 ring-[#5B0810]/15">
               <Image
                 src="/images/nova-factory-operations.jpg"
@@ -98,7 +99,7 @@ export default function StatsBar() {
               <span>{t.overview.photoCaptionLeft}</span>
               <span className="whitespace-nowrap shrink-0">{t.overview.photoCaptionRight}</span>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

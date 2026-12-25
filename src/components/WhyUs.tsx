@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/lib/LanguageContext";
+import { Reveal } from "./Reveal";
 
 export default function WhyUs() {
   const { t } = useLanguage();
@@ -9,11 +10,11 @@ export default function WhyUs() {
   return (
     <section
       id="neden-nova"
-      className="py-16 sm:py-24 lg:py-28 bg-[#3B060D] text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
+      className="py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-5 space-y-2.5">
+          <Reveal className="lg:col-span-5 space-y-2.5">
             <div className="relative aspect-[16/10] lg:aspect-[4/3] w-full rounded-md overflow-hidden bg-black/30 ring-1 ring-white/15">
               <Image
                 src="/images/nova-office-advisory.jpg"
@@ -24,12 +25,12 @@ export default function WhyUs() {
               />
             </div>
             <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[#E8C9CE]/75 pt-0.5">
-              <span>Antalya Merkez Ofis</span>
-              <span>Kepez · Kültür Mah.</span>
+              <span>NOVA Global Danışmanlık</span>
+              <span>Antalya · Türkiye</span>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+          <Reveal delayMs={100} className="lg:col-span-7 space-y-6 sm:space-y-8">
             <div className="space-y-2.5 max-w-xl">
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E8C9CE]">
                 {t.whyUs.badge}
@@ -46,7 +47,7 @@ export default function WhyUs() {
               {t.whyUs.advantages.map((adv, idx) => (
                 <div
                   key={adv.title}
-                  className="bg-[#2B0409] border border-white/12 rounded-md p-5 space-y-1.5"
+                  className="bg-[#2B0409]/90 border border-white/12 hover:border-[#E8C9CE]/30 transition-colors rounded-md p-5 space-y-1.5"
                 >
                   <span className="text-[11px] font-semibold tracking-[0.14em] text-[#E8C9CE]/80">
                     0{idx + 1}
@@ -58,7 +59,7 @@ export default function WhyUs() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

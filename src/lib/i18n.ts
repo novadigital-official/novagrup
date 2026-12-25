@@ -108,7 +108,7 @@ export const content = {
           number: "01",
           title: "Ücretsiz Ön Görüşme",
           description:
-            "Tesisinizin iş kapsamını veya izin/vize dosyanızı telefonla ya da Antalya Kepez ofisimizde dinleyip değerlendiriyoruz.",
+            "Tesisinizin iş kapsamını veya izin/vize dosyanızı telefonla ya da randevulu yüz yüze görüşmede değerlendiriyoruz.",
         },
         {
           number: "02",
@@ -149,7 +149,7 @@ export const content = {
         {
           title: "Kayıtlı Tüzel Kişilik ve Fatura",
           description:
-            "NOVA Global Ltd. Şti. (MERSİS: 0632159982000001) çatısı altında yazılı sözleşme ve resmi faturalı çalışma düzeni.",
+            "NOVA Global Ltd. Şti. çatısı altında yazılı hizmet sözleşmesi ve resmi faturalı çalışma düzeni.",
         },
         {
           title: "4904, 6458 ve 6735 Tam Uyum",
@@ -181,7 +181,7 @@ export const content = {
         },
         {
           q: "Hangi il ve ilçelerde hizmet veriyorsunuz?",
-          a: "Merkez ofisimiz Antalya Kepez'dedir. Saha operasyonları ve otel animasyon prodüksiyonlarında Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya Organize Sanayi Bölgesi (OSB) ile Ege'de Bodrum, Marmaris ve Fethiye'ye hizmet veriyoruz. İzin, vize ve teşvik dosya danışmanlığında Türkiye geneli çevrimiçi ve yüz yüze destek sağlıyoruz.",
+          a: "Merkezimiz Antalya'dadır. Saha operasyonları ve otel animasyon prodüksiyonlarında Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya Organize Sanayi Bölgesi (OSB) ile Ege'de Bodrum, Marmaris ve Fethiye'ye hizmet veriyoruz. İzin, vize ve teşvik dosya danışmanlığında Türkiye geneli çevrimiçi ve yüz yüze destek sağlıyoruz.",
         },
         {
           q: "Teklif ve ön değerlendirme için ne kadar bekleriz?",
@@ -359,7 +359,7 @@ export const content = {
         {
           title: "Registered Entity & Invoicing",
           description:
-            "Operated under NOVA Global Ltd. Şti. (MERSİS: 0632159982000001) with formal written agreements and invoicing.",
+            "Operated under NOVA Global Ltd. Şti. with formal written service agreements and corporate invoicing.",
         },
         {
           title: "Full Regulatory Compliance",

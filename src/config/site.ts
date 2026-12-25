@@ -4,13 +4,8 @@ export const siteConfig = {
   company: {
     name: "NOVA ORGANİZASYON",
     legalName: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ",
-    mersis: "0632159982000001",
-    taxOffice: "Antalya Kurumlar V.D.",
-    taxNo: "632 159 9820",
-    city: "Kepez / ANTALYA",
-    address: "Kültür Mah. 3856 Sk. 1. Yeşil Yayla Apt. No:2 İç Kapı No:1 Kepez / Antalya",
-    director: "Çelebi ASAL",
-    tradeRegistry: "Antalya Ticaret Sicili Müdürlüğü (TTSG: 11.09.2026, Sayı: 11164)",
+    city: "Antalya / Türkiye",
+    address: "Antalya / Türkiye",
   },
   contact: {
     phone: "0507 087 17 89",
