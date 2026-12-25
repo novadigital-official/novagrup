@@ -18,15 +18,15 @@ const homeFaqJsonLd = {
       name: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi aracılığı yapar mı?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Hayır. NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz kendi saha ekibimiz ve sorumlumuzla üstlendiğimiz otel ve fabrika operasyon hizmetleri (hizmet alımı) ile çalışma izni, ikamet izni, öğrenci vizesi ve devlet teşvikleri dosya danışmanlığı ile sınırlıdır.",
+        text: "Hayır. NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz kendi saha ekibimizle üstlendiğimiz otel ve fabrika operasyon hizmetleri (hizmet alımı), otel sahne/animasyon prodüksiyonu ile çalışma izni, ikamet izni, öğrenci vizesi ve teşvik dosya danışmanlığı ile sınırlıdır.",
       },
     },
     {
       "@type": "Question",
-      name: "Otel restoran servisi, kat hizmetleri ve fabrika saha operasyonu nasıl yürütülür?",
+      name: "Otel restoran servisi, kat hizmetleri, animasyon ve fabrika operasyonu nasıl yürütülür?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "İşletmenin sezon veya vardiya programına göre yapılacak iş kalemleri yazılı sözleşmeyle netleştirilir. Operasyon, NOVA Global'in kendi saha ekibi ve başında duran sabit saha sorumlusu tarafından bağımsız hizmet alımı modeliyle yürütülür ve resmi fatura ile belgelenir.",
+        text: "İşletmenin sezon, akşam programı veya vardiya takvimine göre yapılacak iş kalemleri yazılı sözleşmeyle netleştirilir. Operasyon, NOVA Global'in kendi saha ekibi ve sabit proje sorumlusu tarafından bağımsız hizmet alımı modeliyle yürütülür ve resmi fatura ile belgelenir.",
       },
     },
     {

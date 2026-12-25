@@ -20,9 +20,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NOVA GLOBAL | Otel & Fabrika Operasyonu, İzin & Vize Danışmanlığı",
+  title: "NOVA GLOBAL | Otel, Fabrika Operasyonu & İzin, Vize Danışmanlığı",
   description:
-    "Antalya ve Ege otellerinde servis, banket, kat hizmetleri ile fabrika saha operasyonları; çalışma izni, ikamet ve öğrenci vizesi dosya danışmanlığı.",
+    "Antalya ve Ege otellerinde restoran, kat hizmetleri, animasyon şovları ve fabrika operasyonları; çalışma izni, ikamet ve öğrenci vizesi dosya danışmanlığı.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -35,7 +35,9 @@ export const metadata: Metadata = {
   },
   keywords: [
     "antalya otel kat hizmetleri temizlik operasyonu",
+    "antalya otel animasyon sahne şovları canlı müzik",
     "otel tesis hizmet alımı antalya",
+    "antalya fabrika paketleme saha operasyonu",
     "antalya çalışma izni dosya danışmanlığı",
     "antalya ikamet izni danışmanlığı",
     "öğrenci vizesi başvuru dosyası danışmanlığı",
@@ -67,24 +69,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: "https://www.novaorganizasyon7.com.tr",
-    title: "NOVA GLOBAL | Otel Operasyon, Çalışma İzni & Vize Danışmanlığı",
+    title: "NOVA GLOBAL | Otel, Fabrika Operasyonu & İzin, Vize Danışmanlığı",
     description:
-      "Antalya ve Ege otelleri için kat hizmetleri, temizlik ve banket operasyonu; işletmeler ve bireyler için çalışma izni, ikamet ve öğrenci vizesi danışmanlığı.",
+      "Antalya ve Ege otellerinde restoran, kat hizmetleri, animasyon şovları ve fabrika operasyonları; çalışma izni, ikamet ve öğrenci vizesi dosya danışmanlığı.",
     siteName: "NOVA GLOBAL",
     images: [
       {
         url: "/images/nova-hero-service.jpg",
         width: 1200,
         height: 675,
-        alt: "NOVA GLOBAL Antalya Otel Servis, Fabrika Operasyon ve İzin Danışmanlığı",
+        alt: "NOVA GLOBAL Antalya Otel Restoran, Fabrika Operasyonu ve İzin Danışmanlığı",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NOVA GLOBAL | Otel Operasyon, Çalışma İzni & Vize Danışmanlığı",
+    title: "NOVA GLOBAL | Otel, Fabrika Operasyonu & İzin, Vize Danışmanlığı",
     description:
-      "Antalya ve Ege otelleri için kat hizmetleri, temizlik ve banket operasyonu; işletmeler ve bireyler için çalışma izni, ikamet ve öğrenci vizesi danışmanlığı.",
+      "Antalya ve Ege otellerinde restoran, kat hizmetleri, animasyon şovları ve fabrika operasyonları; çalışma izni, ikamet ve öğrenci vizesi dosya danışmanlığı.",
   },
 };
 
@@ -158,6 +160,15 @@ const jsonLd = {
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Antalya", "Türkiye"],
       serviceType: "Kurumsal Etkinlik ve Banket Operasyonu",
+    },
+    {
+      "@type": "Service",
+      name: "Otel Animasyon, Sahne Şovları ve Canlı Müzik Prodüksiyonu",
+      description:
+        "Antalya ve Ege 5 yıldızlı resort otelleri için profesyonel dans revüleri, akrobasi, canlı müzik ve sezonluk akşam sahne şovları prodüksiyon yönetimi.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Bodrum", "Marmaris"],
+      serviceType: "Otel Animasyon ve Sahne Prodüksiyonu",
     },
     {
       "@type": "Service",

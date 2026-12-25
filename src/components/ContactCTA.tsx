@@ -27,8 +27,8 @@ export default function ContactCTA() {
       fb_service: "Otel Restoran, Servis ve Banket Operasyonu",
       factory_ops: "Fabrika, Paketleme ve Depo Saha Operasyonu",
       housekeeping: "Otel Kat Hizmetleri ve Genel Alan Temizliği",
-      work_permit: "Çalışma İzni Dosya Hazırlık Danışmanlığı",
-      permit_visa_advisory: "Antalya İkamet İzni (e-İkamet) Dosya Danışmanlığı",
+      animation_concert: "Otel Animasyon, Sahne Şovları ve Canlı Müzik",
+      permit_visa_advisory: "Çalışma İzni, İkamet ve Öğrenci Vizesi Danışmanlığı",
       congress_events: "Kongre Organizasyonu, SGK ve KOSGEB Teşvikleri",
     };
 
@@ -263,6 +263,12 @@ export default function ContactCTA() {
                       </option>
                       <option value="Otel Kat Hizmetleri ve Genel Alan Temizliği">
                         Otel Kat Hizmetleri ve Genel Alan Temizliği
+                      </option>
+                      <option value="Otel Animasyon, Sahne Şovları ve Canlı Müzik">
+                        Otel Animasyon, Sahne Şovları ve Canlı Müzik
+                      </option>
+                      <option value="Çalışma İzni, İkamet ve Öğrenci Vizesi Danışmanlığı">
+                        Çalışma İzni, İkamet ve Öğrenci Vizesi Danışmanlığı
                       </option>
                       <option value="Çalışma İzni Dosya Hazırlık Danışmanlığı">
                         Çalışma İzni Dosya Hazırlık Danışmanlığı
