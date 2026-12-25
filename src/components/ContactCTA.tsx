@@ -139,7 +139,7 @@ export default function ContactCTA() {
               </p>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-white/15 text-sm text-white/85">
+            <div className="space-y-2.5 pt-4 border-t border-white/15 text-sm text-white/85">
               <a href="tel:05070871789" className="flex items-center gap-3 min-h-[36px] hover:text-white transition-colors">
                 <Phone size={15} className="text-[#E8C9CE] shrink-0" />
                 <span className="font-semibold text-white">0507 087 17 89</span>
@@ -148,25 +148,28 @@ export default function ContactCTA() {
                 <Mail size={15} className="text-[#E8C9CE] shrink-0" />
                 <span className="break-all">{siteConfig.contact.email}</span>
               </a>
-              <div className="flex items-start gap-3">
-                <MapPin size={15} className="text-[#E8C9CE] shrink-0 mt-1" />
-                <span className="text-white/80 leading-relaxed">{siteConfig.company.address}</span>
-              </div>
-              <p className="text-xs text-white/60 pt-1">
-                Pazartesi - Cumartesi, 09:00 - 18:30 | MERSİS: {siteConfig.company.mersis}
-              </p>
             </div>
 
-            <div className="rounded-md overflow-hidden ring-1 ring-white/15 bg-black/20">
-              <iframe
-                title="NOVA Global Antalya Merkez Ofis Konumu"
-                src="https://maps.google.com/maps?q=K%C3%BClt%C3%BCr%20Mahallesi%203856%20Sokak%20Kepez%20Antalya&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="190"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="block w-full h-[180px] sm:h-[205px]"
-              />
+            <div className="rounded-md border border-white/15 bg-[#3B060D] p-5 space-y-3">
+              <div className="flex items-center justify-between text-xs text-[#E8C9CE] uppercase tracking-[0.14em] font-semibold">
+                <span>{language === "tr" ? "Ofis Konumu" : "Office Location"}</span>
+                <span>Kepez · Antalya</span>
+              </div>
+              <p className="text-sm text-white/85 leading-relaxed">
+                {siteConfig.company.address}
+              </p>
+              <p className="text-xs text-white/60">
+                Pazartesi - Cumartesi, 09:00 - 18:30 | MERSİS: {siteConfig.company.mersis}
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=K%C3%BClt%C3%BCr+Mahallesi+3856+Sokak+Kepez+Antalya"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-sm px-4 py-2.5 transition-colors"
+              >
+                <MapPin size={14} className="text-[#E8C9CE]" />
+                <span>{language === "tr" ? "Google Haritalar'da Yol Tarifi Al" : "Open in Google Maps"}</span>
+              </a>
             </div>
 
             <p className="text-xs text-white/65 leading-relaxed pt-2 border-t border-white/15">

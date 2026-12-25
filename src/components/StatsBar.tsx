@@ -94,9 +94,9 @@ export default function StatsBar() {
                 className="object-cover object-center"
               />
             </div>
-            <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[#5B0810]/80 pt-0.5">
+            <div className="flex items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-[#5B0810]/80 pt-0.5">
               <span>{t.overview.photoCaptionLeft}</span>
-              <span>{t.overview.photoCaptionRight}</span>
+              <span className="whitespace-nowrap shrink-0">{t.overview.photoCaptionRight}</span>
             </div>
           </div>
         </div>
