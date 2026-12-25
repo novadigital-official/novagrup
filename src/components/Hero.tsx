@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowDownRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { scrollToSection } from "@/lib/scroll";
 import { siteConfig } from "@/config/site";
@@ -8,6 +9,14 @@ import { siteConfig } from "@/config/site";
 export default function Hero() {
   const { t } = useLanguage();
   const encodedWa = encodeURIComponent(t.whatsapp.prefilledText);
+
+  const jumpToCategory = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    category: "operations" | "advisory"
+  ) => {
+    window.dispatchEvent(new CustomEvent("nova-filter-category", { detail: category }));
+    scrollToSection(e, "hizmetler");
+  };
 
   return (
     <section
@@ -36,8 +45,8 @@ export default function Hero() {
 
       {/* Main Content */}
       <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-6 pt-22 pb-10 md:pt-40 md:pb-20">
-        {/* Mobile Unobstructed Clear Photo Frame (zero text overlapping faces) */}
-        <div className="md:hidden relative aspect-[16/10] w-full rounded-sm overflow-hidden mb-7 ring-1 ring-white/15 bg-black/30">
+        {/* Mobile Unobstructed Clear Photo Frame */}
+        <div className="md:hidden relative aspect-[16/10] w-full rounded-md overflow-hidden mb-7 ring-1 ring-white/15 bg-black/30">
           <Image
             src="/images/nova-hero-service.jpg"
             alt="Antalya 5 yıldızlı otel restoranında servis hazırlığı yapan kadın personel ekibi"
@@ -84,21 +93,42 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom 3-Item Index Strip */}
+      {/* Interactive Quick-Jump Strip Connecting Hero Directly Into Services */}
       <div className="relative z-10 border-t border-white/15 bg-[#1E0206]/80 backdrop-blur-xs">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs sm:text-[13px] text-white/85">
-          <div className="flex items-center gap-3">
-            <span className="text-[#E8C9CE]/75 text-[11px] font-semibold">01</span>
-            <span>{t.hero.badge1}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-[#E8C9CE]/75 text-[11px] font-semibold">02</span>
-            <span>{t.hero.badge2}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-[#E8C9CE]/75 text-[11px] font-semibold">03</span>
-            <span>{t.hero.badge3}</span>
-          </div>
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-xs sm:text-[13px] text-white/85">
+          <a
+            href="#hizmetler"
+            onClick={(e) => jumpToCategory(e, "operations")}
+            className="group flex items-center justify-between sm:justify-start gap-3 hover:text-white transition-colors"
+          >
+            <span className="flex items-center gap-2.5">
+              <span className="text-[#E8C9CE]/75 text-[11px] font-semibold">01</span>
+              <span>{t.hero.badge1}</span>
+            </span>
+            <ArrowDownRight size={14} className="text-[#E8C9CE]/70 group-hover:text-white shrink-0" />
+          </a>
+          <a
+            href="#hizmetler"
+            onClick={(e) => jumpToCategory(e, "operations")}
+            className="group flex items-center justify-between sm:justify-start gap-3 hover:text-white transition-colors"
+          >
+            <span className="flex items-center gap-2.5">
+              <span className="text-[#E8C9CE]/75 text-[11px] font-semibold">02</span>
+              <span>{t.hero.badge2}</span>
+            </span>
+            <ArrowDownRight size={14} className="text-[#E8C9CE]/70 group-hover:text-white shrink-0" />
+          </a>
+          <a
+            href="#hizmetler"
+            onClick={(e) => jumpToCategory(e, "advisory")}
+            className="group flex items-center justify-between sm:justify-start gap-3 hover:text-white transition-colors"
+          >
+            <span className="flex items-center gap-2.5">
+              <span className="text-[#E8C9CE]/75 text-[11px] font-semibold">03</span>
+              <span>{t.hero.badge3}</span>
+            </span>
+            <ArrowDownRight size={14} className="text-[#E8C9CE]/70 group-hover:text-white shrink-0" />
+          </a>
         </div>
       </div>
     </section>

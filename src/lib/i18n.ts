@@ -25,40 +25,42 @@ export const content = {
       primaryCta: "Ücretsiz Ön Görüşme ve Teklif",
       secondaryCta: "Hizmetleri İnceleyin",
     },
-    stats: {
-      stat1Value: "Kendi Saha Ekibimiz",
-      stat1Sub: "Otel restoranı, kat hizmetleri ve fabrika hattında başında duran sabit saha sorumlusu.",
-      stat2Value: "Sözleşmeli ve Faturalı",
-      stat2Sub: "Tüm hizmet alımı ve danışmanlık işleri yazılı kapsam ve resmi fatura ile yürütülür.",
-      stat3Value: "İzin ve Vize Dosya Takibi",
-      stat3Sub: "6735 çalışma izni, Antalya e-İkamet ve yurt dışı öğrenci vizesinde eksiksiz evrak hazırlığı.",
-      stat4Value: "Antalya ve Ege Geneli",
-      stat4Sub: "Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OSB ve Ege otellerinde aktif destek.",
+    overview: {
+      eyebrow: "İki Ana Hizmet Kanalı",
+      title: "İster işletmeniz için saha operasyonu, ister resmi izin dosyanız için birebir rehberlik.",
+      subtitle:
+        "Antalya merkezli ekibimizle otel ve fabrika sahasındaki günlük iş yükünü üstleniyor; çalışma izni, ikamet ve öğrenci vizesi başvurularında evrak sürecini hatasız yönetiyoruz.",
+      track1Title: "Otel ve Fabrika İşletmeleri",
+      track1Desc:
+        "Restoran servisi, banket, kat hizmetleri, paketleme ve depo saha operasyonları ile 6735 çalışma izni ve SGK/KOSGEB teşvik dosyaları.",
+      track1Cta: "Kurumsal hizmetleri incele",
+      track2Title: "Bireysel Başvuru Sahipleri",
+      track2Desc:
+        "Antalya kısa dönem, öğrenci ve aile ikamet izni (e-İkamet) ile yurt dışı üniversite ve dil okulu öğrenci vizesi dosya hazırlığı.",
+      track2Link1: "Antalya İkamet İzni",
+      track2Link2: "Öğrenci Vizesi",
+      photoCaptionLeft: "Fabrika ve Paketleme Saha Operasyonu",
+      photoCaptionRight: "Antalya · OSB",
     },
     services: {
-      badge: "Hizmet Alanlarımız",
-      title: "İşletmelere ve bireylere nasıl destek oluyoruz?",
+      badge: "Hizmetlerimiz",
+      title: "Hangi alanda destek arıyorsunuz?",
       subtitle:
-        "Her hizmet kalemimiz açık kapsam, net bütçe ve yasal mevzuata tam uyumla yürütülür. İhtiyacınıza uygun alanı seçip aynı gün teklif alabilirsiniz.",
-      ctaCard: "Bu hizmet için teklif al",
+        "İhtiyacınız olan hizmeti seçip doğrudan teklif isteyebilir veya izin/vize sayfalarımızdan tüm evrak detaylarını inceleyebilirsiniz.",
+      ctaCard: "Teklif Al",
       filters: [
-        { id: "all" as ServiceCategory, label: "Tüm Hizmetler (6)" },
-        { id: "operations" as ServiceCategory, label: "Otel ve Fabrika Operasyonu" },
-        { id: "advisory" as ServiceCategory, label: "İzin, Vize ve Teşvik" },
+        { id: "all" as ServiceCategory, label: "Tümü" },
+        { id: "operations" as ServiceCategory, label: "Otel & Fabrika" },
+        { id: "advisory" as ServiceCategory, label: "İzin, Vize & Teşvik" },
       ],
       departments: [
         {
           key: "fb_service",
           category: "operations" as ServiceCategory,
-          tag: "Otel Restoran & Banket",
+          tag: "Otel Operasyonu",
           title: "Otel Restoran, Servis ve Banket Operasyonu",
           description:
-            "5 yıldızlı otellerin açık büfe, alakart restoran ve gala davetlerinde masa düzeni, servis akışı ve salon koordinasyonunu kendi saha ekibimizle yürütüyoruz.",
-          highlights: [
-            "Kahvaltı, öğle ve akşam restoran servis düzeni",
-            "Gala, düğün ve kongre banket operasyonu",
-            "Sabit saha sorumlusu ile günlük kalite takibi",
-          ],
+            "5 yıldızlı otellerin açık büfe, alakart restoran ve gala davetlerinde masa düzeni ve servis akışını kendi saha ekibimizle yönetiyoruz.",
         },
         {
           key: "factory_ops",
@@ -66,12 +68,7 @@ export const content = {
           tag: "Fabrika & Üretim",
           title: "Fabrika, Paketleme ve Depo Saha Operasyonu",
           description:
-            "Antalya OSB ve sanayi tesislerinde paketleme, etiketleme ve yardımcı tesis operasyonlarını bağımsız hizmet alımı sözleşmesiyle kendi ekibimizle üstleniyoruz.",
-          highlights: [
-            "Paketleme, ayrıştırma ve hat destek operasyonu",
-            "Vardiya programına uyumlu saha koordinasyonu",
-            "Resmi sözleşmeli ve faturalı kurumsal hizmet",
-          ],
+            "Antalya OSB ve üretim tesislerinde paketleme, ayrıştırma ve vardiya uyumlu yardımcı saha hizmetlerini sözleşmeli olarak üstleniyoruz.",
         },
         {
           key: "housekeeping",
@@ -79,12 +76,7 @@ export const content = {
           tag: "Kat Hizmetleri",
           title: "Otel Kat Hizmetleri ve Genel Alan Temizliği",
           description:
-            "Otel misafir odaları, lobi, SPA ve ortak alanların günlük ve sezonluk hijyen operasyonunu kendi ekipmanımız ve saha sorumlumuzla yönetiyoruz.",
-          highlights: [
-            "Oda hazırlığı, lobi ve ortak alan hijyeni",
-            "Sezon açılışı detaylı temizlik ve günlük bakım",
-            "Otel hijyen standartlarına uygun düzenli kontrol",
-          ],
+            "Misafir odaları, lobi, SPA ve ortak alanlarda kendi ekipmanımız ve sabit saha sorumlumuzla günlük ve sezonluk hijyen operasyonu.",
         },
         {
           key: "work_permit",
@@ -92,104 +84,90 @@ export const content = {
           tag: "6735 Çalışma İzni",
           title: "Çalışma İzni Dosya ve Süreç Danışmanlığı",
           description:
-            "İşverenlerin mevcut yabancı çalışanları için Çalışma ve Sosyal Güvenlik Bakanlığı kriter incelemesi, ilk başvuru ve süre uzatma dosya hazırlığı sunuyoruz.",
-          highlights: [
-            "6735 sayılı Kanun işyeri kriter ve kota analizi",
-            "Yurt içi, yurt dışı ilk başvuru ve uzatma dosyası",
-            "e-İzin sistemi başvuru ve evrak kontrol rehberliği",
-          ],
+            "İşverenlerin mevcut yabancı çalışanları için 6735 kriter kontrolü, ilk başvuru, süre uzatma ve e-İzin dosya hazırlık rehberliği.",
         },
         {
           key: "permit_visa_advisory",
           category: "advisory" as ServiceCategory,
-          tag: "İkamet & Öğrenci Vizesi",
-          title: "Antalya İkamet İzni ve Öğrenci Vizesi Danışmanlığı",
+          tag: "İkamet & Vize",
+          title: "Antalya İkamet İzni ve Öğrenci Vizesi",
           description:
-            "Antalya kısa dönem, öğrenci ve aile ikamet izni (e-İkamet) başvuruları ile yurt dışı üniversite ve dil okulu öğrenci vizesi dosya hazırlığında birebir rehberlik veriyoruz.",
-          highlights: [
-            "e-İkamet form düzeni ve randevu dosya kontrolü",
-            "Yurt dışı üniversite ve dil okulu vize evrak listesi",
-            "Niyet mektubu, finansal belge ve randevu hazırlığı",
-          ],
+            "Kısa dönem, öğrenci ve aile e-İkamet başvuruları ile yurt dışı üniversite ve dil okulu öğrenci vizesi dosya hazırlık danışmanlığı.",
         },
         {
           key: "congress_events",
           category: "advisory" as ServiceCategory,
           tag: "Kongre & Teşvik",
-          title: "Kongre Organizasyonu, SGK ve KOSGEB Teşvikleri",
+          title: "Kongre Organizasyonu, SGK ve KOSGEB",
           description:
-            "ANFAŞ ve kongre otellerinde etkinlik saha yönetimi ile işletmelerin yararlanabileceği SGK prim teşviki, KOSGEB ve fuar destekleri dosya takibini yapıyoruz.",
-          highlights: [
-            "Kongre ve fuarlarda kayıt, karşılama ve salon düzeni",
-            "SGK işveren prim teşviki uygunluk analizi",
-            "KOSGEB ve Ticaret Bakanlığı destek dosya hazırlığı",
-          ],
+            "ANFAŞ ve otel kongrelerinde salon koordinasyonu ile işletmelerin SGK prim teşviki, KOSGEB ve fuar destekleri dosya takibi.",
         },
       ],
     },
     workflow: {
       badge: "4 Adımda İşleyiş",
-      title: "Süreç nasıl ilerliyor?",
+      title: "Bize ulaştıktan sonra süreç nasıl ilerliyor?",
       subtitle:
-        "İlk görüşmeden teslimata kadar kapsam, evrak listesi, takvim ve maliyet en başta yazılı olarak netleşir.",
+        "İlk görüşmeden teslimata kadar görev kapsamı, evrak listesi ve toplam bütçe işe başlamadan önce yazılı olarak netleşir.",
       steps: [
         {
           number: "01",
           title: "Ücretsiz Ön Görüşme",
           description:
-            "Otel, fabrika veya tesisinizin iş kapsamını ya da ikamet, vize ve çalışma izni durumunuzu telefonla veya Antalya ofisimizde değerlendiriyoruz.",
+            "Tesisinizin iş kapsamını veya izin/vize dosyanızı telefonla ya da Antalya Kepez ofisimizde dinleyip değerlendiriyoruz.",
         },
         {
           number: "02",
           title: "Yazılı Kapsam ve Teklif",
           description:
-            "Operasyon planını veya resmi başvuru evrak listesini ve net hizmet bedelini sürpriz kalem olmadan yazılı paylaşıyoruz.",
+            "Saha planını veya resmi evrak listesini ve net hizmet bedelini sürpriz kalem olmadan 24 saat içinde paylaşıyoruz.",
         },
         {
           number: "03",
-          title: "Ekip veya Dosya Hazırlığı",
+          title: "Ekip veya Dosya Kurulumu",
           description:
-            "Tesis hizmetlerinde kendi saha ekibimizi ve sorumlumuzu planlıyor; izin ve vize danışmanlığında başvuru dosyanızı eksiksiz derliyoruz.",
+            "Operasyon işlerinde kendi saha ekibimizi ve sorumlumuzu planlıyor; danışmanlıkta başvuru dosyanızı eksiksiz derliyoruz.",
         },
         {
           number: "04",
           title: "Düzenli Takip ve Fatura",
           description:
-            "Süreç boyunca sabit tek yetkili muhatapla düzenli kontrol, bilgilendirme ve resmi faturalı teslimat sağlıyoruz.",
+            "Süreç boyunca sabit tek proje sorumlusuyla düzenli kontrol, bilgilendirme ve resmi faturalı teslimat sağlıyoruz.",
         },
       ],
     },
     whyUs: {
-      badge: "Neden NOVA Global?",
-      title: "Sahada ve dosyada hata payını sıfıra indiren düzen",
+      badge: "Bölge Ağı ve Kurumsal Güvence",
+      title: "Antalya merkez ofisimizden sahaya ve resmi kurumlara tek elden takip",
       subtitle:
-        "Antalya'daki turizm ve sanayi işletmelerinin gerçek saha ihtiyaçlarını biliyor; tüm operasyon ve dosya süreçlerini yasal zeminde yürütüyoruz.",
+        "Slogan değil somut işleyiş: açık adres, kayıtlı tüzel kişilik, yerel saha ağı ve güncel mevzuata tam uyum.",
       advantages: [
         {
-          title: "Tek Yetkili Muhatap",
+          title: "Aktif Hizmet Bölgelerimiz",
           description:
-            "Hem saha operasyonlarında hem de izin/vize dosyalarında doğrudan ulaşabileceğiniz sabit bir proje sorumlunuz olur.",
+            "Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OSB ile Ege’de Bodrum, Marmaris ve Fethiye (dosya danışmanlığı Türkiye geneli).",
         },
         {
-          title: "Antalya Merkezli Hızlı Müdahale",
+          title: "Sabit Proje Sorumlusu",
           description:
-            "Kepez merkez ofisimizden Belek, Kundu, Lara, Kemer, Alanya, Antalya OSB ve Ege hattına aynı gün saha desteği veriyoruz.",
+            "Otel, fabrika veya bireysel dosya sürecinizde her aşamada doğrudan ulaşabileceğiniz tek yetkili iletişim kişisi.",
+        },
+        {
+          title: "Kayıtlı Tüzel Kişilik ve Fatura",
+          description:
+            "NOVA Global Ltd. Şti. (MERSİS: 0632159982000001) çatısı altında yazılı sözleşme ve resmi faturalı çalışma düzeni.",
         },
         {
           title: "4904, 6458 ve 6735 Tam Uyum",
           description:
-            "Hizmet alımı sözleşmelerinde ve izin/vize dosya danışmanlığında tüm resmi mevzuata ve yasal sınırlara eksiksiz uyuyoruz.",
-        },
-        {
-          title: "Şeffaf ve Önceden Belli Bütçe",
-          description:
-            "İşe başlamadan önce kararlaştırılan tutar dışında gizli ücret çıkarılmaz; tüm hizmetler resmi fatura ile belgelenir.",
+            "Bağımsız hizmet alımı sözleşmelerinde ve izin/vize dosya rehberliğinde yasal sınırlara ve resmi kurum kurallarına tam bağlılık.",
         },
       ],
     },
     faq: {
       badge: "Merak Edilenler",
-      title: "Sık sorulan sorular",
+      title: "Karar vermeden önce sık sorulanlar",
+      sideNote: "Aradığınız yanıtı bulamadınız mı? Aynı gün bilgi almak için doğrudan arayabilirsiniz.",
       items: [
         {
           q: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi aracılığı yapar mı?",
@@ -263,40 +241,42 @@ export const content = {
       primaryCta: "Request Free Consultation",
       secondaryCta: "Explore Services",
     },
-    stats: {
-      stat1Value: "Dedicated Field Teams",
-      stat1Sub: "On-site supervisors overseeing restaurant service, housekeeping, and industrial lines.",
-      stat2Value: "Contracted & Invoiced",
-      stat2Sub: "Every operational engagement and advisory file is covered by formal written agreements.",
-      stat3Value: "Permit & Visa Files",
-      stat3Sub: "Compliant documentation for Law 6735 work permits, Antalya e-Ikamet, and student visas.",
-      stat4Value: "Antalya & Aegean Coast",
-      stat4Sub: "Active field support across Belek, Kundu, Lara, Kemer, Alanya, Antalya OIZ, and Bodrum.",
+    overview: {
+      eyebrow: "Two Clear Service Tracks",
+      title: "Field operations for enterprises, and structured permit guidance for applicants.",
+      subtitle:
+        "From our Antalya headquarters, we handle daily hotel and factory support operations and prepare compliant work permit, residence, and student visa files.",
+      track1Title: "Hotels & Industrial Plants",
+      track1Desc:
+        "Restaurant service, banquet, housekeeping, packaging and warehouse operations alongside Law 6735 work permits and SGK/KOSGEB grants.",
+      track1Cta: "Explore corporate services",
+      track2Title: "Individual Applicants",
+      track2Desc:
+        "Antalya short-term, student, and family e-Ikamet residence permits as well as abroad university and language school student visas.",
+      track2Link1: "Antalya Residence Permit",
+      track2Link2: "Student Visa",
+      photoCaptionLeft: "Factory & Packaging Floor Operations",
+      photoCaptionRight: "Antalya · OIZ",
     },
     services: {
-      badge: "Service Areas",
-      title: "How we support businesses and applicants",
+      badge: "Our Services",
+      title: "Which service do you need?",
       subtitle:
-        "Clear scope, transparent pricing, and full regulatory compliance across every operational and advisory line.",
-      ctaCard: "Request proposal for this service",
+        "Select a service below to request a same-day quote or open the dedicated guide pages for full document requirements.",
+      ctaCard: "Request Quote",
       filters: [
-        { id: "all" as ServiceCategory, label: "All Services (6)" },
-        { id: "operations" as ServiceCategory, label: "Hotel & Factory Operations" },
-        { id: "advisory" as ServiceCategory, label: "Permit, Visa & Grants" },
+        { id: "all" as ServiceCategory, label: "All" },
+        { id: "operations" as ServiceCategory, label: "Hotel & Factory" },
+        { id: "advisory" as ServiceCategory, label: "Permits, Visas & Grants" },
       ],
       departments: [
         {
           key: "fb_service",
           category: "operations" as ServiceCategory,
-          tag: "Hotel Dining & Banquet",
+          tag: "Hotel Operations",
           title: "Hotel Restaurant, Dining & Banquet Operations",
           description:
-            "End-to-end buffet, a-la-carte restaurant service, and gala banquet coordination delivered by our own supervised hospitality teams.",
-          highlights: [
-            "Breakfast, lunch, and dinner restaurant table flow",
-            "Gala, wedding, and congress banquet operations",
-            "Dedicated on-site supervisor with daily quality checks",
-          ],
+            "End-to-end buffet, a-la-carte dining, and gala banquet service delivered by our own supervised hospitality teams.",
         },
         {
           key: "factory_ops",
@@ -304,12 +284,7 @@ export const content = {
           tag: "Factory & Production",
           title: "Factory, Packaging & Warehouse Operations",
           description:
-            "Packaging, sorting, and auxiliary industrial floor operations in Antalya OIZ and plants managed under formal service contracts.",
-          highlights: [
-            "Packaging, sorting, and line support operations",
-            "Shift-aligned industrial floor coordination",
-            "Contracted and fully invoiced corporate service",
-          ],
+            "Contracted packaging, sorting, and shift-aligned auxiliary floor operations across Antalya OIZ and industrial plants.",
         },
         {
           key: "housekeeping",
@@ -317,12 +292,7 @@ export const content = {
           tag: "Housekeeping",
           title: "Hotel Housekeeping & Facility Cleaning",
           description:
-            "Daily and seasonal room, lobby, SPA, and common-area cleaning managed with our own equipment and on-site supervisors.",
-          highlights: [
-            "Guest room readiness, lobby, and common-area hygiene",
-            "Pre-season deep cleaning and daily maintenance",
-            "Consistent supervision matched to 5-star hotel standards",
-          ],
+            "Daily and seasonal guest room, lobby, SPA, and common-area cleaning with our own equipment and on-site supervisors.",
         },
         {
           key: "work_permit",
@@ -330,104 +300,90 @@ export const content = {
           tag: "Law 6735 Work Permit",
           title: "Work Permit File & Process Advisory",
           description:
-            "Ministry of Labor eligibility review, document verification, and application file preparation for employers' existing foreign staff.",
-          highlights: [
-            "Law 6735 workplace criteria and quota pre-check",
-            "Initial domestic/abroad and renewal file preparation",
-            "e-Permit portal filing guidance and document review",
-          ],
+            "Law 6735 workplace criteria check, initial and renewal documentation, and e-Permit portal guidance for employers.",
         },
         {
           key: "permit_visa_advisory",
           category: "advisory" as ServiceCategory,
-          tag: "Residence & Student Visa",
-          title: "Antalya Residence Permit & Student Visa Advisory",
+          tag: "Residence & Visa",
+          title: "Antalya Residence Permit & Student Visa",
           description:
-            "One-on-one file preparation guidance for Antalya short-term, student, and family e-Ikamet permits and abroad university/language student visas.",
-          highlights: [
-            "e-Ikamet form accuracy and appointment file review",
-            "Abroad university and language school visa checklists",
-            "Statement of purpose, financial docs, and appointment prep",
-          ],
+            "Structured file preparation for short-term, student, and family e-Ikamet permits and abroad university/language student visas.",
         },
         {
           key: "congress_events",
           category: "advisory" as ServiceCategory,
           tag: "Congress & Grants",
-          title: "Congress Management, SGK & KOSGEB Grants",
+          title: "Congress Events, SGK & KOSGEB Grants",
           description:
             "On-site coordination for ANFAS and resort congresses alongside SGK payroll incentive and KOSGEB grant documentation.",
-          highlights: [
-            "Congress registration desks, hosting, and hall flow",
-            "SGK employer payroll incentive eligibility review",
-            "KOSGEB and Ministry of Trade grant file preparation",
-          ],
         },
       ],
     },
     workflow: {
       badge: "4-Step Process",
-      title: "How we work",
+      title: "How we move from inquiry to delivery",
       subtitle:
-        "Scope, checklist, schedule, and fees are put in writing before work starts.",
+        "Deliverables, checklists, and fixed pricing are confirmed in writing before any work begins.",
       steps: [
         {
           number: "01",
           title: "Free Initial Briefing",
           description:
-            "We review your hotel or factory operational workload or your permit/visa case by phone or at our Antalya office.",
+            "We review your operational workload or permit/visa case by phone or at our Antalya Kepez office.",
         },
         {
           number: "02",
           title: "Written Scope & Quote",
           description:
-            "We deliver a clear written plan, document checklist, and fixed service fee with no hidden costs.",
+            "We issue a clear operational plan or checklist with transparent pricing within 24 hours.",
         },
         {
           number: "03",
           title: "Team or File Setup",
           description:
-            "We deploy our own supervised field team for operations, or assemble a complete application file for permits and visas.",
+            "We organize our own supervised field team for operations, or assemble your complete permit/visa application file.",
         },
         {
           number: "04",
           title: "Follow-Up & Invoicing",
           description:
-            "A single accountable point of contact provides ongoing updates, quality checks, and fully invoiced delivery.",
+            "One dedicated coordinator provides ongoing checks, updates, and fully invoiced delivery.",
         },
       ],
     },
     whyUs: {
-      badge: "Why NOVA Global?",
-      title: "Reliable execution on the floor and on paper",
+      badge: "Regional Network & Accountability",
+      title: "Single-point coordination from our Antalya office to the field",
       subtitle:
-        "Built around real Antalya hospitality and industrial schedules with full legal compliance.",
+        "Concrete reliability: registered corporate entity, local field reach, and strict legal compliance.",
       advantages: [
         {
-          title: "Single Point of Contact",
+          title: "Active Service Regions",
           description:
-            "One dedicated coordinator oversees every operational contract or advisory file directly.",
+            "Antalya Central, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OIZ, Bodrum, Marmaris, and Fethiye (advisory nationwide).",
         },
         {
-          title: "Fast Antalya-Based Support",
+          title: "Dedicated Coordinator",
           description:
-            "Same-day coordination from our Kepez headquarters across Antalya resorts, Antalya OIZ, and Aegean properties.",
+            "One accountable contact overseeing every stage of your operational contract or application file.",
         },
         {
-          title: "Full Legal Compliance",
+          title: "Registered Entity & Invoicing",
+          description:
+            "Operated under NOVA Global Ltd. Şti. (MERSİS: 0632159982000001) with formal written agreements and invoicing.",
+        },
+        {
+          title: "Full Regulatory Compliance",
           description:
             "Strict adherence to Turkish Laws 4904, 6458, and 6735 across service contracts and permit advisory.",
-        },
-        {
-          title: "Transparent Fixed Fees",
-          description:
-            "Agreed upfront pricing backed by formal corporate invoicing with zero surprise extras.",
         },
       ],
     },
     faq: {
       badge: "FAQ",
       title: "Frequently asked questions",
+      sideNote: "Have a specific question? Call us directly for a same-day answer.",
       items: [
         {
           q: "Is NOVA Global a Private Employment Agency (İŞKUR ÖİB)?",

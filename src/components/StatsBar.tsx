@@ -1,59 +1,91 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { scrollToSection } from "@/lib/scroll";
 
 export default function StatsBar() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
 
-  const pillars = [
-    { title: t.stats.stat1Value, desc: t.stats.stat1Sub },
-    { title: t.stats.stat2Value, desc: t.stats.stat2Sub },
-    { title: t.stats.stat3Value, desc: t.stats.stat3Sub },
-    { title: t.stats.stat4Value, desc: t.stats.stat4Sub },
-  ];
+  const jumpToOperations = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    window.dispatchEvent(new CustomEvent("nova-filter-category", { detail: "operations" }));
+    scrollToSection(e, "hizmetler");
+  };
 
   return (
     <section
-      aria-label="Sahada ne yapıyoruz"
-      className="py-16 sm:py-24 lg:py-32 bg-[#F7F3EE] text-[#1A1315] border-b border-[#5B0810]/12"
+      aria-label="Hizmet kanalları"
+      className="py-16 sm:py-24 lg:py-28 bg-[#F7F3EE] text-[#1A1315] border-b border-[#5B0810]/12"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left: Clear Explanatory Overview on Warm Ivory */}
+          {/* Left: Clear Audience Routing (Businesses vs Individuals) */}
           <div className="lg:col-span-6 space-y-6 sm:space-y-8">
-            <div className="space-y-3 sm:space-y-4">
+            <div className="space-y-3">
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#5B0810]">
-                {language === "tr" ? "Otel ve Fabrika Sahasında" : "Hospitality & Industrial Operations"}
+                {t.overview.eyebrow}
               </p>
               <h2 className="text-2xl sm:text-4xl font-semibold text-[#1A1315] leading-[1.15] tracking-[-0.025em]">
-                {language === "tr"
-                  ? "Turizmde kesintisiz servis, üretimde düzenli saha operasyonu."
-                  : "Hospitality precision on the coast, shift discipline on the factory floor."}
+                {t.overview.title}
               </h2>
               <p className="text-[15px] sm:text-base text-neutral-700 leading-relaxed">
-                {language === "tr"
-                  ? "Otellerin restoran servisi, banket ve kat hizmetlerini; fabrika ve paketleme tesislerinin yardımcı saha operasyonlarını kendi ekibimiz ve saha sorumlumuzla yönetiyoruz. Aynı zamanda şirketler ve bireysel başvuru sahipleri için çalışma izni, Antalya ikamet izni ve öğrenci vizesi dosyalarını güncel mevzuata uygun şekilde hazırlıyoruz."
-                  : "We manage hotel restaurant, banquet, housekeeping, and industrial facility support with our own supervised field teams, while preparing compliant work permit, Antalya residence permit, and student visa files."}
+                {t.overview.subtitle}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 sm:gap-y-6 pt-6 border-t border-[#5B0810]/20">
-              {pillars.map((item, idx) => (
-                <div key={item.title} className="space-y-1">
-                  <span className="block text-[11px] font-semibold tracking-[0.16em] text-[#5B0810]">
-                    0{idx + 1}
+            {/* Two Distinct Structured Audience Lanes (Zero Overlap With WhyUs) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="bg-white border border-[#5B0810]/12 rounded-md p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-1.5">
+                  <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5B0810]">
+                    01 · Kurumsal
                   </span>
-                  <h3 className="text-sm font-semibold text-[#1A1315]">{item.title}</h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
+                  <h3 className="text-[15px] font-semibold text-[#1A1315]">
+                    {t.overview.track1Title}
+                  </h3>
+                  <p className="text-sm text-neutral-600 leading-relaxed">
+                    {t.overview.track1Desc}
+                  </p>
                 </div>
-              ))}
+                <a
+                  href="#hizmetler"
+                  onClick={jumpToOperations}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B0810] hover:text-[#2B0409] transition-colors cursor-pointer"
+                >
+                  <span>{t.overview.track1Cta}</span>
+                  <ArrowRight size={13} />
+                </a>
+              </div>
+
+              <div className="bg-white border border-[#5B0810]/12 rounded-md p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-1.5">
+                  <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5B0810]">
+                    02 · Bireysel
+                  </span>
+                  <h3 className="text-[15px] font-semibold text-[#1A1315]">
+                    {t.overview.track2Title}
+                  </h3>
+                  <p className="text-sm text-neutral-600 leading-relaxed">
+                    {t.overview.track2Desc}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-[#5B0810]">
+                  <Link href="/antalya-ikamet-izni-danismanligi" className="hover:underline">
+                    {t.overview.track2Link1} →
+                  </Link>
+                  <Link href="/ogrenci-vizesi-danismanligi" className="hover:underline">
+                    {t.overview.track2Link2} →
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Right: Authentic Documentary Factory Floor Photograph */}
+          {/* Right: Documentary Factory Floor Visual Bridging Into Services */}
           <div className="lg:col-span-6 space-y-2.5">
-            <div className="relative aspect-[16/10] w-full rounded-sm overflow-hidden bg-[#2B0409] ring-1 ring-[#5B0810]/15">
+            <div className="relative aspect-[16/10] w-full rounded-md overflow-hidden bg-[#2B0409] ring-1 ring-[#5B0810]/15">
               <Image
                 src="/images/nova-factory-operations.jpg"
                 alt="Antalya üretim ve paketleme tesisinde çalışan saha ekibi"
@@ -62,9 +94,9 @@ export default function StatsBar() {
                 className="object-cover object-center"
               />
             </div>
-            <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[#5B0810]/80 pt-1">
-              <span>{language === "tr" ? "Fabrika ve Paketleme Saha Operasyonu" : "Factory & Packaging Floor Operations"}</span>
-              <span>Antalya · OSB</span>
+            <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[#5B0810]/80 pt-0.5">
+              <span>{t.overview.photoCaptionLeft}</span>
+              <span>{t.overview.photoCaptionRight}</span>
             </div>
           </div>
         </div>

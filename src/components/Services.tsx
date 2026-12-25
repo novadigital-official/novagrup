@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { ServiceCategory } from "@/lib/i18n";
 import { scrollToSection } from "@/lib/scroll";
@@ -17,8 +18,19 @@ const departmentMedia: Record<string, { image: string; objectPos: string }> = {
 };
 
 export default function Services() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<ServiceCategory>("all");
+
+  useEffect(() => {
+    const handleCategoryJump = (evt: Event) => {
+      const cat = (evt as CustomEvent<ServiceCategory>).detail;
+      if (cat === "all" || cat === "operations" || cat === "advisory") {
+        setActiveFilter(cat);
+      }
+    };
+    window.addEventListener("nova-filter-category", handleCategoryJump);
+    return () => window.removeEventListener("nova-filter-category", handleCategoryJump);
+  }, []);
 
   const visibleDepartments =
     activeFilter === "all"
@@ -36,12 +48,12 @@ export default function Services() {
   return (
     <section
       id="hizmetler"
-      className="py-16 sm:py-24 lg:py-32 bg-[#3B060D] text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
+      className="py-16 sm:py-24 lg:py-28 bg-[#3B060D] text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        {/* Editorial Header + Mobile-Safe Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 mb-10 sm:mb-16 border-b border-white/15">
-          <div className="max-w-xl space-y-3">
+        {/* Clean Header + Compact Filter Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
+          <div className="max-w-xl space-y-2.5">
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E8C9CE]">
               {t.services.badge}
             </p>
@@ -53,7 +65,7 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="flex gap-5 sm:gap-7 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-1">
+          <div className="inline-flex items-center gap-1.5 bg-[#2B0409] p-1 rounded-md border border-white/15 self-start lg:self-auto overflow-x-auto max-w-full no-scrollbar">
             {t.services.filters.map((filter) => {
               const isActive = activeFilter === filter.id;
               return (
@@ -61,10 +73,10 @@ export default function Services() {
                   key={filter.id}
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`pb-2.5 text-sm font-medium whitespace-nowrap transition-colors border-b-2 cursor-pointer shrink-0 ${
+                  className={`px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] font-semibold rounded-sm whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
-                      ? "border-white text-white"
-                      : "border-transparent text-white/60 hover:text-white/90"
+                      ? "bg-[#F7F3EE] text-[#2B0409]"
+                      : "text-white/75 hover:text-white"
                   }`}
                 >
                   {filter.label}
@@ -74,88 +86,83 @@ export default function Services() {
           </div>
         </div>
 
-        {/* 3x2 Gallery Grid with Scannable Scope Bullets */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-12 sm:gap-y-16">
-          {visibleDepartments.map((dept, index) => {
+        {/* 6 Crisp Warm-Ivory Cards on Deep Wine Burgundy (100% Scannable, Zero Text-Wall Clutter) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+          {visibleDepartments.map((dept) => {
             const media = departmentMedia[dept.key];
             const imageSrc = media?.image || "/images/nova-office-advisory.jpg";
             const objectPos = media?.objectPos || "object-center";
 
             return (
-              <article key={dept.key} className="group flex flex-col justify-between">
+              <article
+                key={dept.key}
+                className="group bg-[#F7F3EE] text-[#1A1315] rounded-md overflow-hidden shadow-lg shadow-black/25 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+              >
                 <div>
-                  <div className="relative aspect-[16/10] w-full rounded-sm overflow-hidden bg-black/30 ring-1 ring-white/15 mb-5">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2B0409]">
                     <Image
                       src={imageSrc}
                       alt={dept.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className={`object-cover ${objectPos} group-hover:scale-[1.03] transition-transform duration-700 ease-out`}
+                      className={`object-cover ${objectPos} group-hover:scale-[1.03] transition-transform duration-500 ease-out`}
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[11px] font-medium tracking-[0.16em] uppercase text-[#E8C9CE]/90 mb-2">
-                    <span>{dept.tag}</span>
-                    <span>0{index + 1}</span>
+
+                  <div className="p-5 sm:p-6 space-y-2.5">
+                    <span className="inline-block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5B0810]">
+                      {dept.tag}
+                    </span>
+                    <h3 className="text-[17px] sm:text-lg font-semibold text-[#1A1315] leading-snug">
+                      {dept.title}
+                    </h3>
+                    <p className="text-sm text-neutral-700 leading-relaxed">
+                      {dept.description}
+                    </p>
                   </div>
-                  <h3 className="text-lg font-semibold text-white leading-snug mb-2.5">
-                    {dept.title}
-                  </h3>
-                  <p className="text-sm text-white/80 leading-relaxed mb-4">
-                    {dept.description}
-                  </p>
-                  <ul className="space-y-1.5 mb-5 border-t border-white/12 pt-3.5 text-[13px] text-white/75">
-                    {dept.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span className="text-[#E8C9CE] mt-0.5 shrink-0">—</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                <div className="pt-1">
+                {/* Crisp Card Footer Bar With Direct Quote + Dedicated Guide Links Where Applicable */}
+                <div className="px-5 sm:px-6 py-3.5 border-t border-[#5B0810]/12 bg-[#EFE9E1]/65 flex flex-wrap items-center justify-between gap-2">
                   <a
                     href="#iletisim"
                     onClick={(e) => handleSelectService(e, dept.key)}
-                    className="inline-flex items-center min-h-[40px] text-sm font-medium text-white border-b border-white/40 hover:border-white transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[36px] text-sm font-semibold text-[#5B0810] hover:text-[#2B0409] transition-colors cursor-pointer"
                   >
-                    {t.services.ctaCard}
+                    <span>{t.services.ctaCard}</span>
+                    <ArrowRight size={14} />
                   </a>
+
+                  {dept.key === "work_permit" && (
+                    <Link
+                      href="/calisma-izni-dosya-danismanligi"
+                      className="text-xs font-medium text-neutral-600 hover:text-[#5B0810] underline underline-offset-4"
+                    >
+                      {language === "tr" ? "Evrak Rehberi" : "Guide"}
+                    </Link>
+                  )}
+
+                  {dept.key === "permit_visa_advisory" && (
+                    <div className="flex items-center gap-3 text-xs font-medium text-neutral-600">
+                      <Link
+                        href="/antalya-ikamet-izni-danismanligi"
+                        className="hover:text-[#5B0810] underline underline-offset-4"
+                      >
+                        {language === "tr" ? "İkamet" : "Residence"}
+                      </Link>
+                      <span className="text-[#5B0810]/30">|</span>
+                      <Link
+                        href="/ogrenci-vizesi-danismanligi"
+                        className="hover:text-[#5B0810] underline underline-offset-4"
+                      >
+                        {language === "tr" ? "Öğrenci Vizesi" : "Student Visa"}
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </article>
             );
           })}
-        </div>
-
-        {/* Dedicated SEO & GEO Advisory Pages */}
-        <div className="mt-14 sm:mt-20 pt-8 sm:pt-10 border-t border-white/15 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
-          <Link
-            href="/antalya-ikamet-izni-danismanligi"
-            className="group flex items-center justify-between min-h-[48px] py-2 border-b border-white/20 hover:border-white transition-colors"
-          >
-            <span className="text-sm font-medium text-white/90 group-hover:text-white transition-colors">
-              Antalya İkamet İzni Dosya Danışmanlığı
-            </span>
-            <span className="text-xs text-[#E8C9CE] group-hover:text-white shrink-0 ml-3">Detay</span>
-          </Link>
-          <Link
-            href="/ogrenci-vizesi-danismanligi"
-            className="group flex items-center justify-between min-h-[48px] py-2 border-b border-white/20 hover:border-white transition-colors"
-          >
-            <span className="text-sm font-medium text-white/90 group-hover:text-white transition-colors">
-              Öğrenci Vizesi Başvuru Danışmanlığı
-            </span>
-            <span className="text-xs text-[#E8C9CE] group-hover:text-white shrink-0 ml-3">Detay</span>
-          </Link>
-          <Link
-            href="/calisma-izni-dosya-danismanligi"
-            className="group flex items-center justify-between min-h-[48px] py-2 border-b border-white/20 hover:border-white transition-colors"
-          >
-            <span className="text-sm font-medium text-white/90 group-hover:text-white transition-colors">
-              Çalışma İzni Dosya Danışmanlığı
-            </span>
-            <span className="text-xs text-[#E8C9CE] group-hover:text-white shrink-0 ml-3">Detay</span>
-          </Link>
         </div>
       </div>
     </section>

@@ -119,7 +119,7 @@ export default function ContactCTA() {
   return (
     <section
       id="iletisim"
-      className="py-16 sm:py-24 lg:py-32 bg-[#2B0409] text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
+      className="py-16 sm:py-24 lg:py-28 bg-[#2B0409] text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -157,7 +157,7 @@ export default function ContactCTA() {
               </p>
             </div>
 
-            <div className="rounded-sm overflow-hidden ring-1 ring-white/15 bg-black/20">
+            <div className="rounded-md overflow-hidden ring-1 ring-white/15 bg-black/20">
               <iframe
                 title="NOVA Global Antalya Merkez Ofis Konumu"
                 src="https://maps.google.com/maps?q=K%C3%BClt%C3%BCr%20Mahallesi%203856%20Sokak%20Kepez%20Antalya&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -177,7 +177,7 @@ export default function ContactCTA() {
           </div>
 
           {/* Right: Warm Ivory Form Sheet (16px inputs prevent iOS auto-zoom) */}
-          <div className="lg:col-span-7 bg-[#F7F3EE] text-[#1A1315] rounded-sm p-6 sm:p-9 lg:p-11">
+          <div className="lg:col-span-7 bg-[#F7F3EE] text-[#1A1315] rounded-md shadow-xl shadow-black/25 p-6 sm:p-9 lg:p-11">
             {formState === "sent" ? (
               <div className="py-14 text-center space-y-3">
                 <CheckCircle2 size={34} className="text-[#5B0810] mx-auto" />

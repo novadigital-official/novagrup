@@ -96,10 +96,10 @@ export default function AdvisoryLandingPage({
               <p className="text-base text-neutral-600 leading-relaxed">{scopeSubtitle}</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {scopeItems.map((item, idx) => (
-                <div key={item.title} className="pt-6 border-t border-[#5B0810]/25 space-y-2.5">
-                  <span className="block text-2xl font-extralight text-[#5B0810]">0{idx + 1}</span>
+                <div key={item.title} className="bg-white border border-[#5B0810]/12 rounded-md p-5 sm:p-6 space-y-2.5">
+                  <span className="block text-2xl font-light text-[#5B0810]">0{idx + 1}</span>
                   <h3 className="text-base font-semibold text-[#1A1315]">{item.title}</h3>
                   <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
                 </div>
@@ -117,10 +117,10 @@ export default function AdvisoryLandingPage({
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {processSteps.map((step, idx) => (
-                <div key={step.title} className="pt-6 border-t border-white/20 space-y-2.5">
-                  <span className="block text-3xl font-extralight text-[#E8C9CE]">0{idx + 1}</span>
+                <div key={step.title} className="bg-[#2B0409] border border-white/12 rounded-md p-5 sm:p-6 space-y-2.5">
+                  <span className="block text-2xl font-light text-[#E8C9CE]">0{idx + 1}</span>
                   <h3 className="text-base font-semibold text-white">{step.title}</h3>
                   <p className="text-sm text-white/75 leading-relaxed">{step.desc}</p>
                 </div>
@@ -141,9 +141,9 @@ export default function AdvisoryLandingPage({
                   Evrak listesi, süreç sınırları ve yasal işleyiş hakkında net bilgiler.
                 </p>
               </div>
-              <div className="lg:col-span-8 divide-y divide-[#5B0810]/20 border-y border-[#5B0810]/20">
+              <div className="lg:col-span-8 bg-white border border-[#5B0810]/12 rounded-md divide-y divide-[#5B0810]/12">
                 {faqs.map((f) => (
-                  <div key={f.q} className="py-6 space-y-2">
+                  <div key={f.q} className="p-5 sm:p-6 space-y-2">
                     <h3 className="text-base font-medium text-[#1A1315]">{f.q}</h3>
                     <p className="text-sm text-neutral-600 leading-relaxed">{f.a}</p>
                   </div>
