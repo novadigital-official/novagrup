@@ -8,12 +8,14 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="sss" className="py-20 sm:py-24 bg-[#F8F5F0] border-b border-black/[0.08] scroll-mt-16">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-4 space-y-2">
-            <p className="text-sm font-semibold text-[#6B1525]">{t.faq.badge}</p>
-            <h2 className="text-3xl font-bold text-[#2B0910] tracking-tight leading-tight">
+    <section id="sss" className="py-24 sm:py-28 bg-[#F5F2ED] border-b border-black/[0.08] scroll-mt-20">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4 space-y-3">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#5B0810]">
+              {t.faq.badge}
+            </p>
+            <h2 className="text-3xl font-semibold text-[#181516] tracking-[-0.025em] leading-tight">
               {t.faq.title}
             </h2>
           </div>
@@ -27,18 +29,18 @@ export default function Faq() {
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-6 py-5 text-left cursor-pointer"
+                    className="w-full flex items-center justify-between gap-6 py-6 text-left cursor-pointer"
                   >
-                    <span className="text-base font-semibold text-[#2B0910] leading-snug">
+                    <span className="text-base font-medium text-[#181516] leading-snug">
                       {item.q}
                     </span>
-                    <span className="text-xl font-normal text-[#6B1525] shrink-0">
+                    <span className="text-xl font-light text-[#5B0810] shrink-0">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
 
                   {isOpen && (
-                    <p className="pb-5 pr-8 text-sm leading-relaxed text-neutral-600">
+                    <p className="pb-6 pr-8 text-sm leading-relaxed text-neutral-600">
                       {item.a}
                     </p>
                   )}

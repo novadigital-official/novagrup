@@ -68,7 +68,11 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
           <p>
             Tüm sahne prodüksiyonu, etkinlik organizasyonu, tanımlı kapsamlı tesis temizlik hizmetleri ve kurumsal danışmanlık faaliyetleri; bağımsız hizmet veya danışmanlık sözleşmeleri çerçevesinde, yazılı kapsam ve resmi fatura ile yürütülür.
           </p>
-          <h4 className="text-[#4A0F1A] font-semibold text-sm">3. Bilgilendirme Niteliği</h4>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">3. Vize, İkamet İzni ve Çalışma İzni Danışmanlığı Sınırları</h4>
+          <p>
+            İkamet izni (e-İkamet), öğrenci vizesi ve mevcut çalışanlar için çalışma izni başvuru süreçlerinde sunulan hizmet yalnızca evrak kontrolü, dosya hazırlığı ve resmi süreç rehberliğidir. Nihai onay yetkisi münhasıran ilgili konsolosluklara, Göç İdaresi Başkanlığı’na ve Çalışma ve Sosyal Güvenlik Bakanlığı’na aittir; hiçbir başvuru için onay veya randevu garantisi verilmez, resmi devlet harçları başvuru sahibince doğrudan ilgili kamu/konsolosluk kanallarına ödenir ve 1136 sayılı Avukatlık Kanunu kapsamına giren hukuki temsil hizmeti sunulmaz.
+          </p>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">4. Bilgilendirme Niteliği</h4>
           <p>
             Web sitesindeki içerikler genel bilgilendirme amaçlıdır; kesin kapsam, süre ve bedel karşılıklı imzalanan yazılı sözleşme ile belirlenir.
           </p>

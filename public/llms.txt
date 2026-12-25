@@ -1,6 +1,6 @@
-# NOVA GLOBAL — Otel Sahne Prodüksiyon, Kurumsal Etkinlik ve Tesis Hizmetleri
+# NOVA GLOBAL — Otel Sahne Prodüksiyon, Kurumsal Etkinlik, İkamet ve Vize Dosya Danışmanlığı
 
-> Antalya ve Ege bölgesindeki otel ve kurumsal tesisler için sahne şovları, canlı müzik prodüksiyonu, kongre ve gala etkinlik yönetimi, tanımlı kapsamda tesis temizlik hizmetleri ve devlet teşvik danışmanlığı.
+> Antalya ve Ege bölgesindeki otel ve kurumsal tesisler için sahne şovları, canlı müzik prodüksiyonu, kongre ve gala etkinlik yönetimi, tanımlı kapsamda tesis temizlik hizmetleri, devlet teşvik danışmanlığı ile ikamet izni, öğrenci vizesi ve çalışma izni başvuru dosyası hazırlık danışmanlığı.
 
 - **Web Sitesi:** https://www.novaorganizasyon7.com.tr/
 - **Site Haritası:** https://www.novaorganizasyon7.com.tr/sitemap.xml
@@ -12,10 +12,14 @@
 - **Ana Kuruluş:** https://novadigital.com.tr
 
 ## Yasal Çerçeve
-- NOVA GLOBAL, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi temini aracılığı yapmaz. Tüm faaliyetler bağımsız prodüksiyon, etkinlik, danışmanlık ve tanımlı kapsamlı faturalı hizmet sözleşmeleri çerçevesinde yürütülür.
+- NOVA GLOBAL, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi temini aracılığı yapmaz.
+- İkamet izni, öğrenci vizesi ve çalışma izni süreçlerinde sunulan hizmet yalnızca evrak kontrolü, dosya hazırlığı ve başvuru rehberliğidir. Nihai onay yetkisi ilgili konsolosluklara, Göç İdaresi Başkanlığı'na ve Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi veya avukatlık temsili sunulmaz.
 
-## Hizmet Alanları
+## Hizmet Alanları ve Rehber Sayfalar
 - **Otel Sahne Şovları ve Canlı Müzik Prodüksiyonu:** Antalya ve Ege resort otelleri için dans grupları, akrobasi, canlı müzik ve sezonluk sahne prodüksiyon yönetimi.
 - **Kongre, Fuar ve Kurumsal Etkinlik Yönetimi:** ANFAŞ, kongre otelleri ve kurumsal lansmanlar için sahne, akreditasyon ve gala organizasyonu.
 - **Otel ve Tesis Temizlik Hizmetleri:** Kendi ekipman, sarf malzeme ve saha sorumlusuyla tanımlı kapsamda temizlik ve genel alan bakımı.
-- **Devlet Destekleri ve İdari Süreç Danışmanlığı:** SGK prim teşvikleri, KOSGEB destekleri, ihracat/fuar teşvikleri ve kurumsal evrak danışmanlığı.
+- **Devlet Destekleri ve Teşvik Danışmanlığı:** SGK prim teşvikleri, KOSGEB destekleri ve ihracat/fuar teşvikleri dosya yönetimi.
+- **Antalya İkamet İzni Dosya Danışmanlığı:** https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-danismanligi
+- **Öğrenci Vizesi Başvuru Dosyası Danışmanlığı:** https://www.novaorganizasyon7.com.tr/ogrenci-vizesi-danismanligi
+- **Çalışma İzni Dosya Hazırlık Danışmanlığı:** https://www.novaorganizasyon7.com.tr/calisma-izni-dosya-danismanligi

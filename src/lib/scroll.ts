@@ -3,25 +3,24 @@
 import React from "react";
 
 export function scrollToSection(e: React.MouseEvent<HTMLElement> | null, id: string) {
-  if (e) {
-    e.preventDefault();
-  }
   if (typeof window === "undefined") return;
 
-  const targetId = id.replace("#", "").replace("/", "");
+  const targetId = id.replace(/^\//, "").replace(/^#/, "");
   const element = document.getElementById(targetId);
 
   if (element) {
-    const navOffset = 72;
+    if (e) {
+      e.preventDefault();
+    }
+    const navOffset = 78;
     const elementPosition = element.getBoundingClientRect().top;
     const offsetPosition = elementPosition + window.pageYOffset - navOffset;
     window.scrollTo({
       top: offsetPosition,
       behavior: "smooth",
     });
-    window.history.pushState(null, "", `#${targetId}`);
-  } else {
-    // Fallback
-    window.location.hash = targetId;
+    window.history.pushState(null, "", `/#${targetId}`);
+  } else if (!e) {
+    window.location.href = `/#${targetId}`;
   }
 }

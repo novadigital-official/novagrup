@@ -1,6 +1,5 @@
 "use client";
 
-import { Check } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/lib/LanguageContext";
 import { scrollToSection } from "@/lib/scroll";
@@ -10,107 +9,70 @@ export default function Hero() {
   const { t } = useLanguage();
   const encodedWa = encodeURIComponent(t.whatsapp.prefilledText);
 
-  const showcaseCards = [
-    {
-      src: "/images/hotel-animation-concert.jpg",
-      alt: t.hero.photo1Tag,
-      tag: t.hero.photo1Tag,
-      pos: "object-center",
-      priority: true,
-    },
-    {
-      src: "/images/hotel-event.png",
-      alt: t.hero.photo2Tag,
-      tag: t.hero.photo2Tag,
-      pos: "object-center",
-      priority: true,
-    },
-    {
-      src: "/images/hotel-housekeeping.png",
-      alt: t.hero.photo3Tag,
-      tag: t.hero.photo3Tag,
-      pos: "object-[50%_18%]",
-      priority: false,
-    },
-    {
-      src: "/images/grant-incentive-consulting.jpg",
-      alt: t.hero.photo4Tag,
-      tag: t.hero.photo4Tag,
-      pos: "object-[50%_20%]",
-      priority: false,
-    },
-  ];
-
   return (
-    <section id="hero" className="hero-mesh pt-28 pb-16 sm:pt-36 sm:pb-24">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <p className="text-sm font-medium text-[#E4C35A]">
-              {t.hero.eyebrow}
-            </p>
+    <section
+      id="hero"
+      className="relative min-h-[82vh] flex flex-col justify-between bg-[#280408] text-white overflow-hidden"
+    >
+      {/* Full-Bleed Architectural Background Photography */}
+      <Image
+        src="/images/nova-stage-show.jpg"
+        alt="Antalya otel sahne prodüksiyonu ve kurumsal organizasyon"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#220408]/92 via-[#2B060B]/74 to-[#220408]/35"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#220408]/90 via-transparent to-black/25"
+      />
 
-            <h1 className="text-3xl sm:text-5xl font-bold text-white leading-[1.1] tracking-[-0.03em]">
-              {t.hero.headline}
-            </h1>
+      {/* Main Editorial Statement */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
+        <div className="max-w-2xl space-y-6">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/75">
+            {t.hero.eyebrow}
+          </p>
 
-            <p className="text-base text-white/80 leading-relaxed max-w-xl">
-              {t.hero.subheadline}
-            </p>
+          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-white leading-[1.08] tracking-[-0.03em]">
+            {t.hero.headline}
+          </h1>
 
-            <div className="flex flex-wrap gap-3 pt-1">
-              <a
-                href="#iletisim"
-                onClick={(e) => scrollToSection(e, "iletisim")}
-                className="px-6 py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#E4C35A] text-[#2B0910] font-semibold text-sm transition-colors cursor-pointer"
-              >
-                {t.hero.primaryCta}
-              </a>
-              <a
-                href={`${siteConfig.social.whatsappUrl}?text=${encodedWa}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/25 font-semibold text-sm transition-colors cursor-pointer"
-              >
-                WhatsApp ({t.nav.phone})
-              </a>
-            </div>
+          <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-xl font-normal">
+            {t.hero.subheadline}
+          </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-white/15 text-xs text-white/85">
-              {[t.hero.badge1, t.hero.badge2, t.hero.badge3].map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <Check size={14} className="text-[#E4C35A] shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#iletisim"
+              onClick={(e) => scrollToSection(e, "iletisim")}
+              className="px-7 py-3.5 rounded-md bg-white hover:bg-[#F5F2ED] text-[#280408] font-semibold text-sm transition-colors cursor-pointer"
+            >
+              {t.hero.primaryCta}
+            </a>
+            <a
+              href={`${siteConfig.social.whatsappUrl}?text=${encodedWa}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3.5 rounded-md bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors cursor-pointer"
+            >
+              WhatsApp ({t.nav.phone})
+            </a>
           </div>
+        </div>
+      </div>
 
-          <div className="lg:col-span-6">
-            <div className="grid grid-cols-2 gap-3.5">
-              {showcaseCards.map((card) => (
-                <a
-                  key={card.src}
-                  href="#hizmetler"
-                  onClick={(e) => scrollToSection(e, "hizmetler")}
-                  className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-[#1E060B] block border border-white/10"
-                >
-                  <Image
-                    src={card.src}
-                    alt={card.alt}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className={`object-cover ${card.pos} group-hover:scale-105 transition-transform duration-500`}
-                    priority={card.priority}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                  <span className="absolute bottom-3 left-3 right-3 text-xs font-medium text-white leading-snug">
-                    {card.tag}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
+      {/* Quiet Integrated Institutional Footer Bar */}
+      <div className="relative z-10 border-t border-white/15 bg-black/20 backdrop-blur-xs">
+        <div className="max-w-6xl mx-auto px-6 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-[13px] text-white/85">
+          <div>{t.hero.badge1}</div>
+          <div>{t.hero.badge2}</div>
+          <div>{t.hero.badge3}</div>
         </div>
       </div>
     </section>

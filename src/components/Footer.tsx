@@ -15,26 +15,26 @@ export default function Footer() {
     {
       title: t.footer.col1Title,
       links: [
-        { label: t.footer.col1Link1, href: "#hizmetler" },
-        { label: t.footer.col1Link2, href: "#hizmetler" },
-        { label: t.footer.col1Link3, href: "#hizmetler" },
-        { label: t.footer.col1Link4, href: "#hizmetler" },
-        { label: t.footer.col1Link5, href: "#hizmetler" },
+        { label: t.footer.col1Link1, href: "/#hizmetler" },
+        { label: t.footer.col1Link2, href: "/#hizmetler" },
+        { label: language === "tr" ? "Antalya İkamet İzni Danışmanlığı" : "Residence Permit Advisory", href: "/antalya-ikamet-izni-danismanligi" },
+        { label: language === "tr" ? "Öğrenci Vizesi Danışmanlığı" : "Student Visa Advisory", href: "/ogrenci-vizesi-danismanligi" },
+        { label: language === "tr" ? "Çalışma İzni Dosya Danışmanlığı" : "Work Permit File Advisory", href: "/calisma-izni-dosya-danismanligi" },
       ],
     },
     {
       title: t.footer.col2Title,
       links: [
-        { label: t.footer.col2Link1, href: "#neden-nova" },
-        { label: t.footer.col2Link2, href: "#is-akisi" },
-        { label: t.footer.col2Link3, href: "#sss" },
-        { label: t.footer.col2Link4, href: "#iletisim" },
+        { label: t.footer.col2Link1, href: "/#neden-nova" },
+        { label: t.footer.col2Link2, href: "/#is-akisi" },
+        { label: t.footer.col2Link3, href: "/#sss" },
+        { label: t.footer.col2Link4, href: "/#iletisim" },
       ],
     },
     {
       title: t.footer.col3Title,
       links: [
-        { label: t.footer.col3Link1, href: "#iletisim" },
+        { label: t.footer.col3Link1, href: "/#iletisim" },
         { label: t.footer.col3Link2, href: "https://wa.me/905070871789" },
         { label: t.footer.col3Link3, href: "tel:05070871789" },
         { label: t.footer.col3Link4, href: `mailto:${siteConfig.contact.email}` },
@@ -44,11 +44,11 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#2B0910] text-white/80">
+    <footer className="bg-[#280408] text-white/80">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">
-            <Link href="#hero" className="inline-flex items-center gap-3">
+            <Link href="/" className="inline-flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg overflow-hidden border border-white/20 bg-white flex items-center justify-center shrink-0">
                 <Image
                   src="/images/nova-emblem.jpg"
@@ -74,7 +74,7 @@ export default function Footer() {
 
           {footerLinks.map((group) => (
             <div key={group.title}>
-              <h4 className="text-[#E4C35A] font-semibold text-xs mb-4 tracking-wide uppercase">
+              <h4 className="text-white font-semibold text-xs mb-4 tracking-wide uppercase">
                 {group.title}
               </h4>
               <ul className="space-y-2.5 text-sm text-white/75">
@@ -92,8 +92,8 @@ export default function Footer() {
 
         <div className="py-4 border-t border-white/15 text-xs text-white/70 leading-relaxed">
           {language === "tr"
-            ? "Yasal Bilgilendirme: NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi temini aracılığı faaliyeti yürütmez. Tüm hizmetler yazılı sözleşme ve resmi fatura ile sunulur."
-            : "Legal Notice: NOVA GLOBAL is not a private employment agency under Turkish Law No. 4904 and does not mediate job placements. All services are delivered under written contracts and official invoicing."}
+            ? "Yasal Bilgilendirme: NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş bulma aracılığı yapmaz. İkamet izni, öğrenci vizesi ve çalışma izni süreçlerinde yalnızca dosya hazırlık danışmanlığı sunulur; nihai onay yetkisi resmi kurumlara aittir."
+            : "Legal Notice: NOVA GLOBAL is not a private employment agency under Turkish Law No. 4904. For residence permits, student visas, and work permits, we strictly provide application file guidance; final decisions rest solely with official authorities."}
         </div>
 
         <div className="py-5 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">

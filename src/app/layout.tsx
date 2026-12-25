@@ -13,9 +13,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NOVA GLOBAL | Otel Sahne Prodüksiyon & Kurumsal Etkinlik",
+  title: "NOVA GLOBAL | Sahne Prodüksiyon, İkamet & Vize Danışmanlığı",
   description:
-    "Antalya ve Ege bölgesindeki otel ve tesisler için sahne şovları, canlı müzik prodüksiyonu, kongre etkinlik yönetimi, tesis hizmetleri ve teşvik danışmanlığı.",
+    "Antalya otel sahne prodüksiyonu, kongre etkinlik yönetimi, tesis hizmetleri ile ikamet izni, öğrenci vizesi ve çalışma izni dosya danışmanlığı.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     "kurumsal gala banket organizasyonu antalya",
     "otel genel alan temizlik hizmetleri",
     "kosgeb sgk devlet teşvik danışmanlığı antalya",
+    "antalya ikamet izni danışmanlığı",
+    "öğrenci vizesi başvuru dosyası danışmanlığı",
+    "çalışma izni dosya hazırlık danışmanlığı antalya",
     "nova global antalya",
   ],
   authors: [{ name: "NOVA GLOBAL", url: "https://www.novaorganizasyon7.com.tr" }],
@@ -58,24 +61,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: "https://www.novaorganizasyon7.com.tr",
-    title: "NOVA GLOBAL | Otel Sahne Prodüksiyon & Kurumsal Etkinlik",
+    title: "NOVA GLOBAL | Sahne Prodüksiyon, İkamet & Vize Danışmanlığı",
     description:
-      "Antalya ve Ege otelleri için sahne şovları, canlı müzik prodüksiyonu, kongre etkinlik yönetimi, tesis hizmetleri ve teşvik danışmanlığı.",
+      "Antalya otel sahne prodüksiyonu, kongre etkinlik yönetimi, tesis hizmetleri ile ikamet izni, öğrenci vizesi ve çalışma izni dosya danışmanlığı.",
     siteName: "NOVA GLOBAL",
     images: [
       {
-        url: "/images/hotel-animation-concert.jpg",
+        url: "/images/nova-stage-show.jpg",
         width: 1200,
-        height: 630,
+        height: 900,
         alt: "NOVA GLOBAL Otel Sahne Prodüksiyon ve Kurumsal Etkinlik",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NOVA GLOBAL | Otel Sahne Prodüksiyon & Kurumsal Etkinlik",
+    title: "NOVA GLOBAL | Sahne Prodüksiyon, İkamet & Vize Danışmanlığı",
     description:
-      "Antalya ve Ege otelleri için sahne prodüksiyonu, kurumsal etkinlik yönetimi, tesis hizmetleri ve teşvik danışmanlığı.",
+      "Antalya otel sahne prodüksiyonu, kongre etkinlik yönetimi, tesis hizmetleri ile ikamet izni, öğrenci vizesi ve çalışma izni dosya danışmanlığı.",
   },
 };
 
@@ -109,7 +112,7 @@ const jsonLd = {
       "@type": "LocalBusiness",
       "@id": "https://www.novaorganizasyon7.com.tr/#localbusiness",
       name: "NOVA GLOBAL Antalya",
-      image: "https://www.novaorganizasyon7.com.tr/images/hotel-animation-concert.jpg",
+      image: "https://www.novaorganizasyon7.com.tr/images/nova-stage-show.jpg",
       url: "https://www.novaorganizasyon7.com.tr",
       telephone: "+905070871789",
       email: "iknovaofis@gmail.com",
@@ -131,43 +134,6 @@ const jsonLd = {
       name: "NOVA GLOBAL",
       publisher: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       inLanguage: ["tr-TR", "en-US"],
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi temini yapar mı?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Hayır. NOVA Global 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz sahne prodüksiyonu, etkinlik yönetimi, tanımlı kapsamda tesis hizmetleri ve kurumsal danışmanlık ile sınırlıdır.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Otel sahne şovları ve canlı müzik programları nasıl planlanır?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Otelinizin haftalık veya sezonluk akşam programına göre dans grupları, akrobasi, lobi canlı müzik ve DJ performansları tek prodüksiyon sözleşmesi kapsamında planlanır ve faturalandırılır.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Devlet teşvikleri ve hibe danışmanlığı hangi alanları kapsar?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "İşletmenizin mevcut SGK prim teşvikleri, KOSGEB programları ve Ticaret Bakanlığı fuar ve ihracat desteklerinden yararlanma uygunluğu analiz edilir ve resmi başvuru dosyaları hazırlanır.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Hizmetleriniz hangi bölgelerde sunulmaktadır?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Merkezimiz Antalya olmak üzere Belek, Kundu, Lara, Kemer, Manavgat, Alanya ve Ege bölgesindeki otel ve kurumsal tesislere hizmet veriyoruz.",
-          },
-        },
-      ],
     },
     {
       "@type": "Service",
@@ -195,6 +161,15 @@ const jsonLd = {
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Türkiye"],
       serviceType: "Devlet Teşvikleri Danışmanlığı",
+    },
+    {
+      "@type": "Service",
+      name: "İkamet İzni, Öğrenci Vizesi ve Çalışma İzni Dosya Danışmanlığı",
+      description:
+        "Kısa dönem ve öğrenci ikamet izni, yurt dışı öğrenci vizesi ile mevcut çalışanlar için çalışma izni başvuru dosyası hazırlık ve randevu rehberliği.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Türkiye"],
+      serviceType: "İkamet, Öğrenci Vizesi ve Çalışma İzni Dosya Danışmanlığı",
     },
   ],
 };
@@ -224,7 +199,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${inter.variable} antialiased selection:bg-[#6B1525] selection:text-white`}>
+      <body className={`${inter.variable} antialiased selection:bg-[#5B0810] selection:text-white`}>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

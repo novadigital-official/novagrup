@@ -1,30 +1,25 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* NOVA Signature Palette: Rich Wine Burgundy, Brushed Gold & Warm Cream */
-  --color-burgundy: #6B1525;
-  --color-burgundy-light: #8A1E32;
-  --color-burgundy-dark: #4A0F1A;
-  --color-burgundy-deeper: #2E0A11;
+  /* NOVA Exact Logo Palette: Deep Wine Crimson (#5B0810), Crisp White & Warm Travertine */
+  --color-burgundy: #5B0810;
+  --color-burgundy-light: #75111C;
+  --color-burgundy-dark: #3E060C;
+  --color-burgundy-deeper: #280408;
 
-  --color-gold: #D4AF37;
-  --color-gold-light: #E4C35A;
-  --color-gold-dark: #B08E26;
-
-  --color-cream: #FBF8F4;
-  --color-warm-gray: #F4EFE8;
+  --color-cream: #F7F5F2;
+  --color-warm-gray: #EFECE7;
   --color-background: #FFFFFF;
-  --color-foreground: #1A1617;
+  --color-foreground: #181516;
   --font-sans: var(--font-inter);
 
-  --color-brand-darkest: #1E060B;
-  --color-brand-deeper: #2E0A11;
-  --color-brand-dark: #4A0F1A;
-  --color-brand-base: #6B1525;
-  --color-brand-light: #8A1E32;
-  --color-gold-bright: #ECCD6B;
-  --color-surface-warm: #FAF7F2;
-  --color-surface-cream: #FBF8F4;
+  --color-brand-darkest: #240408;
+  --color-brand-deeper: #3E060C;
+  --color-brand-dark: #4A0810;
+  --color-brand-base: #5B0810;
+  --color-brand-light: #75111C;
+  --color-surface-warm: #F7F5F2;
+  --color-surface-cream: #FFFFFF;
 }
 
 html {
@@ -32,34 +27,15 @@ html {
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: #FFFFFF;
+  color: #181516;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-::-webkit-scrollbar {
-  width: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: #2E0A11;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #D4AF37;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #E4C35A;
-}
-
-/* Velvet Wine-Burgundy Hero & Accent Backdrop */
+/* Clean Architectural Deep Burgundy Surface (Zero Yellow/Gold Glare) */
 .hero-mesh {
-  background:
-    radial-gradient(ellipse 65% 55% at 78% 20%, rgba(212, 175, 55, 0.11) 0%, transparent 65%),
-    linear-gradient(145deg, #24070D 0%, #4A0F1A 52%, #631424 100%);
+  background: linear-gradient(155deg, #2D050A 0%, #4A0710 55%, #5B0810 100%);
 }

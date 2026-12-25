@@ -93,12 +93,12 @@ export const content = {
             "SGK prim teşvikleri, KOSGEB destekleri ve Ticaret Bakanlığı ihracat ile fuar teşvikleri için ön analiz, dosya hazırlığı ve süreç takibi.",
         },
         {
-          key: "corporate_advisory",
+          key: "permit_visa_advisory",
           category: "advisory" as ServiceCategory,
-          tag: "İdari Danışmanlık",
-          title: "Kurumsal Süreç ve Mevzuat Danışmanlığı",
+          tag: "Dosya Danışmanlığı",
+          title: "İkamet İzni, Öğrenci Vizesi ve Çalışma İzni Danışmanlığı",
           description:
-            "İşletmelerin kendi bünyelerinde yürütecekleri idari başvuru, resmi evrak hazırlığı ve operasyonel planlama süreçlerinde profesyonel danışmanlık.",
+            "Kısa dönem ve öğrenci ikamet izni, yurt dışı öğrenci vizesi ile işverenlerin mevcut çalışanları için çalışma izni başvuru dosyası hazırlık ve randevu rehberliği.",
         },
       ],
     },
@@ -179,6 +179,10 @@ export const content = {
           a: "İşletmenizin mevcut SGK prim teşvikleri, KOSGEB programları ve Ticaret Bakanlığı fuar/ihracat desteklerinden yararlanma uygunluğu analiz edilir ve resmi başvuru dosyaları hazırlanır.",
         },
         {
+          q: "İkamet izni, öğrenci vizesi ve çalışma izni danışmanlığı neleri kapsar?",
+          a: "Başvuru türüne göre gerekli evrak listesinin çıkarılması, dosya düzeninin kontrolü ve resmi randevu sürecinde rehberlik hizmetini kapsar. Nihai değerlendirme ve onay yetkisi yalnızca ilgili konsolosluklara, Göç İdaresi Başkanlığı'na ve Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi, iş bulma aracılığı veya avukatlık temsili sunulmaz.",
+        },
+        {
           q: "Hizmetleriniz hangi bölgelerde sunulmaktadır?",
           a: "Merkezimiz Antalya olmak üzere Belek, Kundu, Lara, Kemer, Manavgat, Alanya ve Ege bölgesindeki (Bodrum, Marmaris, Fethiye) otel ve kurumsal tesislere hizmet veriyoruz.",
         },
@@ -198,7 +202,7 @@ export const content = {
       col1Link2: "Kongre ve Kurumsal Etkinlik",
       col1Link3: "Gala ve Ziyafet Organizasyonu",
       col1Link4: "Otel ve Tesis Temizliği",
-      col1Link5: "Teşvik ve Süreç Danışmanlığı",
+      col1Link5: "İkamet, Vize ve Çalışma İzni Danışmanlığı",
       col2Title: "Kurumsal",
       col2Link1: "Neden NOVA Global?",
       col2Link2: "Çalışma Süreci",
@@ -302,12 +306,12 @@ export const content = {
             "Eligibility analysis, documentation, and follow-up for SGK incentives, KOSGEB grants, and Ministry of Trade export/fair supports.",
         },
         {
-          key: "corporate_advisory",
+          key: "permit_visa_advisory",
           category: "advisory" as ServiceCategory,
-          tag: "Corporate Advisory",
-          title: "Administrative & Regulatory Advisory",
+          tag: "Application Advisory",
+          title: "Residence Permit, Student Visa & Work Permit Advisory",
           description:
-            "Structured documentation, regulatory filing guidance, and operational planning support for internal corporate processes.",
+            "Document checklist review, appointment guidance, and structured application file preparation for residence permits (e-Ikamet), student visas, and employer-filed work permits.",
         },
       ],
     },
@@ -388,6 +392,10 @@ export const content = {
           a: "We prepare eligibility assessments and official application files for SGK incentives, KOSGEB grants, and Ministry of Trade export and fair supports.",
         },
         {
+          q: "What does residence permit, student visa, and work permit advisory include?",
+          a: "It covers document checklist verification, file organization, and official appointment guidance. Final approval authority rests solely with the relevant consulates, the Presidency of Migration Management, and the Ministry of Labor; no approval guarantee, job placement, or legal representation is provided.",
+        },
+        {
           q: "Which regions do you serve?",
           a: "Headquartered in Antalya, we serve hotels and corporate venues across Belek, Kundu, Lara, Kemer, Manavgat, Alanya, and Aegean resorts.",
         },
@@ -407,7 +415,7 @@ export const content = {
       col1Link2: "Congress & Corporate Events",
       col1Link3: "Gala & Banquet Production",
       col1Link4: "Hotel & Facility Hygiene",
-      col1Link5: "Grants & Advisory",
+      col1Link5: "Residence, Visa & Permit Advisory",
       col2Title: "Company",
       col2Link1: "Why NOVA Global?",
       col2Link2: "Workflow",
