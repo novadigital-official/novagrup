@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* NOVA Signature Palette: Rich Wine Burgundy, Brushed Gold & Warm Cream */
   --color-burgundy: #6B1525;
   --color-burgundy-light: #8A1E32;
   --color-burgundy-dark: #4A0F1A;
-  --color-burgundy-deeper: #181315;
+  --color-burgundy-deeper: #2E0A11;
 
-  --color-gold: #A88332;
-  --color-gold-light: #C8A24A;
-  --color-gold-dark: #876724;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E4C35A;
+  --color-gold-dark: #B08E26;
 
-  --color-cream: #F9F8F6;
-  --color-warm-gray: #F3F1ED;
+  --color-cream: #FBF8F4;
+  --color-warm-gray: #F4EFE8;
   --color-background: #FFFFFF;
-  --color-foreground: #181315;
+  --color-foreground: #1A1617;
   --font-sans: var(--font-inter);
 
-  --color-brand-darkest: #181315;
-  --color-brand-deeper: #181315;
-  --color-brand-dark: #3B0B15;
+  --color-brand-darkest: #1E060B;
+  --color-brand-deeper: #2E0A11;
+  --color-brand-dark: #4A0F1A;
   --color-brand-base: #6B1525;
   --color-brand-light: #8A1E32;
-  --color-gold-bright: #C8A24A;
-  --color-surface-warm: #F9F8F6;
-  --color-surface-cream: #FFFFFF;
+  --color-gold-bright: #ECCD6B;
+  --color-surface-warm: #FAF7F2;
+  --color-surface-cream: #FBF8F4;
 }
 
 html {
@@ -31,10 +32,34 @@ html {
 }
 
 body {
-  background: #FFFFFF;
-  color: #181315;
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2E0A11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E4C35A;
+}
+
+/* Velvet Wine-Burgundy Hero & Accent Backdrop */
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 20%, rgba(212, 175, 55, 0.11) 0%, transparent 65%),
+    linear-gradient(145deg, #24070D 0%, #4A0F1A 52%, #631424 100%);
 }
