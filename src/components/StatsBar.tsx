@@ -1,33 +1,34 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ShieldCheck, Users, Home, Clock } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export default function StatsBar() {
   const { t } = useLanguage();
 
   const stats = [
     {
-      icon: Users,
+      index: "01",
       value: t.stats.stat1Value,
       label: t.stats.stat1Label,
       subtext: t.stats.stat1Sub,
     },
     {
-      icon: Home,
+      index: "02",
       value: t.stats.stat2Value,
       label: t.stats.stat2Label,
       subtext: t.stats.stat2Sub,
     },
     {
-      icon: ShieldCheck,
+      index: "03",
       value: t.stats.stat3Value,
       label: t.stats.stat3Label,
       subtext: t.stats.stat3Sub,
     },
     {
-      icon: Clock,
+      index: "04",
       value: t.stats.stat4Value,
       label: t.stats.stat4Label,
       subtext: t.stats.stat4Sub,
@@ -35,47 +36,52 @@ export default function StatsBar() {
   ];
 
   return (
-    <section className="relative z-20 bg-surface-warm pt-6 pb-2">
+    <section
+      aria-label="Operational highlights"
+      className="relative z-20 editorial-espresso-surface border-y border-[#C8A24A]/30 text-[#FAF7F2]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.45 }}
-          className="bg-gradient-to-br from-brand-deeper via-brand-dark to-brand-deeper rounded-2xl p-1.5 shadow-lg shadow-brand-deeper/15 border border-gold/25"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
-                className={`flex items-center gap-3 p-3.5 lg:p-4 ${
-                  index < stats.length - 1
-                    ? "border-b sm:border-b-0 sm:border-r border-white/10"
-                    : ""
-                } ${index === 1 ? "sm:border-r-0 lg:border-r" : ""}`}
-              >
-                <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center">
-                  <stat.icon size={18} className="text-gold" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-gold font-bold text-xs sm:text-sm tracking-wide">
-                    {stat.value}
-                  </p>
-                  <p className="text-white font-medium text-[11px] leading-tight">
-                    {stat.label}
-                  </p>
-                  <p className="text-white/45 text-[10px] mt-0.5 leading-snug">
-                    {stat.subtext}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#C8A24A]/20">
+          {stats.map((stat, idx) => (
+            <motion.div
+              key={stat.index}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE_OUT }}
+              className={`py-7 sm:py-9 lg:px-7 first:lg:pl-0 last:lg:pr-0 ${
+                idx === 1 ? "sm:border-l sm:border-[#C8A24A]/20" : ""
+              } ${
+                idx === 2
+                  ? "sm:border-t lg:border-t-0 sm:border-[#C8A24A]/20"
+                  : ""
+              } ${
+                idx === 3
+                  ? "sm:border-t sm:border-l lg:border-t-0 sm:border-[#C8A24A]/20"
+                  : ""
+              }`}
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[10px] font-bold tracking-[0.22em] text-[#C8A24A]/80 uppercase">
+                  {stat.index}
+                </span>
+                <span className="h-px w-8 bg-[#C8A24A]/35" aria-hidden="true" />
+              </div>
+
+              <p className="font-editorial text-[26px] sm:text-[30px] font-semibold text-[#DEC073] leading-none tracking-[-0.01em] tabular-nums">
+                {stat.value}
+              </p>
+
+              <p className="mt-2.5 text-[12px] font-bold tracking-[0.08em] uppercase text-[#FAF7F2]">
+                {stat.label}
+              </p>
+
+              <p className="mt-1 text-[12.5px] text-[#FAF7F2]/60 leading-relaxed">
+                {stat.subtext}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

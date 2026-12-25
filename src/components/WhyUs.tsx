@@ -13,31 +13,34 @@ export default function WhyUs() {
   return (
     <section
       id="neden-nova"
-      className="py-16 sm:py-24 bg-white border-b border-black/[0.07] scroll-mt-16"
+      className="py-20 sm:py-28 bg-[#FFFDF9] border-b border-[#24080E]/10 scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Editorial Left-Aligned Header */}
-        <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center gap-3 mb-3">
-            <span className="h-px w-7 bg-brand-base" aria-hidden="true" />
-            <span className="text-[11px] font-bold tracking-[0.18em] text-brand-base uppercase">
-              {t.whyUs.badge}
-            </span>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 pb-7 border-b border-[#24080E]/10">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-3 mb-3.5">
+              <span className="h-[1.5px] w-8 bg-[#C8A24A]" aria-hidden="true" />
+              <span className="text-[11px] font-bold tracking-[0.2em] text-[#5A1220] uppercase">
+                {t.whyUs.badge}
+              </span>
+            </div>
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#24080E] tracking-[-0.02em] leading-[1.08]">
+              {t.whyUs.titlePart1}
+              <span className="italic font-medium text-[#5A1220]">
+                {t.whyUs.titlePart2}
+              </span>
+            </h2>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-brand-deeper tracking-[-0.025em] leading-[1.15]">
-            {t.whyUs.titlePart1}
-            <span className="text-brand-base">{t.whyUs.titlePart2}</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-[15px] text-black/65 leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-[#24080E]/65 leading-relaxed max-w-md">
             {t.whyUs.subtitle}
           </p>
         </div>
 
-        {/* Refined 6-col Bento Grid with Tactile Cards & Icons */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
           {t.whyUs.advantages.map((adv, index) => {
             const Icon = advantageIcons[index] || Scale;
             const spanClass = index < 3 ? "lg:col-span-2" : "lg:col-span-3";
+            const isHighlighted = index === 0;
 
             return (
               <motion.div
@@ -50,22 +53,44 @@ export default function WhyUs() {
                   delay: index * 0.05,
                   ease: EASE_OUT,
                 }}
-                className={`${spanClass} bg-surface-warm rounded-2xl p-6 border border-brand-base/[0.09] hover:border-gold/60 shadow-[0_3px_14px_rgba(46,10,17,0.03)] hover:shadow-[0_10px_26px_rgba(46,10,17,0.07)] transition-all duration-300`}
+                className={`${spanClass} rounded-[24px] p-7 border transition-all duration-300 ${
+                  isHighlighted
+                    ? "editorial-espresso-surface text-[#FAF7F2] border-[#C8A24A]/35 shadow-[0_14px_36px_rgba(36,8,14,0.16)]"
+                    : "bg-[#FAF7F2] text-[#24080E] border-[#24080E]/10 hover:border-[#C8A24A]"
+                }`}
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-base/[0.09] text-brand-base flex items-center justify-center">
+                <div className="flex items-center justify-between mb-6">
+                  <div
+                    className={`w-11 h-11 rounded-full flex items-center justify-center ${
+                      isHighlighted
+                        ? "bg-[#C8A24A]/15 border border-[#C8A24A]/40 text-[#DEC073]"
+                        : "bg-[#5A1220]/10 text-[#5A1220]"
+                    }`}
+                  >
                     <Icon size={18} />
                   </div>
-                  <span className="text-xs font-bold tracking-[0.14em] text-brand-base/45">
+                  <span
+                    className={`font-editorial text-lg font-semibold ${
+                      isHighlighted ? "text-[#DEC073]" : "text-[#9A792D]"
+                    }`}
+                  >
                     0{index + 1}
                   </span>
                 </div>
 
-                <h3 className="text-[16px] font-bold text-brand-deeper mb-2 leading-snug">
+                <h3
+                  className={`font-editorial text-xl sm:text-[22px] font-semibold mb-2.5 leading-snug ${
+                    isHighlighted ? "text-[#FAF7F2]" : "text-[#24080E]"
+                  }`}
+                >
                   {adv.title}
                 </h3>
 
-                <p className="text-black/65 text-[13px] sm:text-sm leading-relaxed">
+                <p
+                  className={`text-[13.5px] sm:text-sm leading-relaxed ${
+                    isHighlighted ? "text-[#FAF7F2]/75" : "text-[#24080E]/68"
+                  }`}
+                >
                   {adv.description}
                 </p>
               </motion.div>
