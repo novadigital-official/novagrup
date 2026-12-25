@@ -17,87 +17,79 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
       title: "6698 Sayılı KVKK Aydınlatma Metni",
       icon: ShieldCheck,
       body: (
-        <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-neutral-700 leading-relaxed">
           <p>
-            <strong>NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ</strong> (“NOVA GLOBAL”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) ve ilgili mevzuat uyarınca, veri sorumlusu sıfatıyla kişisel verilerinizin güvenliğine ve gizliliğine azami hassasiyet göstermekteyiz.
+            <strong>NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ</strong> (“NOVA GLOBAL”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca veri sorumlusu sıfatıyla kişisel verilerinizin güvenliğine özen göstermekteyiz.
           </p>
-          <h4 className="text-gold font-semibold text-sm">1. Kişisel Verilerin İşlenme Amacı</h4>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">1. Kişisel Verilerin İşlenme Amacı</h4>
           <p>
-            Web sitemizdeki iletişim formları, WhatsApp bağlantıları veya e-posta yoluyla iletilen ad, soyad, telefon numarası ve e-posta adresiniz; yalnızca talep ettiğiniz departman işletim ve kurumsal hizmet alım çözümlerine ilişkin tekliflerin sunulması, sözleşme süreçlerinin yürütülmesi ve kurumsal iletişim amacıyla işlenmektedir.
+            İletişim formu, telefon veya e-posta aracılığıyla paylaştığınız ad, soyad, işletme bilgisi ve telefon numaranız yalnızca talep ettiğiniz sahne prodüksiyonu, etkinlik organizasyonu, tesis hizmetleri ve kurumsal danışmanlık tekliflerinin hazırlanması ile sözleşme iletişiminin yürütülmesi amacıyla işlenir.
           </p>
-          <h4 className="text-gold font-semibold text-sm">2. Verilerin Aktarılması</h4>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">2. Verilerin Aktarılması ve Saklanması</h4>
           <p>
-            Toplanan kişisel verileriniz, yasal zorunluluklar ve adli/idari makamların resmi talepleri haricinde, açık rızanız olmaksızın üçüncü şahıslara veya ticari kurumlara asla satılmaz, devredilmez veya paylaşılmaz.
+            Kişisel verileriniz yasal zorunluluklar ve yetkili kamu kurumlarının talepleri dışında açık rızanız olmaksızın üçüncü kişilerle paylaşılmaz. WhatsApp bağlantısını kendi tercihinizle kullanmanız halinde ilgili platformun gizlilik koşulları geçerlidir.
           </p>
-          <h4 className="text-gold font-semibold text-sm">3. KVKK 11. Madde Kapsamındaki Haklarınız</h4>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">3. KVKK 11. Madde Haklarınız</h4>
           <p>
-            KVKK’nın 11. maddesi uyarınca dilediğiniz zaman tarafımıza başvurarak verilerinizin işlenip işlenmediğini öğrenme, silinmesini veya düzeltilmesini talep etme hakkına sahipsiniz. Başvurularınızı <strong>iknovaofis@gmail.com</strong> adresine iletebilirsiniz.
+            KVKK 11. madde kapsamındaki bilgi edinme, düzeltme ve silme taleplerinizi <strong>iknovaofis@gmail.com</strong> adresine veya <strong>0507 087 17 89</strong> numaralı hattımıza iletebilirsiniz.
           </p>
         </div>
       ),
     },
     gizlilik: {
-      title: "Gizlilik ve Çerez (Cookie) Politikası",
+      title: "Gizlilik ve Çerez Politikası",
       icon: Lock,
       body: (
-        <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-neutral-700 leading-relaxed">
           <p>
-            <strong>novaorganizasyon7.com.tr</strong> (“Web Sitesi”), kullanıcı deneyimini iyileştirmek, site performansını analiz etmek ve güvenli bağlantı sağlamak amacıyla sınırlı kapsamda teknik çerezler kullanmaktadır.
+            <strong>novaorganizasyon7.com.tr</strong>, güvenli bağlantı sağlamak ve anonim ziyaretçi istatistiklerini ölçmek amacıyla teknik ve analitik çerezler (Google Analytics 4) kullanır.
           </p>
-          <h4 className="text-gold font-semibold text-sm">1. Bilgi Güvenliği</h4>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">1. Veri Güvenliği</h4>
           <p>
-            Sitemiz üzerinden iletilen tüm veriler yüksek güvenlikli 256-bit SSL şifreleme protokolleri ile korunmaktadır. Sunucularımızda hassas finansal veya kredi kartı verileri tutulmamaktadır.
+            Sitemiz üzerinden ödeme veya kredi kartı bilgisi alınmaz; tüm bağlantılar SSL şifrelemesi ile korunur.
           </p>
-          <h4 className="text-gold font-semibold text-sm">2. Çerez Yönetimi</h4>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">2. Çerez Tercihleri</h4>
           <p>
-            Tarayıcınızın ayarlarını değiştirerek dilediğiniz zaman çerezleri engelleyebilir veya silebilirsiniz. Çerezlerin devre dışı bırakılması sitemizin temel işlevlerini engellemez.
+            Tarayıcı ayarlarınız üzerinden çerezleri dilediğiniz zaman silebilir veya engelleyebilirsiniz.
           </p>
         </div>
       ),
     },
     kullanim: {
-      title: "Kullanım Şartları ve 5651 Sayılı Kanun Yasal Uyarısı",
+      title: "Kullanım Şartları ve 4904 Sayılı Kanun Beyanı",
       icon: FileText,
       body: (
-        <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">1. 4904 Sayılı Kanun (İŞKUR) Uyum Beyanı</h4>
           <p>
-            Bu web sitesinde yer alan tüm görsel, metin, marka ve tasarım materyalleri <strong>NOVA GLOBAL</strong>’e aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile korunmaktadır. İzinsiz kopyalanamaz ve ticari amaçla çoğaltılamaz.
+            <strong>NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ</strong>, 4904 sayılı Türkiye İş Kurumu Kanunu kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma, aday başvurusu toplayarak üçüncü kişilere yerleştirme veya işverenlere işçi/personel temini aracılığı faaliyeti yürütmez.
           </p>
-          <h4 className="text-gold font-semibold text-sm">1. Sorumluluk Reddi (Disclaimer)</h4>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">2. Hizmet Modeli</h4>
           <p>
-            Web sitemizde yer alan bilgiler genel tanıtım ve bilgilendirme mahiyetindedir. Hizmet kapsamı, resmi sözleşme ve yazılı mutabakatlar çerçevesinde kesinleşir. Web sitesinde yer alan üçüncü taraf dış bağlantıların (WhatsApp, Instagram vb.) içeriklerinden NOVA GLOBAL sorumlu tutulamaz.
+            Tüm sahne prodüksiyonu, etkinlik organizasyonu, tanımlı kapsamlı tesis temizlik hizmetleri ve kurumsal danışmanlık faaliyetleri; bağımsız hizmet veya danışmanlık sözleşmeleri çerçevesinde, yazılı kapsam ve resmi fatura ile yürütülür.
           </p>
-          <h4 className="text-gold font-semibold text-sm">2. 5651 Sayılı Bilişim Mevzuatı Uyumu</h4>
+          <h4 className="text-[#4A0F1A] font-semibold text-sm">3. Bilgilendirme Niteliği</h4>
           <p>
-            Web sitemiz, 5651 sayılı “İnternet Ortamında Yapılan Yayınların Düzenlenmesi ve Bu Yayınlar Yoluyla İşlenen Suçlarla Mücadele Edilmesi Hakkında Kanun” hükümlerine tam uyumlu olarak işletilmektedir.
-          </p>
-          <h4 className="text-gold font-semibold text-sm">3. Hizmet Modeli ve Hukuki Çerçeve Beyanı</h4>
-          <p>
-            NOVA GLOBAL, kurumsal tesislere ve otellere bağımsız hizmet alım sözleşmeleri kapsamında departman işletimi ve saha operasyonları sunan bir tüzel kişiliktir. Tüm hizmetler; NOVA GLOBAL’in kendi iş organizasyonu, bordrolu çalışanları, yetkili saha amirleri, teknik ekipmanları ve tanımlı performans çıktılarıyla yürütülür. Her proje için hizmet kapsamı, kalite standartları, iş sağlığı ve güvenliği sorumlulukları, raporlama düzeni ve götürü bedelli ücretlendirme modeli yazılı sözleşmelerle belirlenir. Taraflar arasındaki iş ilişkisi bağımsız hizmet alımı esasına dayanmakta olup, operasyonel sevk ve idare bizzat NOVA GLOBAL saha yönetimi tarafından gerçekleştirilir.
+            Web sitesindeki içerikler genel bilgilendirme amaçlıdır; kesin kapsam, süre ve bedel karşılıklı imzalanan yazılı sözleşme ile belirlenir.
           </p>
         </div>
       ),
     },
     kunye: {
-      title: "Resmi Şirket Künyesi ve İletişim",
+      title: "Resmi Şirket Künyesi",
       icon: Building,
       body: (
-        <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
-            <p><strong>Resmi Şirket Ünvanı:</strong> NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ</p>
+        <div className="space-y-3 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+          <div className="p-4 rounded-xl bg-[#F8F5F0] border border-black/10 space-y-2">
+            <p><strong>Ticaret Ünvanı:</strong> NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ</p>
             <p><strong>MERSİS No:</strong> 0632159982000001</p>
-            <p><strong>Vergi Dairesi & No:</strong> Antalya Kurumlar V.D. | 632 159 9820 | Kepez / ANTALYA</p>
-            <p><strong>Adres:</strong> Kültür Mah. 3856 Sk. 1. Yeşil Yayla Apt. No:2 İç Kapı No:1 Kepez / Antalya</p>
-            <p><strong>Ticari Marka:</strong> NOVA GLOBAL</p>
-            <p><strong>Ticaret Sicil Tescili:</strong> Antalya Ticaret Sicili Müdürlüğü | TTSG: 11.09.2026, Sayı: 11164</p>
-            <p><strong>İmza Sirküleri:</strong> Antalya 5. Noterliği (14.09.2026)</p>
-            <p><strong>Sermaye Yapısı:</strong> 500.000 TL Tescilli ve Taahhüt Edilmiş Esas Sermaye</p>
-            <p><strong>Kurucu & Şirket Müdürü:</strong> Çelebi ASAL</p>
-            <p><strong>Resmi Web Sitesi:</strong> www.novaorganizasyon7.com.tr</p>
-            <p><strong>Kurumsal E-Posta:</strong> iknovaofis@gmail.com</p>
-            <p><strong>Kurumsal İletişim & Saha:</strong> 0507 087 17 89</p>
-            <p><strong>Hizmet Bölgesi:</strong> Türkiye Geneli (Otel, Tesis ve Kurumsal İşletmeler)</p>
-            <p><strong>Faaliyet Alanı:</strong> Tanımlı Kapsamda Departman İşletimi, Tesis Hizmet Alım Çözümleri & Saha Operasyonları</p>
+            <p><strong>Vergi Dairesi ve No:</strong> Antalya Kurumlar V.D. / 632 159 9820</p>
+            <p><strong>Adres:</strong> Kültür Mah. 3856 Sk. 1. Yeşil Yayla Apt. No:2 İç Kapı No:1, Kepez, Antalya</p>
+            <p><strong>Yetkili:</strong> Çelebi ASAL</p>
+            <p><strong>Telefon:</strong> 0507 087 17 89</p>
+            <p><strong>E-Posta:</strong> iknovaofis@gmail.com</p>
+            <p><strong>Web:</strong> https://www.novaorganizasyon7.com.tr</p>
+            <p><strong>Faaliyet Kapsamı:</strong> Sahne prodüksiyonu, kurumsal etkinlik organizasyonu, tanımlı kapsamlı tesis hizmetleri ve kurumsal danışmanlık (4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir).</p>
           </div>
         </div>
       ),
@@ -108,38 +100,34 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
   const Icon = current.icon;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-2xl max-h-[85vh] bg-[#0c1324] border border-gold/40 rounded-2xl shadow-2xl shadow-black flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+      <div className="relative w-full max-w-2xl max-h-[85vh] bg-white border border-black/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        <div className="px-6 py-4 border-b border-black/10 flex items-center justify-between bg-[#F8F5F0]">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-gold/10 text-gold border border-gold/20">
-              <Icon size={20} />
+            <div className="p-2 rounded-lg bg-[#6B1525]/10 text-[#6B1525]">
+              <Icon size={18} />
             </div>
-            <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">
-              {current.title}
-            </h3>
+            <h3 className="text-base font-bold text-[#2B0910]">{current.title}</h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+            aria-label="Kapat"
+            className="p-1.5 rounded-lg text-neutral-500 hover:text-black cursor-pointer"
           >
             <X size={20} />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="p-6 overflow-y-auto custom-scrollbar">
-          {current.body}
-        </div>
+        <div className="p-6 overflow-y-auto">{current.body}</div>
 
-        {/* Footer */}
-        <div className="px-6 py-3 border-t border-white/10 bg-white/[0.02] flex justify-end">
+        <div className="px-6 py-3 border-t border-black/10 bg-[#F8F5F0] flex justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 text-gold text-xs font-bold transition-all border border-gold/40 cursor-pointer"
+            className="px-5 py-2 rounded-lg bg-[#6B1525] hover:bg-[#4A0F1A] text-white text-xs font-semibold cursor-pointer"
           >
-            Anladım & Kapat
+            Kapat
           </button>
         </div>
       </div>

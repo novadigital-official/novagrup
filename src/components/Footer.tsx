@@ -1,33 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { MessageCircle, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/lib/LanguageContext";
 import { LegalModal, LegalModalType } from "./LegalModals";
-
-function InstagramIcon({ size = 14, className = "" }: { size?: number; className?: string }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
 
 export default function Footer() {
   const { language, t } = useLanguage();
@@ -51,7 +29,6 @@ export default function Footer() {
         { label: t.footer.col2Link2, href: "#is-akisi" },
         { label: t.footer.col2Link3, href: "#sss" },
         { label: t.footer.col2Link4, href: "#iletisim" },
-        { label: t.footer.col2Link5, href: "#kadro-basvuru" },
       ],
     },
     {
@@ -67,87 +44,43 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#170408] text-[#FAF7F2] border-t border-[#C8A24A]/25">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Main Footer Grid */}
-        <div className="py-12 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
-          
-          {/* Brand & Contacts Col */}
-          <div className="sm:col-span-2 space-y-4">
-            <Link href="#hero" className="inline-flex items-center gap-3 group">
-              <div className="relative w-11 h-11 rounded-xl overflow-hidden shadow-md border border-gold/40 bg-white flex items-center justify-center group-hover:border-gold transition-all duration-300">
+    <footer className="bg-[#2B0910] text-white/80">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <div className="py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="space-y-4">
+            <Link href="#hero" className="inline-flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg overflow-hidden border border-white/20 bg-white flex items-center justify-center shrink-0">
                 <Image
                   src="/images/nova-emblem.jpg"
-                  alt="NOVA Grup Logo"
-                  width={44}
-                  height={44}
-                  className="object-contain w-full h-full scale-135"
+                  alt="NOVA Global"
+                  width={36}
+                  height={36}
+                  className="object-contain w-full h-full scale-125"
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="text-white font-black text-lg tracking-wider leading-none">
-                  NOVA <span className="text-gold font-semibold text-xs">GLOBAL</span>
-                </span>
-                <span className="text-gold/80 text-[10px] font-bold tracking-[0.18em] uppercase mt-0.5">
-                  {language === "tr" ? "Turizm • İnşaat • Sanayi" : "Hospitality • Construction • Industry"}
-                </span>
-              </div>
+              <span className="text-white font-bold text-base">NOVA Global</span>
             </Link>
 
-            <p className="text-white/60 text-xs leading-relaxed max-w-sm font-light">
-              {language === "tr"
-                ? "5 yıldızlı otel ve kurumsal tesisler için tanımlı kapsamda departman işletimi ve götürü bedelli hizmet ortaklığı."
-                : "Defined-scope department management and lump-sum service contracting for 5-star hotels and enterprise facilities."}
+            <p className="text-xs text-white/70 leading-relaxed">
+              {siteConfig.company.legalName}
             </p>
-
-            {/* Quick Contact Links */}
-            <div className="space-y-2 text-xs text-white/60 pt-1">
-              <div className="flex items-center gap-2.5">
-                <MessageCircle size={14} className="text-gold flex-shrink-0" />
-                <a
-                  href={siteConfig.social.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors font-medium text-white/80"
-                >
-                  0507 087 17 89
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail size={14} className="text-gold flex-shrink-0" />
-                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-gold transition-colors font-medium text-white/80">
-                  iknovaofis@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <InstagramIcon size={14} className="text-gold flex-shrink-0" />
-                <a
-                  href="https://instagram.com/novaofisss"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="hover:text-gold transition-colors font-medium text-white/80"
-                >
-                  @novaofisss
-                </a>
-              </div>
-            </div>
+            <p className="text-xs text-white/65 leading-relaxed">
+              {siteConfig.company.address}
+            </p>
+            <p className="text-xs text-white/65">
+              MERSİS: {siteConfig.company.mersis} | {siteConfig.company.taxOffice} {siteConfig.company.taxNo}
+            </p>
           </div>
 
-          {/* Nav Links Columns */}
           {footerLinks.map((group) => (
             <div key={group.title}>
-              <h4 className="text-gold font-bold text-[11px] mb-3 tracking-wider uppercase">
+              <h4 className="text-[#E4C35A] font-semibold text-xs mb-4 tracking-wide uppercase">
                 {group.title}
               </h4>
-              <ul className="space-y-2 text-xs text-white/55">
+              <ul className="space-y-2.5 text-sm text-white/75">
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="hover:text-white transition-colors"
-                    >
+                    <Link href={link.href} className="hover:text-white transition-colors">
                       {link.label}
                     </Link>
                   </li>
@@ -157,61 +90,31 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* GEO & Bölgesel Operasyon Ağı Bar */}
-        <div className="py-3 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-2.5 text-xs">
-          <div className="flex items-center gap-2 text-gold/90 font-semibold tracking-wider uppercase text-[11px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            <span>{language === "tr" ? "Operasyon & Hizmet Bölgelerimiz:" : "Operational & Service Regions:"}</span>
-          </div>
-          <div className="text-center md:text-right text-[11px] text-white/65 leading-relaxed">
-            <span className="font-medium text-white/85">Antalya</span> (Belek • Kundu • Kemer • Manavgat • Alanya) • <span className="font-medium text-white/85">Ege</span> (Bodrum • Marmaris • Kuşadası • Didim) • <span className="text-white/85">ANFAŞ & Kongre Tesisleri</span> • <span className="text-white/85">Tüm Türkiye</span>
-          </div>
+        <div className="py-4 border-t border-white/15 text-xs text-white/70 leading-relaxed">
+          {language === "tr"
+            ? "Yasal Bilgilendirme: NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi temini aracılığı faaliyeti yürütmez. Tüm hizmetler yazılı sözleşme ve resmi fatura ile sunulur."
+            : "Legal Notice: NOVA GLOBAL is not a private employment agency under Turkish Law No. 4904 and does not mediate job placements. All services are delivered under written contracts and official invoicing."}
         </div>
 
-        {/* Legal Compliance & Disclaimer Bar */}
-        <div className="py-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/50">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-5">
-            <button
-              onClick={() => setActiveLegal("kvkk")}
-              className="hover:text-gold transition-colors underline cursor-pointer"
-            >
+        <div className="py-5 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
+          <div className="flex flex-wrap gap-5">
+            <button type="button" onClick={() => setActiveLegal("kvkk")} className="hover:text-white underline cursor-pointer">
               KVKK
             </button>
-            <button
-              onClick={() => setActiveLegal("gizlilik")}
-              className="hover:text-gold transition-colors underline cursor-pointer"
-            >
-              Gizlilik & Çerez
+            <button type="button" onClick={() => setActiveLegal("gizlilik")} className="hover:text-white underline cursor-pointer">
+              Gizlilik ve Çerez
             </button>
-            <button
-              onClick={() => setActiveLegal("kullanim")}
-              className="hover:text-gold transition-colors underline cursor-pointer"
-            >
+            <button type="button" onClick={() => setActiveLegal("kullanim")} className="hover:text-white underline cursor-pointer">
               Kullanım Şartları
             </button>
-            <button
-              onClick={() => setActiveLegal("kunye")}
-              className="hover:text-gold transition-colors underline cursor-pointer"
-            >
-              Resmi Şirket Künyesi
+            <button type="button" onClick={() => setActiveLegal("kunye")} className="hover:text-white underline cursor-pointer">
+              Şirket Künyesi
             </button>
           </div>
-
-          <p className="text-[10px] text-white/40 text-center sm:text-right max-w-md">
-            {language === "tr"
-              ? "NOVA GLOBAL; tesis yönetimi ve operasyonel departman işletimi alanında kendi bordrolu ekipleri, saha amirleri ve tanımlı hizmet çıktılarıyla bağımsız hizmet alım çözümleri sunar."
-              : "NOVA GLOBAL provides independent facility management and operational department services with its own payroll teams, field supervisors, and defined quality deliverables."}
-          </p>
-        </div>
-
-        {/* Copyright Bar */}
-        <div className="py-3.5 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-white/35">
-          <p>{t.footer.copyright}</p>
-          <p className="text-[10px] text-white/25">{t.footer.tagline}</p>
+          <p>© 2026 NOVA Global. Tüm hakları saklıdır.</p>
         </div>
       </div>
 
-      {/* Legal Modal Popup */}
       <LegalModal type={activeLegal} onClose={() => setActiveLegal(null)} />
     </footer>
   );

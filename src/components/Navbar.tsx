@@ -23,7 +23,6 @@ export default function Navbar() {
     { label: t.nav.departments, href: "#hizmetler" },
     { label: t.nav.workflow, href: "#is-akisi" },
     { label: t.nav.whyUs, href: "#neden-nova" },
-    { label: t.nav.advisory, href: "#kadro-basvuru" },
     { label: t.nav.contact, href: "#iletisim" },
   ];
 
@@ -39,59 +38,49 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         isScrolled
-          ? "bg-brand-deeper/95 backdrop-blur-md border-b border-gold/20 shadow-lg shadow-black/20"
-          : "bg-brand-deeper/85 backdrop-blur-sm border-b border-white/[0.08]"
+          ? "bg-[#2B0910]/96 backdrop-blur-md border-b border-white/10 shadow-md"
+          : "bg-[#2B0910]/90 backdrop-blur-sm border-b border-white/[0.06]"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[74px]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <div className="flex items-center justify-between h-[72px]">
           <Link
             href="/#hero"
             onClick={(e) => handleNavClick(e, "/#hero")}
             className="flex items-center gap-3 shrink-0"
           >
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg overflow-hidden border border-gold/45 bg-white flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg overflow-hidden border border-white/20 bg-white flex items-center justify-center shrink-0">
               <Image
                 src="/images/nova-emblem.jpg"
-                alt="NOVA Global Logo"
-                width={44}
-                height={44}
+                alt="NOVA Global"
+                width={36}
+                height={36}
                 className="object-contain w-full h-full scale-125"
                 priority
               />
             </div>
-            <div className="flex flex-col">
-              <span className="text-white font-bold text-base sm:text-lg tracking-[0.04em] leading-none">
-                NOVA{" "}
-                <span className="text-gold font-semibold text-xs tracking-[0.14em]">
-                  GLOBAL
-                </span>
-              </span>
-              <span className="text-white/60 text-[10px] font-medium tracking-[0.12em] uppercase mt-1">
-                {language === "tr"
-                  ? "Turizm, İnşaat ve Sanayi"
-                  : "Hospitality, Construction & Industry"}
-              </span>
-            </div>
+            <span className="text-white font-bold text-base tracking-tight">
+              NOVA Global
+            </span>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.href + link.label}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="px-3.5 py-2 text-[13.5px] font-medium text-white/80 hover:text-gold-light transition-colors cursor-pointer"
+                className="text-sm font-medium text-white/80 hover:text-white transition-colors cursor-pointer"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-4">
             <a
               href="tel:+905070871789"
-              className="text-[13px] font-semibold text-white/85 hover:text-gold-light transition-colors px-2"
+              className="text-sm font-medium text-white/85 hover:text-white transition-colors"
             >
               {t.nav.phone}
             </a>
@@ -99,17 +88,17 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/15 hover:border-gold/50 text-xs font-semibold text-white/85 hover:text-white transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/20 hover:border-white/40 text-xs font-semibold text-white cursor-pointer transition-colors"
               aria-label={language === "tr" ? "Switch to English" : "Türkçe Diline Geç"}
             >
-              <Globe size={13} className="text-gold" />
+              <Globe size={13} />
               <span>{language === "tr" ? "EN" : "TR"}</span>
             </button>
 
             <Link
               href="#iletisim"
               onClick={(e) => handleNavClick(e, "#iletisim")}
-              className="px-5 py-2.5 bg-gold hover:bg-gold-light text-brand-deeper font-bold text-[13px] rounded-lg transition-colors cursor-pointer"
+              className="px-4 py-2.5 bg-[#D4AF37] hover:bg-[#E4C35A] text-[#2B0910] font-semibold text-sm rounded-lg transition-colors cursor-pointer"
             >
               {t.nav.ctaButton}
             </Link>
@@ -119,7 +108,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
-              className="px-2.5 py-1.5 rounded-lg border border-white/15 text-xs font-semibold text-white/90 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg border border-white/20 text-xs font-semibold text-white cursor-pointer"
             >
               {language === "tr" ? "EN" : "TR"}
             </button>
@@ -127,16 +116,16 @@ export default function Navbar() {
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Menüyü aç"
-              className="p-2 rounded-lg border border-white/15 text-white"
+              className="p-2 rounded-lg border border-white/20 text-white"
             >
-              {isMobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
+              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-brand-deeper border-t border-gold/20 px-5 pt-2 pb-6 space-y-1 shadow-2xl">
+        <div className="lg:hidden bg-[#2B0910] border-t border-white/10 px-5 pt-2 pb-6 space-y-1 shadow-xl">
           {navLinks.map((link) => (
             <Link
               key={link.href + link.label}
@@ -150,14 +139,14 @@ export default function Navbar() {
           <div className="pt-3 grid grid-cols-2 gap-2.5">
             <a
               href="tel:+905070871789"
-              className="text-center py-2.5 rounded-lg border border-white/20 text-sm font-semibold text-white"
+              className="text-center py-2.5 rounded-lg border border-white/25 text-sm font-semibold text-white"
             >
               {t.nav.phone}
             </a>
             <Link
               href="#iletisim"
               onClick={(e) => handleNavClick(e, "#iletisim")}
-              className="text-center py-2.5 rounded-lg bg-gold text-brand-deeper text-sm font-bold"
+              className="text-center py-2.5 rounded-lg bg-[#D4AF37] text-[#2B0910] text-sm font-semibold"
             >
               {t.nav.mobileCta}
             </Link>
