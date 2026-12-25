@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Phone, Mail, MapPin, CheckCircle2, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/lib/LanguageContext";
 import { LegalModal, LegalModalType } from "./LegalModals";
@@ -64,11 +65,12 @@ export default function ContactCTA() {
     setErrorMsg(null);
 
     if (!corpData.corpKvkkConsent) {
-      setErrorMsg(
+      const msg =
         language === "tr"
           ? "Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretlemelisiniz."
-          : "Please check the KVKK privacy notice confirmation box to proceed."
-      );
+          : "Please check the KVKK privacy notice confirmation box to proceed.";
+      setErrorMsg(msg);
+      toast.error(msg);
       return;
     }
 
@@ -100,6 +102,11 @@ export default function ContactCTA() {
       });
 
       setFormState("sent");
+      toast.success(
+        language === "tr"
+          ? "Talebiniz alındı. Aynı iş günü içinde dönüş yapacağız."
+          : "Request received. We will respond within the same business day."
+      );
       setTimeout(() => {
         setFormState("idle");
         setCorpData({
@@ -114,6 +121,11 @@ export default function ContactCTA() {
       }, 4500);
     } catch {
       setFormState("idle");
+      toast.error(
+        language === "tr"
+          ? "Gönderim sırasında bir hata oluştu, lütfen telefon veya WhatsApp ile ulaşın."
+          : "Submission failed. Please reach us directly by phone or WhatsApp."
+      );
     }
   };
 
@@ -141,7 +153,7 @@ export default function ContactCTA() {
             </div>
 
             <div className="space-y-2.5 pt-4 border-t border-white/15 text-sm text-white/85">
-              <a href="tel:05070871789" className="flex items-center gap-3 min-h-[36px] hover:text-white transition-colors">
+              <a href="tel:+905070871789" className="flex items-center gap-3 min-h-[36px] hover:text-white transition-colors">
                 <Phone size={15} className="text-[#E8C9CE] shrink-0" />
                 <span className="font-semibold text-white">0507 087 17 89</span>
               </a>
@@ -283,15 +295,6 @@ export default function ContactCTA() {
                       <option value="Çalışma İzni, İkamet ve Öğrenci Vizesi Danışmanlığı">
                         Çalışma İzni, İkamet ve Öğrenci Vizesi Danışmanlığı
                       </option>
-                      <option value="Çalışma İzni Dosya Hazırlık Danışmanlığı">
-                        Çalışma İzni Dosya Hazırlık Danışmanlığı
-                      </option>
-                      <option value="Antalya İkamet İzni (e-İkamet) Dosya Danışmanlığı">
-                        Antalya İkamet İzni (e-İkamet) Dosya Danışmanlığı
-                      </option>
-                      <option value="Öğrenci Vizesi Başvuru Dosyası Danışmanlığı">
-                        Öğrenci Vizesi Başvuru Dosyası Danışmanlığı
-                      </option>
                       <option value="Kongre Organizasyonu, SGK ve KOSGEB Teşvikleri">
                         Kongre Organizasyonu, SGK ve KOSGEB Teşvikleri
                       </option>
@@ -359,7 +362,7 @@ export default function ContactCTA() {
                 <button
                   type="submit"
                   disabled={formState === "sending"}
-                  className="w-full sm:w-auto min-h-[48px] px-9 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-sheen w-full sm:w-auto min-h-[48px] px-9 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#5B0810]/25 inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {formState === "sending" ? (
                     <>

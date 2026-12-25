@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { ServiceCategory } from "@/lib/i18n";
 import { scrollToSection } from "@/lib/scroll";
@@ -21,6 +22,7 @@ const departmentMedia: Record<string, { image: string; objectPos: string }> = {
 export default function Services() {
   const { language, t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<ServiceCategory>("all");
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleCategoryJump = (evt: Event) => {
@@ -32,6 +34,14 @@ export default function Services() {
     window.addEventListener("nova-filter-category", handleCategoryJump);
     return () => window.removeEventListener("nova-filter-category", handleCategoryJump);
   }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
 
   const visibleDepartments =
     activeFilter === "all"
@@ -48,11 +58,13 @@ export default function Services() {
 
   return (
     <section
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
       id="hizmetler"
-      className="py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
+      className="spotlight-surface py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        {/* Centered Header & Centered Filter Pills */}
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6">
+        {/* Centered Header & Spring-Sliding Filter Pills */}
         <Reveal className="max-w-2xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
             {t.services.badge}
@@ -62,7 +74,7 @@ export default function Services() {
           </p>
 
           <div className="pt-2 flex justify-center">
-            <div className="inline-flex items-center gap-1.5 bg-[#2B0409] p-1 rounded-md border border-white/15 overflow-x-auto max-w-full no-scrollbar">
+            <div className="inline-flex items-center gap-1 bg-[#2B0409] p-1 rounded-md border border-white/15 overflow-x-auto max-w-full no-scrollbar">
               {t.services.filters.map((filter) => {
                 const isActive = activeFilter === filter.id;
                 return (
@@ -70,13 +82,19 @@ export default function Services() {
                     key={filter.id}
                     type="button"
                     onClick={() => setActiveFilter(filter.id)}
-                    className={`px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] font-semibold rounded-sm whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-[#F7F3EE] text-[#2B0409]"
-                        : "text-white/75 hover:text-white"
+                    className={`relative px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] font-semibold rounded-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                      isActive ? "text-[#2B0409]" : "text-white/75 hover:text-white"
                     }`}
                   >
-                    {filter.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nova-service-active-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 bg-[#F7F3EE] rounded-sm shadow-sm"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{filter.label}</span>
                   </button>
                 );
               })}
@@ -84,79 +102,98 @@ export default function Services() {
           </div>
         </Reveal>
 
-        {/* 6 Crisp Centered Warm-Ivory Cards (Zero Redundant Eyebrow Tags) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-          {visibleDepartments.map((dept, idx) => {
-            const media = departmentMedia[dept.key];
-            const imageSrc = media?.image || "/images/nova-office-advisory.jpg";
-            const objectPos = media?.objectPos || "object-center";
+        {/* 6 Crisp Centered Warm-Ivory Cards with Motion Layout Transitions */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleDepartments.map((dept, idx) => {
+              const media = departmentMedia[dept.key];
+              const imageSrc = media?.image || "/images/nova-office-advisory.jpg";
+              const objectPos = media?.objectPos || "object-center";
 
-            return (
-              <Reveal key={dept.key} delayMs={(idx % 3) * 80} className="h-full">
-              <article
-                className="group h-full bg-[#F7F3EE] text-[#1A1315] rounded-md overflow-hidden shadow-lg shadow-black/25 hover:shadow-2xl hover:shadow-black/40 ring-1 ring-white/10 hover:ring-[#E8C9CE]/40 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2B0409]">
-                    <Image
-                      src={imageSrc}
-                      alt={dept.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className={`object-cover ${objectPos} group-hover:scale-[1.03] transition-transform duration-500 ease-out`}
-                    />
+              return (
+                <motion.article
+                  key={dept.key}
+                  layout
+                  initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: (idx % 3) * 0.05,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group relative h-full bg-[#F7F3EE] text-[#1A1315] rounded-md overflow-hidden shadow-lg shadow-black/25 hover:shadow-2xl hover:shadow-black/45 ring-1 ring-white/10 hover:ring-[#E8C9CE]/45 flex flex-col justify-between transition-[box-shadow,translate] duration-300 hover:-translate-y-2"
+                >
+                  {/* Expanding Wine Top Accent Line on Hover */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 right-0 h-[3px] bg-[#5B0810] z-20 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+
+                  <div>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2B0409]">
+                      <Image
+                        src={imageSrc}
+                        alt={dept.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className={`object-cover ${objectPos} group-hover:scale-[1.06] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                      />
+                    </div>
+
+                    <div className="p-5 sm:p-6 text-center space-y-2.5">
+                      <h3 className="text-[17px] sm:text-lg font-semibold text-[#1A1315] group-hover:text-[#5B0810] transition-colors leading-snug">
+                        {dept.title}
+                      </h3>
+                      <p className="text-sm text-neutral-700 leading-relaxed">
+                        {dept.description}
+                      </p>
+                      {dept.key === "permit_visa_advisory" && (
+                        <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#5B0810] pt-1.5">
+                          <Link
+                            href="/calisma-izni-dosya-danismanligi"
+                            className="hover:text-[#2B0409] underline underline-offset-4"
+                          >
+                            {language === "tr" ? "Çalışma İzni" : "Work Permit"}
+                          </Link>
+                          <span className="text-[#5B0810]/35">·</span>
+                          <Link
+                            href="/antalya-ikamet-izni-danismanligi"
+                            className="hover:text-[#2B0409] underline underline-offset-4"
+                          >
+                            {language === "tr" ? "İkamet" : "Residence"}
+                          </Link>
+                          <span className="text-[#5B0810]/35">·</span>
+                          <Link
+                            href="/ogrenci-vizesi-danismanligi"
+                            className="hover:text-[#2B0409] underline underline-offset-4"
+                          >
+                            {language === "tr" ? "Öğrenci Vizesi" : "Student Visa"}
+                          </Link>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="p-5 sm:p-6 text-center space-y-2.5">
-                    <h3 className="text-[17px] sm:text-lg font-semibold text-[#1A1315] leading-snug">
-                      {dept.title}
-                    </h3>
-                    <p className="text-sm text-neutral-700 leading-relaxed">
-                      {dept.description}
-                    </p>
-                    {dept.key === "permit_visa_advisory" && (
-                      <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#5B0810] pt-1.5">
-                        <Link
-                          href="/calisma-izni-dosya-danismanligi"
-                          className="hover:text-[#2B0409] underline underline-offset-4"
-                        >
-                          {language === "tr" ? "Çalışma İzni" : "Work Permit"}
-                        </Link>
-                        <span className="text-[#5B0810]/35">·</span>
-                        <Link
-                          href="/antalya-ikamet-izni-danismanligi"
-                          className="hover:text-[#2B0409] underline underline-offset-4"
-                        >
-                          {language === "tr" ? "İkamet" : "Residence"}
-                        </Link>
-                        <span className="text-[#5B0810]/35">·</span>
-                        <Link
-                          href="/ogrenci-vizesi-danismanligi"
-                          className="hover:text-[#2B0409] underline underline-offset-4"
-                        >
-                          {language === "tr" ? "Öğrenci Vizesi" : "Student Visa"}
-                        </Link>
-                      </div>
-                    )}
+                  {/* Uniform Card Footer Bar — Every Card's "Teklif Al" Aligns Exactly */}
+                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#5B0810]/12 bg-[#EFE9E1]/75 group-hover:bg-[#5B0810] transition-colors duration-300 flex items-center justify-center">
+                    <a
+                      href="#iletisim"
+                      onClick={(e) => handleSelectService(e, dept.key)}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[36px] w-full text-sm font-semibold text-[#5B0810] group-hover:text-white transition-colors duration-300 cursor-pointer"
+                    >
+                      <span>{t.services.ctaCard}</span>
+                      <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </a>
                   </div>
-                </div>
-
-                {/* Uniform Card Footer Bar — Every Card's "Teklif Al" Aligns Exactly */}
-                <div className="px-5 sm:px-6 py-3.5 border-t border-[#5B0810]/12 bg-[#EFE9E1]/70 group-hover:bg-[#EFE9E1] transition-colors flex items-center justify-center">
-                  <a
-                    href="#iletisim"
-                    onClick={(e) => handleSelectService(e, dept.key)}
-                    className="inline-flex items-center justify-center gap-1.5 min-h-[36px] text-sm font-semibold text-[#5B0810] hover:text-[#2B0409] transition-colors cursor-pointer"
-                  >
-                    <span>{t.services.ctaCard}</span>
-                    <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </a>
-                </div>
-              </article>
-              </Reveal>
-            );
-          })}
-        </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

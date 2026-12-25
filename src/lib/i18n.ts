@@ -46,7 +46,7 @@ export const content = {
       badge: "Hizmetlerimiz",
       title: "Hangi alanda destek arıyorsunuz?",
       subtitle:
-        "İhtiyacınız olan hizmeti seçip aynı gün yazılı teklif alabilir veya izin ve vize rehber sayfalarımızı inceleyebilirsiniz.",
+        "İhtiyacınız olan hizmeti seçip aynı iş günü içinde dönüş ve yazılı teklif alabilir veya izin ve vize rehber sayfalarımızı inceleyebilirsiniz.",
       ctaCard: "Teklif Al",
       filters: [
         { id: "all" as ServiceCategory, label: "Tümü" },
@@ -114,7 +114,7 @@ export const content = {
           number: "02",
           title: "Yazılı Kapsam ve Teklif",
           description:
-            "Saha planını veya resmi evrak listesini ve net hizmet bedelini sürpriz kalem olmadan 24 saat içinde paylaşıyoruz.",
+            "Saha planını veya resmi evrak listesini ve net hizmet bedelini sürpriz kalem olmadan aynı iş günü içinde yazılı paylaşıyoruz.",
         },
         {
           number: "03",
@@ -161,7 +161,7 @@ export const content = {
     faq: {
       badge: "Merak Edilenler",
       title: "Karar vermeden önce sık sorulanlar",
-      sideNote: "Aradığınız yanıtı bulamadınız mı? Aynı gün bilgi almak için doğrudan arayabilirsiniz.",
+      sideNote: "Aradığınız yanıtı bulamadınız mı? Aynı iş günü içinde bilgi almak için doğrudan arayabilirsiniz.",
       items: [
         {
           q: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi aracılığı yapar mı?",
@@ -185,7 +185,7 @@ export const content = {
         },
         {
           q: "Teklif ve ön değerlendirme için ne kadar bekleriz?",
-          a: "Form, telefon (0507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor; kapsam netleştikten sonra en geç 24 saat içinde yazılı teklif iletiyoruz.",
+          a: "Form, telefon (0507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor ve kapsam netleştikten sonra yazılı teklif iletiyoruz.",
         },
       ],
     },
@@ -324,7 +324,7 @@ export const content = {
           number: "02",
           title: "Written Scope & Quote",
           description:
-            "We issue a clear operational plan or checklist with transparent pricing within 24 hours.",
+            "We issue a clear operational plan or checklist with transparent pricing within the same business day.",
         },
         {
           number: "03",
@@ -395,7 +395,7 @@ export const content = {
         },
         {
           q: "How quickly can we get a quote?",
-          a: "We respond the same business day via form, phone (0507 087 17 89), or WhatsApp, and send a written quote within 24 hours.",
+          a: "We respond within the same business day via form, phone (0507 087 17 89), or WhatsApp and share a written quote once scope is confirmed.",
         },
       ],
     },

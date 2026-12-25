@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import RegionTicker from "@/components/RegionTicker";
 import StatsBar from "@/components/StatsBar";
 import Services from "@/components/Services";
 import Workflow from "@/components/Workflow";
@@ -58,7 +59,7 @@ const homeFaqJsonLd = {
       name: "Teklif ve ön değerlendirme için ne kadar bekleriz?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Form, telefon (0507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor; kapsam netleştikten sonra en geç 24 saat içinde yazılı teklif iletiyoruz.",
+        text: "Form, telefon (0507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor ve kapsam netleştikten sonra yazılı teklif iletiyoruz.",
       },
     },
   ],
@@ -74,6 +75,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <RegionTicker />
         <StatsBar />
         <Services />
         <Workflow />

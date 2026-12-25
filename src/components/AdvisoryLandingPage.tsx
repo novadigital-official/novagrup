@@ -76,7 +76,7 @@ export default function AdvisoryLandingPage({
                   WhatsApp'tan Bilgi Alın
                 </a>
                 <a
-                  href="tel:05070871789"
+                  href="tel:+905070871789"
                   className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
                 >
                   0507 087 17 89
@@ -180,7 +180,7 @@ export default function AdvisoryLandingPage({
                   WhatsApp'tan Yazın
                 </a>
                 <a
-                  href="tel:05070871789"
+                  href="tel:+905070871789"
                   className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
                 >
                   0507 087 17 89

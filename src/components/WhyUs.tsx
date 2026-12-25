@@ -1,27 +1,39 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/lib/LanguageContext";
 import { Reveal } from "./Reveal";
 
 export default function WhyUs() {
   const { t } = useLanguage();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
 
   return (
     <section
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
       id="neden-nova"
-      className="py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
+      className="spotlight-surface py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <Reveal className="lg:col-span-5 space-y-2.5">
-            <div className="relative aspect-[16/10] lg:aspect-[4/3] w-full rounded-md overflow-hidden bg-black/30 ring-1 ring-white/15">
+            <div className="group relative aspect-[16/10] lg:aspect-[4/3] w-full rounded-md overflow-hidden bg-black/30 ring-1 ring-white/15 shadow-xl shadow-black/30">
               <Image
                 src="/images/nova-office-advisory.jpg"
                 alt="NOVA Global Antalya danışmanlık ofisinde birebir görüşme"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-center"
+                className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-700 ease-out"
               />
             </div>
             <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[#E8C9CE]/75 pt-0.5">
@@ -47,7 +59,7 @@ export default function WhyUs() {
               {t.whyUs.advantages.map((adv, idx) => (
                 <div
                   key={adv.title}
-                  className="bg-[#2B0409]/90 border border-white/12 hover:border-[#E8C9CE]/30 transition-colors rounded-md p-5 space-y-1.5"
+                  className="bg-[#2B0409]/90 border border-white/12 hover:border-[#E8C9CE]/35 hover:-translate-y-1 transition-all duration-300 rounded-md p-5 space-y-1.5"
                 >
                   <span className="text-[11px] font-semibold tracking-[0.14em] text-[#E8C9CE]/80">
                     0{idx + 1}

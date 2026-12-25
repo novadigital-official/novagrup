@@ -36,7 +36,7 @@ export default function Footer() {
       links: [
         { label: t.footer.col3Link1, href: "/#iletisim" },
         { label: t.footer.col3Link2, href: "https://wa.me/905070871789" },
-        { label: t.footer.col3Link3, href: "tel:05070871789" },
+        { label: t.footer.col3Link3, href: "tel:+905070871789" },
         { label: t.footer.col3Link4, href: `mailto:${siteConfig.contact.email}` },
         { label: t.footer.col3Link5, href: "https://instagram.com/novaofisss" },
       ],

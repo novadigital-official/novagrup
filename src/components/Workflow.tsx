@@ -21,22 +21,28 @@ export default function Workflow() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {/* Desktop Horizontal Connecting Line Behind Cards */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-gradient-to-r from-[#5B0810]/10 via-[#5B0810]/30 to-[#5B0810]/10 z-0"
+          />
+
           {t.workflow.steps.map((step, idx) => (
-            <Reveal key={step.number} delayMs={idx * 75} className="h-full">
-            <div
-              className="h-full bg-white border border-[#5B0810]/12 hover:border-[#5B0810]/30 hover:-translate-y-1 hover:shadow-md transition-all duration-300 rounded-md p-5 sm:p-6 space-y-3 text-center"
-            >
-              <span className="inline-block text-2xl sm:text-3xl font-light tracking-[-0.03em] text-[#5B0810]">
-                {step.number}
-              </span>
-              <h3 className="text-base font-semibold text-[#1A1315] leading-snug">
-                {step.title}
-              </h3>
-              <p className="text-sm text-neutral-600 leading-relaxed">
-                {step.description}
-              </p>
-            </div>
+            <Reveal key={step.number} delayMs={idx * 90} className="relative z-10 h-full">
+              <div className="group h-full bg-white border border-[#5B0810]/12 hover:border-[#5B0810]/40 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#5B0810]/10 transition-all duration-300 rounded-md p-5 sm:p-6 space-y-3.5 text-center">
+                <div className="w-11 h-11 mx-auto rounded-full bg-[#F7F3EE] border border-[#5B0810]/20 group-hover:bg-[#5B0810] group-hover:border-[#5B0810] group-hover:scale-110 transition-all duration-300 flex items-center justify-center">
+                  <span className="text-sm font-semibold tracking-wider text-[#5B0810] group-hover:text-white transition-colors">
+                    {step.number}
+                  </span>
+                </div>
+                <h3 className="text-base font-semibold text-[#1A1315] leading-snug">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
             </Reveal>
           ))}
         </div>

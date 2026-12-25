@@ -15,6 +15,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     type: "website",
     locale: "tr_TR",
+    images: [
+      {
+        url: "/images/nova-office-advisory.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Öğrenci Vizesi Dosya Danışmanlığı | NOVA Global",
+      },
+    ],
   },
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -10,49 +11,40 @@ interface RevealProps {
 
 export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  // Start visible for SSR / instant LCP / crawler indexing; only animate below-the-fold sections on scroll.
-  const [state, setState] = useState<"idle" | "hidden" | "shown">("idle");
+  const [animateOnScroll, setAnimateOnScroll] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      return;
+    if (rect.top >= window.innerHeight) {
+      setAnimateOnScroll(true);
     }
-
-    setState("hidden");
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setState("shown");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
   }, []);
 
-  const hidden = state === "hidden";
+  if (!animateOnScroll) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    );
+  }
 
   return (
-    <div
+    <motion.div
       ref={ref}
-      style={{ transitionDelay: state === "shown" ? `${delayMs}ms` : "0ms" }}
-      className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
-        hidden ? "opacity-0 translate-y-5" : "opacity-100 translate-y-0"
-      } ${className}`}
+      initial={{ opacity: 0, y: 28, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{
+        duration: 0.65,
+        delay: delayMs / 1000,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

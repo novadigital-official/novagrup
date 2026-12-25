@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || "G-8Q9GMZWFK6";
 
@@ -204,7 +205,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className="scroll-smooth">
+    <html lang="tr">
       <head>
         <script
           type="application/ld+json"
@@ -224,7 +225,9 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={`${inter.variable} ${jakarta.variable} antialiased selection:bg-[#5B0810] selection:text-white`}>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

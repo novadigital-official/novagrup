@@ -12,13 +12,20 @@ export function scrollToSection(e: React.MouseEvent<HTMLElement> | null, id: str
     if (e) {
       e.preventDefault();
     }
-    const navOffset = 78;
-    const elementPosition = element.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: "smooth",
-    });
+
+    const lenis = window.__novaLenis;
+    if (lenis) {
+      lenis.scrollTo(element, { offset: -78, duration: 1.0 });
+    } else {
+      const navOffset = 78;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    }
+
     window.history.pushState(null, "", `/#${targetId}`);
   } else if (!e) {
     window.location.href = `/#${targetId}`;
