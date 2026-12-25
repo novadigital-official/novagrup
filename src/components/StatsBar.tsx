@@ -21,17 +21,17 @@ export default function StatsBar() {
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-4">
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#5B0810]">
-                {language === "tr" ? "Kurumsal Yapı" : "Corporate Profile"}
+                {language === "tr" ? "Sahada Ne Yapıyoruz?" : "Operational Focus"}
               </p>
               <h2 className="text-3xl sm:text-4xl font-semibold text-[#181516] leading-[1.15] tracking-[-0.025em]">
                 {language === "tr"
-                  ? "Antalya merkezli, sözleşmeli ve şeffaf kurumsal hizmet anlayışı."
-                  : "Antalya-based corporate services built on written contracts and clarity."}
+                  ? "Sezon yoğunluğunda operasyonu tek elden yöneten çözüm ortağınız."
+                  : "One accountable partner for peak-season hospitality operations."}
               </h2>
               <p className="text-base text-neutral-600 leading-relaxed">
                 {language === "tr"
-                  ? "NOVA Global; otel sahne prodüksiyonundan kongre organizasyonuna, tesis hijyeninden ikamet ve vize dosya rehberliğine kadar her süreci resmi tüzel kişiliği ve sabit proje sorumlusu ile yürütür."
-                  : "From hotel stage productions and corporate congresses to facility hygiene and permit application guidance, NOVA Global operates under a registered corporate entity with a single point of accountability."}
+                  ? "Otel ve tesislerin günlük yükünü alan kat hizmetleri, genel alan temizliği ve banket operasyonlarını kendi saha ekibimiz ve sorumlumuzla yürütüyoruz. Aynı zamanda şirketler ve bireysel başvuru sahipleri için çalışma izni, ikamet ve öğrenci vizesi dosyalarını mevzuata uygun şekilde hazırlıyoruz."
+                  : "We run daily housekeeping, common-area cleaning, and banquet operations for hotels and facilities with our own field teams and supervisors, alongside compliant work permit, residence, and student visa file preparation."}
               </p>
             </div>
 

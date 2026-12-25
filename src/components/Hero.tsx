@@ -16,20 +16,20 @@ export default function Hero() {
     >
       {/* Full-Bleed Architectural Background Photography */}
       <Image
-        src="/images/nova-stage-show.jpg"
-        alt="Antalya otel sahne prodüksiyonu ve kurumsal organizasyon"
+        src="/images/nova-hero-operations.jpg"
+        alt="NOVA Global Antalya otel operasyon ekibi ve yönetim koordinasyonu"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="object-cover object-[70%_25%] sm:object-right"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#220408]/92 via-[#2B060B]/74 to-[#220408]/35"
+        className="absolute inset-0 bg-gradient-to-r from-[#1F0407]/95 via-[#2A050A]/72 to-[#1F0407]/15"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#220408]/90 via-transparent to-black/25"
+        className="absolute inset-0 bg-gradient-to-t from-[#1F0407]/85 via-transparent to-black/25"
       />
 
       {/* Main Editorial Statement */}

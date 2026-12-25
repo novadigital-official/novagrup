@@ -15,18 +15,18 @@ const homeFaqJsonLd = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi temini yapar mı?",
+      name: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi aracılığı yapar mı?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Hayır. NOVA Global 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz sahne prodüksiyonu, etkinlik yönetimi, tanımlı kapsamda tesis hizmetleri ve kurumsal danışmanlık ile sınırlıdır.",
+        text: "Hayır. NOVA Global 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz kendi saha ekibimizle üstlendiğimiz otel/tesis operasyon hizmetleri (kat hizmetleri, temizlik, banket, kongre) ile izin, vize ve teşvik dosya danışmanlığı ile sınırlıdır.",
       },
     },
     {
       "@type": "Question",
-      name: "Otel sahne şovları ve canlı müzik programları nasıl planlanır?",
+      name: "Otel kat hizmetleri ve tesis operasyon hizmeti nasıl yürütülür?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Otelinizin haftalık veya sezonluk akşam programına göre dans grupları, akrobasi, lobi canlı müzik ve DJ performansları tek prodüksiyon sözleşmesi kapsamında planlanır ve faturalandırılır.",
+        text: "Otel veya tesisin oda sayısı, genel alan metrajı ve sezon yoğunluğuna göre hizmet kapsamı belirlenir. Temizlik ve operasyon süreci, NOVA Global'in kendi saha ekibi, ekipmanı ve sabit saha sorumlusu ile hizmet alımı sözleşmesi kapsamında yürütülür ve faturalandırılır.",
       },
     },
     {

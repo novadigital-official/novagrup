@@ -16,7 +16,7 @@ export default function ContactCTA() {
     name: "",
     hotelName: "",
     phone: "",
-    department: "Otel Sahne Şovları ve Canlı Müzik Prodüksiyonu",
+    department: "Kat Hizmetleri ve Tesis Temizlik Operasyonu",
     message: "",
     corpKvkkConsent: false,
     corpWhatsAppConsent: false,
@@ -24,12 +24,12 @@ export default function ContactCTA() {
 
   useEffect(() => {
     const serviceKeyToOption: Record<string, string> = {
-      animation_concert: "Otel Sahne Şovları ve Canlı Müzik Prodüksiyonu",
-      congress_events: "Kongre, Fuar ve Kurumsal Etkinlik Yönetimi",
-      fb_service: "Gala, Banket ve Ziyafet Organizasyonu",
-      housekeeping: "Otel ve Tesis Temizlik Hizmetleri",
-      government_incentives: "Devlet Destekleri ve Teşvik Danışmanlığı",
+      housekeeping: "Kat Hizmetleri ve Tesis Temizlik Operasyonu",
+      fb_service: "Banket, Gala ve Salon Servis Operasyonu",
+      work_permit: "Çalışma İzni Dosya Hazırlık Danışmanlığı",
       permit_visa_advisory: "İkamet İzni (Oturma İzni) Dosya Danışmanlığı",
+      congress_events: "Kongre, Fuar ve Kurumsal Etkinlik Yönetimi",
+      government_incentives: "SGK Teşvikleri ve KOSGEB Danışmanlığı",
     };
 
     const handleServiceSelect = (evt: Event) => {
@@ -105,7 +105,7 @@ export default function ContactCTA() {
           name: "",
           hotelName: "",
           phone: "",
-          department: "Otel Sahne Şovları ve Canlı Müzik Prodüksiyonu",
+          department: "Kat Hizmetleri ve Tesis Temizlik Operasyonu",
           message: "",
           corpKvkkConsent: false,
           corpWhatsAppConsent: false,
@@ -131,8 +131,8 @@ export default function ContactCTA() {
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 {language === "tr"
-                  ? "Etkinlik, sahne prodüksiyonu, tesis hizmetleri veya dosya danışmanlığı için bilgilerinizi iletin; aynı iş günü içinde dönüş yapalım."
-                  : "Share your event, production, facility, or application advisory details for a same-day corporate response."}
+                  ? "Otel operasyon hizmetleri, tesis temizliği, çalışma izni, ikamet veya öğrenci vizesi danışmanlığı için bilgilerinizi iletin; aynı iş günü içinde dönüş yapalım."
+                  : "Share your hotel operations, work permit, residence, or student visa advisory details for a same-day response."}
               </p>
             </div>
 
@@ -249,20 +249,14 @@ export default function ContactCTA() {
                       onChange={handleChange}
                       className="w-full h-12 px-0 bg-transparent border-b border-black/25 text-sm text-[#181516] outline-none focus:border-[#5B0810] transition-colors"
                     >
-                      <option value="Otel Sahne Şovları ve Canlı Müzik Prodüksiyonu">
-                        Otel Sahne Şovları ve Canlı Müzik Prodüksiyonu
+                      <option value="Kat Hizmetleri ve Tesis Temizlik Operasyonu">
+                        Kat Hizmetleri ve Tesis Temizlik Operasyonu
                       </option>
-                      <option value="Kongre, Fuar ve Kurumsal Etkinlik Yönetimi">
-                        Kongre, Fuar ve Kurumsal Etkinlik Yönetimi
+                      <option value="Banket, Gala ve Salon Servis Operasyonu">
+                        Banket, Gala ve Salon Servis Operasyonu
                       </option>
-                      <option value="Gala, Banket ve Ziyafet Organizasyonu">
-                        Gala, Banket ve Ziyafet Organizasyonu
-                      </option>
-                      <option value="Otel ve Tesis Temizlik Hizmetleri">
-                        Otel ve Tesis Temizlik Hizmetleri
-                      </option>
-                      <option value="Devlet Destekleri ve Teşvik Danışmanlığı">
-                        Devlet Destekleri ve Teşvik Danışmanlığı
+                      <option value="Çalışma İzni Dosya Hazırlık Danışmanlığı">
+                        Çalışma İzni Dosya Hazırlık Danışmanlığı
                       </option>
                       <option value="İkamet İzni (Oturma İzni) Dosya Danışmanlığı">
                         İkamet İzni (Oturma İzni) Dosya Danışmanlığı
@@ -270,8 +264,11 @@ export default function ContactCTA() {
                       <option value="Öğrenci Vizesi Başvuru Dosyası Danışmanlığı">
                         Öğrenci Vizesi Başvuru Dosyası Danışmanlığı
                       </option>
-                      <option value="Çalışma İzni Dosya Hazırlık Danışmanlığı">
-                        Çalışma İzni Dosya Hazırlık Danışmanlığı
+                      <option value="Kongre, Fuar ve Kurumsal Etkinlik Yönetimi">
+                        Kongre, Fuar ve Kurumsal Etkinlik Yönetimi
+                      </option>
+                      <option value="SGK Teşvikleri ve KOSGEB Danışmanlığı">
+                        SGK Teşvikleri ve KOSGEB Danışmanlığı
                       </option>
                     </select>
                   </div>
@@ -289,8 +286,8 @@ export default function ContactCTA() {
                     onChange={handleChange}
                     placeholder={
                       language === "tr"
-                        ? "Etkinlik tarihi, tesis kapsamı veya dosya danışmanlığı talebinizi kısaca yazabilirsiniz."
-                        : "Share dates, venue scope, or advisory needs."
+                        ? "Tesis kapsamı, sezon tarihleri veya izin/vize dosya talebinizi kısaca yazabilirsiniz."
+                        : "Share venue scope, dates, or permit/visa advisory details."
                     }
                     className="w-full py-3 px-0 bg-transparent border-b border-black/25 text-sm text-[#181516] outline-none focus:border-[#5B0810] transition-colors resize-none"
                   />

@@ -1,6 +1,6 @@
 export type Language = "tr" | "en";
 
-export type ServiceCategory = "all" | "production" | "operations" | "advisory";
+export type ServiceCategory = "all" | "operations" | "advisory";
 
 export const content = {
   tr: {
@@ -15,150 +15,145 @@ export const content = {
       mobileCta: "Teklif Alın",
     },
     hero: {
-      eyebrow: "Antalya ve Ege Bölgesi",
-      headline: "Oteller ve Kurumsal Tesisler İçin Sahne Prodüksiyon ve Operasyon Yönetimi",
+      eyebrow: "NOVA GLOBAL · ANTALYA",
+      headline: "Otel ve İşletmeler İçin Operasyon Hizmetleri ve İzin Danışmanlığı",
       subheadline:
-        "Sahne şovları, kongre ve etkinlik prodüksiyonu, anahtar teslim tesis hizmetleri ve kurumsal teşvik danışmanlığını tek sözleşme ve faturalı kurumsal yapıyla yürütüyoruz.",
-      badge1: "Yazılı Sözleşme ve Faturalı Hizmet",
-      badge2: "Antalya ve Ege Saha Ağı",
-      badge3: "24 Saatte Teklif Planlaması",
-      primaryCta: "Kurumsal Teklif Alın",
+        "Otellerin ve tesislerin kat hizmetleri, temizlik, banket ve organizasyon operasyonlarını kendi saha ekibimizle yönetiyor; işletmeler ve bireyler için çalışma izni, ikamet ve öğrenci vizesi süreçlerini eksiksiz takip ediyoruz.",
+      badge1: "Otel ve Tesis Saha Operasyonu",
+      badge2: "Çalışma İzni, İkamet ve Öğrenci Vizesi",
+      badge3: "Antalya ve Ege Bölgesi Genelinde Hizmet",
+      primaryCta: "Teklif ve Bilgi Alın",
       secondaryCta: "Hizmetleri İnceleyin",
-      photo1Tag: "Sahne Şovları ve Canlı Müzik",
-      photo2Tag: "Kongre ve Kurumsal Etkinlik",
-      photo3Tag: "Otel ve Tesis Hijyen Hizmeti",
-      photo4Tag: "Teşvik ve Süreç Danışmanlığı",
     },
     stats: {
-      stat1Value: "Tek Muhatap",
-      stat1Sub: "Tüm prodüksiyon ve tesis süreçlerinde doğrudan proje sorumlusu.",
-      stat2Value: "Şeffaf Bütçe",
-      stat2Sub: "İşe başlamadan önce kapsamı yazılı sözleşmeyle netleşen fiyatlandırma.",
-      stat3Value: "Faturalı Hizmet",
-      stat3Sub: "NOVA Global tüzel kişiliği ve resmi sözleşme güvencesiyle hizmet.",
-      stat4Value: "Antalya ve Ege",
-      stat4Sub: "Belek, Kundu, Kemer, Lara, Alanya ve Bodrum hattında aktif koordinasyon.",
+      stat1Value: "Kendi Saha Ekibimiz",
+      stat1Sub: "Kat hizmetleri, temizlik ve banket işlerinde başında duran saha sorumlusu.",
+      stat2Value: "Resmi ve Faturalı",
+      stat2Sub: "Tüm operasyon ve danışmanlık süreçleri hizmet sözleşmesi ve fatura ile yürütülür.",
+      stat3Value: "Güncel Dosya Takibi",
+      stat3Sub: "Çalışma izni, e-İkamet ve öğrenci vizesinde eksiksiz evrak ve randevu rehberliği.",
+      stat4Value: "Antalya ve Ege Ağı",
+      stat4Sub: "Belek, Kundu, Lara, Kemer, Alanya, Bodrum ve Marmaris hattında aktif destek.",
     },
     services: {
       badge: "Hizmet Alanları",
-      title: "Kurumsal hizmetlerimiz",
+      title: "Hangi alanlarda destek veriyoruz?",
       subtitle:
-        "Otel, resort ve kurumsal işletmeler için sahne prodüksiyonu, etkinlik organizasyonu, tesis hizmetleri ve danışmanlık çözümleri.",
-      ctaCard: "Teklif İste",
+        "Otel ve tesislerin günlük operasyon yükünü üstleniyor, resmi izin ve teşvik dosyalarını mevzuata uygun şekilde hazırlıyoruz.",
+      ctaCard: "Bilgi ve Teklif Al",
       filters: [
         { id: "all" as ServiceCategory, label: "Tümü" },
-        { id: "production" as ServiceCategory, label: "Sahne ve Etkinlik" },
-        { id: "operations" as ServiceCategory, label: "Tesis Hizmetleri" },
-        { id: "advisory" as ServiceCategory, label: "Danışmanlık" },
+        { id: "operations" as ServiceCategory, label: "Otel ve Tesis Operasyonu" },
+        { id: "advisory" as ServiceCategory, label: "İzin ve Teşvik Danışmanlığı" },
       ],
       departments: [
         {
-          key: "animation_concert",
-          category: "production" as ServiceCategory,
-          tag: "Sahne Prodüksiyon",
-          title: "Otel Sahne Şovları ve Canlı Müzik",
+          key: "housekeeping",
+          category: "operations" as ServiceCategory,
+          tag: "Otel ve Tesis Operasyonu",
+          title: "Kat Hizmetleri ve Genel Alan Temizliği",
           description:
-            "5 yıldızlı oteller için profesyonel dans revüleri, akrobasi, lobi canlı müzik orkestraları, DJ ve enstrüman performansları ile sezonluk akşam programları.",
-        },
-        {
-          key: "congress_events",
-          category: "production" as ServiceCategory,
-          tag: "Etkinlik Yönetimi",
-          title: "Kongre, Fuar ve Kurumsal Etkinlik",
-          description:
-            "ANFAŞ, Antalya Expo ve kongre otellerinde sahne düzeni, karşılama masası, akreditasyon, yönlendirme ve baştan sona etkinlik koordinasyonu.",
+            "Otel odaları, lobi, ortak alanlar ve kurumsal tesislerde kendi ekipmanımız, ekibimiz ve saha sorumlumuzla sezonluk veya yıllık temizlik operasyonu.",
         },
         {
           key: "fb_service",
-          category: "production" as ServiceCategory,
-          tag: "Ziyafet Organizasyonu",
-          title: "Gala, Banket ve Ziyafet Organizasyonu",
-          description:
-            "Kurumsal gala geceleri, lansmanlar ve özel davetlerde masa düzeni, sunum akışı ve organizasyon yönetiminin anahtar teslim yürütülmesi.",
-        },
-        {
-          key: "housekeeping",
           category: "operations" as ServiceCategory,
-          tag: "Tesis Hizmetleri",
-          title: "Otel ve Tesis Temizlik Hizmetleri",
+          tag: "Otel ve Tesis Operasyonu",
+          title: "Banket, Gala ve Salon Servis Operasyonu",
           description:
-            "Kendi ekipmanımız, sarf malzememiz ve saha sorumlumuzla oda ve metrekare bazlı, kalite standartlı genel alan ve kat temizliği hizmeti.",
+            "Otel davetleri, kurumsal gala geceleri ve yoğun sezon banketlerinde salon kurulumu, servis akışı ve operasyon yönetiminin tek elden yürütülmesi.",
         },
         {
-          key: "government_incentives",
+          key: "work_permit",
           category: "advisory" as ServiceCategory,
-          tag: "Teşvik Danışmanlığı",
-          title: "Devlet Destekleri ve Teşvik Danışmanlığı",
+          tag: "6735 Dosya Danışmanlığı",
+          title: "Çalışma İzni Dosya ve Süreç Danışmanlığı",
           description:
-            "SGK prim teşvikleri, KOSGEB destekleri ve Ticaret Bakanlığı ihracat ile fuar teşvikleri için ön analiz, dosya hazırlığı ve süreç takibi.",
+            "İşletmelerin mevcut yabancı çalışanları için ilk başvuru ve süre uzatma evrak kontrolü, kriter incelemesi ve resmi sistem başvuru hazırlığı.",
         },
         {
           key: "permit_visa_advisory",
           category: "advisory" as ServiceCategory,
-          tag: "Dosya Danışmanlığı",
-          title: "İkamet İzni, Öğrenci Vizesi ve Çalışma İzni Danışmanlığı",
+          tag: "İkamet ve Vize Danışmanlığı",
+          title: "İkamet İzni ve Öğrenci Vizesi Danışmanlığı",
           description:
-            "Kısa dönem ve öğrenci ikamet izni, yurt dışı öğrenci vizesi ile işverenlerin mevcut çalışanları için çalışma izni başvuru dosyası hazırlık ve randevu rehberliği.",
+            "Antalya kısa dönem ve öğrenci ikamet izni (e-İkamet) dosyaları ile yurt dışı üniversite ve dil okulu öğrenci vizesi başvuru rehberliği.",
+        },
+        {
+          key: "congress_events",
+          category: "operations" as ServiceCategory,
+          tag: "Kurumsal Organizasyon",
+          title: "Kongre, Fuar ve Kurumsal Etkinlik Yönetimi",
+          description:
+            "ANFAŞ, Antalya Expo ve kongre otellerinde kayıt masası, akreditasyon, yönlendirme ve baştan sona etkinlik saha koordinasyonu.",
+        },
+        {
+          key: "government_incentives",
+          category: "advisory" as ServiceCategory,
+          tag: "Kurumsal Danışmanlık",
+          title: "SGK Teşvikleri ve KOSGEB Danışmanlığı",
+          description:
+            "İşletmenizin SGK prim teşvikleri, KOSGEB destekleri ve Ticaret Bakanlığı fuar/ihracat destekleri için uygunluk analizi ve dosya takibi.",
         },
       ],
     },
     workflow: {
       badge: "Çalışma Süreci",
-      title: "Nasıl çalışıyoruz?",
+      title: "Nasıl ilerliyoruz?",
       subtitle:
-        "İlk görüşmeden teslimata kadar tüm adımlar yazılı kapsam ve net takvimle ilerler.",
+        "İlk görüşmeden teslimata kadar kapsam, takvim ve maliyet en başta netleştirilir.",
       steps: [
         {
           number: "01",
-          title: "Kapsam ve İhtiyaç Analizi",
+          title: "İhtiyaç ve Kapsam Görüşmesi",
           description:
-            "Etkinlik takviminizi, tesis metrajınızı veya danışmanlık ihtiyacınızı yerinde ya da çevrimiçi görüşmede netleştiriyoruz.",
+            "Tesisinizin sezonluk operasyon kapsamını veya izin/vize dosya durumunu yüz yüze ya da telefonla netleştiriyoruz.",
         },
         {
           number: "02",
-          title: "Yazılı Teklif ve Sözleşme",
+          title: "Net Plan ve Teklif",
           description:
-            "Hizmet kalemleri, teslim standartları ve toplam bütçeyi içeren açık ve anlaşılır sözleşmeyi hazırlıyoruz.",
+            "Yapılacak iş kalemlerini, saha düzenini veya gerekli evrak listesini ve toplam hizmet bedelini yazılı paylaşıyoruz.",
         },
         {
           number: "03",
-          title: "Hazırlık ve Planlama",
+          title: "Ekip ve Dosya Hazırlığı",
           description:
-            "Sahne programı, ekipman planı veya kurumsal başvuru dosyalarını kararlaştırılan takvime göre eksiksiz hazırlıyoruz.",
+            "Tesis operasyonlarında saha ekibimizi ve sorumlumuzu planlıyor; izin/vize süreçlerinde başvuru dosyasını eksiksiz hazırlıyoruz.",
         },
         {
           number: "04",
-          title: "Uygulama ve Raporlama",
+          title: "Saha Takibi ve Teslimat",
           description:
-            "Operasyon boyunca tek proje sorumlusu ile düzenli takip, kalite kontrol ve faturalı teslimat sağlıyoruz.",
+            "Süreç boyunca tek yetkili muhatapla düzenli kontrol, raporlama ve faturalı hizmet sunuyoruz.",
         },
       ],
     },
     whyUs: {
-      badge: "Kurumsal Standartlar",
+      badge: "Çalışma Prensiplerimiz",
       title: "Neden NOVA Global?",
       subtitle:
-        "Otel ve tesis yönetimlerinin aradığı disiplinli, şeffaf ve sürdürülebilir hizmet anlayışı.",
+        "Otel yönetimlerinin ve başvuru sahiplerinin sahada karşılaştığı aksaklıkları önleyen düzenli işleyiş.",
       advantages: [
         {
-          title: "Sözleşmeli ve Faturalı Yapı",
+          title: "Tek Muhatap, Hızlı Çözüm",
           description:
-            "Tüm sahne prodüksiyonu, etkinlik, temizlik ve danışmanlık hizmetleri tüzel kişiliğimiz altında yazılı sözleşme ve resmi fatura ile sunulur.",
+            "Operasyon veya dosya sürecinizde doğrudan ulaşabileceğiniz sabit bir proje sorumlusu atanır.",
         },
         {
-          title: "Tek Proje Sorumlusu",
+          title: "Sezon Dinamiklerine Hakimiyet",
           description:
-            "Her tesis veya etkinlik için doğrudan ulaşabileceğiniz tek yetkili proje yöneticisi atanır; iletişim karmaşası yaşanmaz.",
+            "Antalya, Belek, Kundu, Kemer, Alanya ve Ege otellerinin yüksek sezon temposunu ve standartlarını biliyoruz.",
         },
         {
-          title: "Önceden Netleşen Bütçe",
+          title: "Mevzuata Uygun Resmi İşleyiş",
           description:
-            "Kapsam dışı sürpriz kalemler olmadan, başlangıçta mutabık kalınan proje veya dönem bütçesi üzerinden ilerlenir.",
+            "Hem tesis hizmet alımlarında hem de 6458 ve 6735 kapsamındaki dosya danışmanlıklarında yasal sınırlara tam uyum.",
         },
         {
-          title: "Bölgesel Saha Deneyimi",
+          title: "Önceden Belli Bütçe",
           description:
-            "Antalya, Belek, Kundu, Kemer, Alanya ve Ege resort otellerinin sezon dinamiklerine ve standartlarına hakim ekip.",
+            "İşe başlamadan önce mutabık kalınan bedel üzerinden ilerlenir; sonradan çıkan sürpriz masraf olmaz.",
         },
       ],
     },
@@ -167,47 +162,47 @@ export const content = {
       title: "Sık sorulan sorular",
       items: [
         {
-          q: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi temini yapar mı?",
-          a: "Hayır. NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz sahne prodüksiyonu, kurumsal etkinlik yönetimi, tanımlı kapsamda tesis hizmetleri ve idari danışmanlık ile sınırlıdır.",
+          q: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi aracılığı yapar mı?",
+          a: "Hayır. NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz kendi saha ekibimizle üstlendiğimiz otel/tesis operasyon hizmetleri (kat hizmetleri, temizlik, banket, kongre) ile izin, vize ve teşvik dosya danışmanlığı ile sınırlıdır.",
         },
         {
-          q: "Otel sahne şovları ve canlı müzik programları nasıl planlanır?",
-          a: "Otelinizin haftalık veya sezonluk akşam programına göre dans grupları, akrobasi, lobi canlı müzik ve DJ performansları tek prodüksiyon sözleşmesi kapsamında planlanır ve faturalandırılır.",
+          q: "Otel kat hizmetleri ve tesis operasyon hizmeti nasıl yürütülür?",
+          a: "Otel veya tesisin oda sayısı, genel alan metrajı ve sezon yoğunluğuna göre hizmet kapsamı belirlenir. Temizlik ve operasyon süreci, NOVA Global'in kendi saha ekibi, ekipmanı ve sabit saha sorumlusu ile hizmet alımı sözleşmesi kapsamında yürütülür ve faturalandırılır.",
         },
         {
-          q: "Devlet teşvikleri ve hibe danışmanlığı hangi alanları kapsar?",
-          a: "İşletmenizin mevcut SGK prim teşvikleri, KOSGEB programları ve Ticaret Bakanlığı fuar/ihracat desteklerinden yararlanma uygunluğu analiz edilir ve resmi başvuru dosyaları hazırlanır.",
-        },
-        {
-          q: "İkamet izni, öğrenci vizesi ve çalışma izni danışmanlığı neleri kapsar?",
+          q: "Çalışma izni, ikamet izni ve öğrenci vizesi danışmanlığı neleri kapsar?",
           a: "Başvuru türüne göre gerekli evrak listesinin çıkarılması, dosya düzeninin kontrolü ve resmi randevu sürecinde rehberlik hizmetini kapsar. Nihai değerlendirme ve onay yetkisi yalnızca ilgili konsolosluklara, Göç İdaresi Başkanlığı'na ve Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi, iş bulma aracılığı veya avukatlık temsili sunulmaz.",
         },
         {
-          q: "Hizmetleriniz hangi bölgelerde sunulmaktadır?",
-          a: "Merkezimiz Antalya olmak üzere Belek, Kundu, Lara, Kemer, Manavgat, Alanya ve Ege bölgesindeki (Bodrum, Marmaris, Fethiye) otel ve kurumsal tesislere hizmet veriyoruz.",
+          q: "Devlet teşvikleri ve SGK / KOSGEB danışmanlığı hangi alanları kapsar?",
+          a: "İşletmenizin yararlanabileceği SGK prim teşvikleri, KOSGEB destek programları ve Ticaret Bakanlığı fuar/ihracat destekleri analiz edilir, resmi başvuru dosyaları hazırlanıp takip edilir.",
         },
         {
-          q: "Teklif süreci ne kadar sürer?",
-          a: "İletişim formu veya telefon üzerinden talep kapsamınızı ilettiğinizde, aynı gün veya en geç 24 saat içinde yazılı teklif sunuyoruz.",
+          q: "Hangi bölgelerde hizmet veriyorsunuz?",
+          a: "Merkezimiz Antalya olmak üzere Belek, Kundu, Lara, Kemer, Manavgat, Alanya ve Ege bölgesindeki (Bodrum, Marmaris, Fethiye) otel ve işletmelere hizmet veriyoruz.",
+        },
+        {
+          q: "Ne kadar sürede dönüş ve teklif alabiliriz?",
+          a: "Form, telefon veya WhatsApp üzerinden talebinizi ilettiğinizde aynı iş günü içinde dönüş yapıyor, kapsam netleştikten sonra 24 saat içinde yazılı teklif sunuyoruz.",
         },
       ],
     },
     whatsapp: {
       prefilledText:
-        "Merhaba, NOVA Global kurumsal hizmetleri hakkında teklif almak istiyorum.",
+        "Merhaba, NOVA Global otel operasyon hizmetleri veya izin/vize danışmanlığı hakkında bilgi almak istiyorum.",
     },
     footer: {
       col1Title: "Hizmetler",
-      col1Link1: "Sahne Şovları ve Canlı Müzik",
-      col1Link2: "Kongre ve Kurumsal Etkinlik",
-      col1Link3: "Gala ve Ziyafet Organizasyonu",
-      col1Link4: "Otel ve Tesis Temizliği",
-      col1Link5: "İkamet, Vize ve Çalışma İzni Danışmanlığı",
+      col1Link1: "Kat Hizmetleri ve Tesis Temizliği",
+      col1Link2: "Banket ve Kongre Operasyonu",
+      col1Link3: "Antalya İkamet İzni Danışmanlığı",
+      col1Link4: "Öğrenci Vizesi Danışmanlığı",
+      col1Link5: "Çalışma İzni Dosya Danışmanlığı",
       col2Title: "Kurumsal",
       col2Link1: "Neden NOVA Global?",
       col2Link2: "Çalışma Süreci",
       col2Link3: "Sık Sorulan Sorular",
-      col2Link4: "Kurumsal Teklif Formu",
+      col2Link4: "Teklif ve İletişim",
       col3Title: "İletişim",
       col3Link1: "Teklif Alın",
       col3Link2: "WhatsApp",
@@ -228,90 +223,85 @@ export const content = {
       mobileCta: "Request Proposal",
     },
     hero: {
-      eyebrow: "Antalya & Aegean Region",
-      headline: "Stage Production, Events and Facility Services for Hotels and Enterprises",
+      eyebrow: "NOVA GLOBAL · ANTALYA",
+      headline: "Hotel Operations Services and Permit Advisory for Enterprises",
       subheadline:
-        "We deliver hotel stage productions, corporate events, defined-scope facility services, and corporate incentive advisory under transparent contracts and full invoicing.",
-      badge1: "Written Contracts & Full Invoicing",
-      badge2: "Antalya & Aegean Operations",
-      badge3: "Proposals Within 24 Hours",
-      primaryCta: "Request a Proposal",
+        "We manage housekeeping, facility cleaning, banquet, and congress operations with our own field teams, and guide businesses and individuals through work permit, residence permit, and student visa documentation.",
+      badge1: "Hotel & Facility Field Operations",
+      badge2: "Work Permit, Residence & Student Visa",
+      badge3: "Serving Antalya & the Aegean Coast",
+      primaryCta: "Request a Consultation",
       secondaryCta: "Explore Services",
-      photo1Tag: "Stage Shows & Live Music",
-      photo2Tag: "Congress & Corporate Events",
-      photo3Tag: "Hotel & Facility Hygiene",
-      photo4Tag: "Incentive & Process Advisory",
     },
     stats: {
-      stat1Value: "Single Contact",
-      stat1Sub: "One dedicated project lead across your entire production or service scope.",
-      stat2Value: "Clear Budgeting",
-      stat2Sub: "Written scope and agreed pricing before any project starts.",
-      stat3Value: "Fully Invoiced",
-      stat3Sub: "Contracted corporate services issued under NOVA Global legal entity.",
+      stat1Value: "Dedicated Field Teams",
+      stat1Sub: "On-site supervisors overseeing housekeeping, facility, and banquet delivery.",
+      stat2Value: "Contracted & Invoiced",
+      stat2Sub: "All operational services and advisory engagements are backed by formal contracts.",
+      stat3Value: "Compliant Documentation",
+      stat3Sub: "Up-to-date document preparation for work permits, e-Ikamet, and student visas.",
       stat4Value: "Antalya & Aegean",
-      stat4Sub: "Active field network across Belek, Kundu, Kemer, Lara, Alanya, and Bodrum.",
+      stat4Sub: "Active field coordination across Belek, Kundu, Lara, Kemer, Alanya, and Bodrum.",
     },
     services: {
-      badge: "Service Scope",
-      title: "Corporate services",
+      badge: "Service Areas",
+      title: "How we support your operations",
       subtitle:
-        "Stage production, event management, turnkey facility services, and corporate advisory for resorts and enterprises.",
-      ctaCard: "Request Proposal",
+        "Hands-on hotel and facility operations alongside structured work permit, residence, visa, and grant documentation.",
+      ctaCard: "Request Information",
       filters: [
         { id: "all" as ServiceCategory, label: "All" },
-        { id: "production" as ServiceCategory, label: "Stage & Events" },
-        { id: "operations" as ServiceCategory, label: "Facility Services" },
-        { id: "advisory" as ServiceCategory, label: "Advisory" },
+        { id: "operations" as ServiceCategory, label: "Hotel & Facility Operations" },
+        { id: "advisory" as ServiceCategory, label: "Permit & Grant Advisory" },
       ],
       departments: [
         {
-          key: "animation_concert",
-          category: "production" as ServiceCategory,
-          tag: "Stage Production",
-          title: "Hotel Stage Shows & Live Music",
+          key: "housekeeping",
+          category: "operations" as ServiceCategory,
+          tag: "Hotel & Facility Operations",
+          title: "Housekeeping & Facility Cleaning Operations",
           description:
-            "International dance revues, acrobatics, lobby live orchestras, DJ and instrumental performances for 5-star resort evening schedules.",
-        },
-        {
-          key: "congress_events",
-          category: "production" as ServiceCategory,
-          tag: "Event Management",
-          title: "Congress, Fair & Corporate Events",
-          description:
-            "Stage coordination, registration desks, accreditation, guest hosting, and venue management for ANFAS and congress hotels.",
+            "Seasonal and year-round room and common-area cleaning delivered with our own equipment, staff, and on-site supervisors.",
         },
         {
           key: "fb_service",
-          category: "production" as ServiceCategory,
-          tag: "Banquet Organization",
-          title: "Gala, Banquet & Reception Production",
-          description:
-            "End-to-end event setup, table layout, presentation flow, and turnkey management for corporate galas and launches.",
-        },
-        {
-          key: "housekeeping",
           category: "operations" as ServiceCategory,
-          tag: "Facility Services",
-          title: "Hotel & Facility Cleaning Services",
+          tag: "Hotel & Facility Operations",
+          title: "Banquet, Gala & Dining Operations",
           description:
-            "Quality-controlled room and common-area hygiene delivered on a defined scope with our own equipment, supplies, and supervisors.",
+            "End-to-end hall setup, banquet coordination, and event service execution for luxury hotels and corporate galas.",
         },
         {
-          key: "government_incentives",
+          key: "work_permit",
           category: "advisory" as ServiceCategory,
-          tag: "Incentive Advisory",
-          title: "Government Grants & Incentive Advisory",
+          tag: "Law 6735 File Advisory",
+          title: "Work Permit File & Process Advisory",
           description:
-            "Eligibility analysis, documentation, and follow-up for SGK incentives, KOSGEB grants, and Ministry of Trade export/fair supports.",
+            "Eligibility review, document checklist control, and system filing preparation for employers' existing foreign employees.",
         },
         {
           key: "permit_visa_advisory",
           category: "advisory" as ServiceCategory,
-          tag: "Application Advisory",
-          title: "Residence Permit, Student Visa & Work Permit Advisory",
+          tag: "Residence & Visa Advisory",
+          title: "Residence Permit & Student Visa Advisory",
           description:
-            "Document checklist review, appointment guidance, and structured application file preparation for residence permits (e-Ikamet), student visas, and employer-filed work permits.",
+            "Structured file preparation and appointment guidance for Antalya e-Ikamet residence permits and abroad student visas.",
+        },
+        {
+          key: "congress_events",
+          category: "operations" as ServiceCategory,
+          tag: "Corporate Events",
+          title: "Congress, Fair & Event Management",
+          description:
+            "Registration desks, accreditation, guest guidance, and on-site coordination for ANFAS and resort congress centers.",
+        },
+        {
+          key: "government_incentives",
+          category: "advisory" as ServiceCategory,
+          tag: "Corporate Advisory",
+          title: "SGK Incentives & KOSGEB Advisory",
+          description:
+            "Eligibility analysis and documentation follow-up for SGK payroll incentives, KOSGEB programs, and trade fair grants.",
         },
       ],
     },
@@ -319,59 +309,59 @@ export const content = {
       badge: "Workflow",
       title: "How we work",
       subtitle:
-        "Every engagement follows a clear written scope, timeline, and single-point coordination.",
+        "Scope, schedule, and pricing are clarified upfront before any project begins.",
       steps: [
         {
           number: "01",
-          title: "Scope Review",
+          title: "Scope Briefing",
           description:
-            "We review your event schedule, facility dimensions, or advisory goals via an on-site or online briefing.",
+            "We review your hotel operational scope or permit/visa documentation needs via an on-site or phone call.",
         },
         {
           number: "02",
-          title: "Written Proposal",
+          title: "Clear Plan & Proposal",
           description:
-            "We issue a clear contract outlining deliverables, service standards, and fixed project pricing.",
+            "We provide a written outline of deliverables, checklist items, and total service fees.",
         },
         {
           number: "03",
-          title: "Preparation",
+          title: "Team & File Preparation",
           description:
-            "Production schedules, equipment plans, or corporate grant files are prepared ahead of launch.",
+            "Our field supervisors organize operational deployment, or our advisors assemble complete application files.",
         },
         {
           number: "04",
-          title: "Execution & Reporting",
+          title: "Execution & Follow-Up",
           description:
-            "Dedicated on-site supervision, quality checks, and fully invoiced delivery throughout the contract.",
+            "Ongoing single-point accountability, quality control, and fully invoiced delivery.",
         },
       ],
     },
     whyUs: {
-      badge: "Corporate Standards",
+      badge: "Our Standards",
       title: "Why NOVA Global?",
       subtitle:
-        "Disciplined, transparent, and contract-backed execution built for hospitality and corporate teams.",
+        "Reliable field execution and compliant documentation built for hospitality and corporate teams.",
       advantages: [
         {
-          title: "Contracted & Invoiced",
+          title: "Single Point of Contact",
           description:
-            "All stage productions, events, facility services, and advisory mandates are executed under written corporate agreements.",
+            "One dedicated coordinator oversees every operational contract or advisory file.",
         },
         {
-          title: "Single Project Lead",
+          title: "Hospitality Season Experience",
           description:
-            "One accountable point of contact oversees every stage of delivery without fragmented communication.",
+            "Deep familiarity with peak-season demands across Antalya, Belek, Kemer, Alanya, and Aegean resorts.",
         },
         {
-          title: "Predictable Budgets",
+          title: "Full Regulatory Compliance",
           description:
-            "Agreed project or seasonal pricing with no hidden charges outside the signed scope.",
+            "Strict adherence to Turkish service contracting standards and Laws 6458 and 6735.",
         },
         {
-          title: "Regional Expertise",
+          title: "Transparent Pricing",
           description:
-            "Deep familiarity with seasonal operations across Antalya, Belek, Kundu, Kemer, Alanya, and the Aegean coast.",
+            "Agreed upfront service fees with no unexpected charges outside the defined scope.",
         },
       ],
     },
@@ -381,46 +371,46 @@ export const content = {
       items: [
         {
           q: "Is NOVA Global a Private Employment Agency (İŞKUR ÖİB)?",
-          a: "No. NOVA Global does not operate as an employment agency or mediate job placements under Turkish Law No. 4904. Our services are strictly stage production, corporate event management, defined-scope facility services, and corporate advisory.",
+          a: "No. NOVA Global does not operate as an employment agency or mediate job placements under Turkish Law No. 4904. Our services are limited to defined-scope hotel/facility operations delivered by our own teams and document advisory for permits, visas, and grants.",
         },
         {
-          q: "How are hotel stage shows and live music scheduled?",
-          a: "Dance groups, acrobatics, lobby live bands, and DJ shows are arranged under a weekly or seasonal production contract with full invoicing.",
+          q: "How are hotel housekeeping and facility operations managed?",
+          a: "Scope is defined by room count, common areas, and seasonal schedule. Services are carried out under a service contract by NOVA Global's own team, equipment, and dedicated on-site supervisor.",
+        },
+        {
+          q: "What does work permit, residence permit, and student visa advisory include?",
+          a: "It covers document checklist verification, file organization, and official appointment guidance. Final approval authority rests solely with the relevant consulates, the Presidency of Migration Management, and the Ministry of Labor; no approval guarantee, job placement, or legal representation is provided.",
         },
         {
           q: "Which government grant programs do you advise on?",
           a: "We prepare eligibility assessments and official application files for SGK incentives, KOSGEB grants, and Ministry of Trade export and fair supports.",
         },
         {
-          q: "What does residence permit, student visa, and work permit advisory include?",
-          a: "It covers document checklist verification, file organization, and official appointment guidance. Final approval authority rests solely with the relevant consulates, the Presidency of Migration Management, and the Ministry of Labor; no approval guarantee, job placement, or legal representation is provided.",
-        },
-        {
           q: "Which regions do you serve?",
-          a: "Headquartered in Antalya, we serve hotels and corporate venues across Belek, Kundu, Lara, Kemer, Manavgat, Alanya, and Aegean resorts.",
+          a: "Headquartered in Antalya, we serve hotels and enterprises across Belek, Kundu, Lara, Kemer, Manavgat, Alanya, and Aegean resorts.",
         },
         {
-          q: "How fast can we receive a written proposal?",
-          a: "Once you share your project scope via the form or phone, we send a written proposal within 24 hours.",
+          q: "How quickly can we receive a proposal?",
+          a: "We respond on the same business day and issue a written proposal within 24 hours once scope is confirmed.",
         },
       ],
     },
     whatsapp: {
       prefilledText:
-        "Hello, I would like to request a corporate proposal from NOVA Global.",
+        "Hello, I would like information about NOVA Global hotel operations or permit advisory services.",
     },
     footer: {
       col1Title: "Services",
-      col1Link1: "Stage Shows & Live Music",
-      col1Link2: "Congress & Corporate Events",
-      col1Link3: "Gala & Banquet Production",
-      col1Link4: "Hotel & Facility Hygiene",
-      col1Link5: "Residence, Visa & Permit Advisory",
+      col1Link1: "Housekeeping & Facility Cleaning",
+      col1Link2: "Banquet & Congress Operations",
+      col1Link3: "Antalya Residence Permit Advisory",
+      col1Link4: "Student Visa Advisory",
+      col1Link5: "Work Permit File Advisory",
       col2Title: "Company",
       col2Link1: "Why NOVA Global?",
       col2Link2: "Workflow",
       col2Link3: "FAQ",
-      col2Link4: "Request Proposal",
+      col2Link4: "Contact & Proposals",
       col3Title: "Contact",
       col3Link1: "Request Proposal",
       col3Link2: "WhatsApp",

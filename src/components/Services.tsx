@@ -8,12 +8,12 @@ import { ServiceCategory } from "@/lib/i18n";
 import { scrollToSection } from "@/lib/scroll";
 
 const departmentMedia: Record<string, { image: string; objectPos: string }> = {
-  animation_concert: { image: "/images/nova-stage-show.jpg", objectPos: "object-center" },
-  congress_events: { image: "/images/nova-congress-hall.jpg", objectPos: "object-center" },
-  fb_service: { image: "/images/hotel-waiter.png", objectPos: "object-[50%_15%]" },
   housekeeping: { image: "/images/hotel-housekeeping.png", objectPos: "object-[50%_18%]" },
-  government_incentives: { image: "/images/nova-grants-meeting.jpg", objectPos: "object-center" },
+  fb_service: { image: "/images/hotel-waiter.png", objectPos: "object-[50%_15%]" },
+  work_permit: { image: "/images/international-workforce.jpg", objectPos: "object-[50%_20%]" },
   permit_visa_advisory: { image: "/images/nova-advisory-office.jpg", objectPos: "object-center" },
+  congress_events: { image: "/images/nova-congress-hall.jpg", objectPos: "object-center" },
+  government_incentives: { image: "/images/nova-grants-meeting.jpg", objectPos: "object-center" },
 };
 
 export default function Services() {

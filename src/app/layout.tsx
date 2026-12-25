@@ -13,9 +13,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NOVA GLOBAL | Sahne Prodüksiyon, İkamet & Vize Danışmanlığı",
+  title: "NOVA GLOBAL | Otel Operasyon, Çalışma İzni & Vize Danışmanlığı",
   description:
-    "Antalya otel sahne prodüksiyonu, kongre etkinlik yönetimi, tesis hizmetleri ile ikamet izni, öğrenci vizesi ve çalışma izni dosya danışmanlığı.",
+    "Antalya ve Ege otelleri için kat hizmetleri, temizlik ve banket operasyonu; işletmeler ve bireyler için çalışma izni, ikamet ve öğrenci vizesi danışmanlığı.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -27,14 +27,13 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
   },
   keywords: [
-    "antalya otel sahne şovları dans grupları canlı müzik",
-    "antalya kongre fuar etkinlik yönetimi",
-    "kurumsal gala banket organizasyonu antalya",
-    "otel genel alan temizlik hizmetleri",
-    "kosgeb sgk devlet teşvik danışmanlığı antalya",
+    "antalya otel kat hizmetleri temizlik operasyonu",
+    "otel tesis hizmet alımı antalya",
+    "antalya çalışma izni dosya danışmanlığı",
     "antalya ikamet izni danışmanlığı",
     "öğrenci vizesi başvuru dosyası danışmanlığı",
-    "çalışma izni dosya hazırlık danışmanlığı antalya",
+    "otel banket kongre organizasyonu antalya",
+    "kosgeb sgk devlet teşvik danışmanlığı antalya",
     "nova global antalya",
   ],
   authors: [{ name: "NOVA GLOBAL", url: "https://www.novaorganizasyon7.com.tr" }],
@@ -61,24 +60,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: "https://www.novaorganizasyon7.com.tr",
-    title: "NOVA GLOBAL | Sahne Prodüksiyon, İkamet & Vize Danışmanlığı",
+    title: "NOVA GLOBAL | Otel Operasyon, Çalışma İzni & Vize Danışmanlığı",
     description:
-      "Antalya otel sahne prodüksiyonu, kongre etkinlik yönetimi, tesis hizmetleri ile ikamet izni, öğrenci vizesi ve çalışma izni dosya danışmanlığı.",
+      "Antalya ve Ege otelleri için kat hizmetleri, temizlik ve banket operasyonu; işletmeler ve bireyler için çalışma izni, ikamet ve öğrenci vizesi danışmanlığı.",
     siteName: "NOVA GLOBAL",
     images: [
       {
-        url: "/images/nova-stage-show.jpg",
+        url: "/images/nova-hero-operations.jpg",
         width: 1200,
-        height: 900,
-        alt: "NOVA GLOBAL Otel Sahne Prodüksiyon ve Kurumsal Etkinlik",
+        height: 675,
+        alt: "NOVA GLOBAL Antalya Otel Operasyon Hizmetleri ve İzin Danışmanlığı",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NOVA GLOBAL | Sahne Prodüksiyon, İkamet & Vize Danışmanlığı",
+    title: "NOVA GLOBAL | Otel Operasyon, Çalışma İzni & Vize Danışmanlığı",
     description:
-      "Antalya otel sahne prodüksiyonu, kongre etkinlik yönetimi, tesis hizmetleri ile ikamet izni, öğrenci vizesi ve çalışma izni dosya danışmanlığı.",
+      "Antalya ve Ege otelleri için kat hizmetleri, temizlik ve banket operasyonu; işletmeler ve bireyler için çalışma izni, ikamet ve öğrenci vizesi danışmanlığı.",
   },
 };
 
@@ -112,7 +111,7 @@ const jsonLd = {
       "@type": "LocalBusiness",
       "@id": "https://www.novaorganizasyon7.com.tr/#localbusiness",
       name: "NOVA GLOBAL Antalya",
-      image: "https://www.novaorganizasyon7.com.tr/images/nova-stage-show.jpg",
+      image: "https://www.novaorganizasyon7.com.tr/images/nova-hero-operations.jpg",
       url: "https://www.novaorganizasyon7.com.tr",
       telephone: "+905070871789",
       email: "iknovaofis@gmail.com",
@@ -137,21 +136,21 @@ const jsonLd = {
     },
     {
       "@type": "Service",
-      name: "Otel Sahne Şovları ve Canlı Müzik Prodüksiyonu",
+      name: "Otel Kat Hizmetleri ve Tesis Temizlik Operasyonu",
       description:
-        "Antalya ve Ege 5 yıldızlı otelleri için dans revüleri, akrobasi, canlı müzik ve sezonluk sahne prodüksiyon yönetimi.",
+        "Antalya ve Ege otelleri için kendi saha ekibimiz, ekipmanımız ve sorumlumuzla oda ve genel alan temizlik operasyonu.",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Bodrum", "Marmaris"],
-      serviceType: "Sahne Prodüksiyon ve Canlı Müzik",
+      serviceType: "Otel ve Tesis Operasyon Hizmetleri",
     },
     {
       "@type": "Service",
-      name: "Kongre, Fuar ve Kurumsal Etkinlik Yönetimi",
+      name: "Banket, Gala ve Kongre Operasyon Yönetimi",
       description:
-        "Kongre, lansman, gala ve kurumsal etkinliklerde sahne, karşılama ve salon koordinasyonu.",
+        "Otel davetleri, kongre, lansman ve gala organizasyonlarında salon kurulumu ve servis akışı yönetimi.",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Antalya", "Türkiye"],
-      serviceType: "Kurumsal Etkinlik Yönetimi",
+      serviceType: "Kurumsal Etkinlik ve Banket Operasyonu",
     },
     {
       "@type": "Service",

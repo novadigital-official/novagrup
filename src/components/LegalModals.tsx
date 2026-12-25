@@ -23,7 +23,7 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
           </p>
           <h4 className="text-[#4A0F1A] font-semibold text-sm">1. Kişisel Verilerin İşlenme Amacı</h4>
           <p>
-            İletişim formu, telefon veya e-posta aracılığıyla paylaştığınız ad, soyad, işletme bilgisi ve telefon numaranız yalnızca talep ettiğiniz sahne prodüksiyonu, etkinlik organizasyonu, tesis hizmetleri ve kurumsal danışmanlık tekliflerinin hazırlanması ile sözleşme iletişiminin yürütülmesi amacıyla işlenir.
+            İletişim formu, telefon veya e-posta aracılığıyla paylaştığınız ad, soyad, işletme bilgisi ve telefon numaranız yalnızca talep ettiğiniz otel ve tesis operasyon hizmetleri, etkinlik organizasyonu ile çalışma izni, ikamet, öğrenci vizesi ve teşvik danışmanlığı tekliflerinin hazırlanması ve iletişiminin yürütülmesi amacıyla işlenir.
           </p>
           <h4 className="text-[#4A0F1A] font-semibold text-sm">2. Verilerin Aktarılması ve Saklanması</h4>
           <p>
@@ -66,7 +66,7 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
           </p>
           <h4 className="text-[#4A0F1A] font-semibold text-sm">2. Hizmet Modeli</h4>
           <p>
-            Tüm sahne prodüksiyonu, etkinlik organizasyonu, tanımlı kapsamlı tesis temizlik hizmetleri ve kurumsal danışmanlık faaliyetleri; bağımsız hizmet veya danışmanlık sözleşmeleri çerçevesinde, yazılı kapsam ve resmi fatura ile yürütülür.
+            Tüm otel ve tesis operasyon hizmetleri, kat hizmetleri, banket/kongre organizasyonu ve izin/vize/teşvik dosya danışmanlık faaliyetleri; bağımsız hizmet veya danışmanlık sözleşmeleri çerçevesinde, yazılı kapsam ve resmi fatura ile yürütülür.
           </p>
           <h4 className="text-[#4A0F1A] font-semibold text-sm">3. Vize, İkamet İzni ve Çalışma İzni Danışmanlığı Sınırları</h4>
           <p>
@@ -93,7 +93,7 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
             <p><strong>Telefon:</strong> 0507 087 17 89</p>
             <p><strong>E-Posta:</strong> iknovaofis@gmail.com</p>
             <p><strong>Web:</strong> https://www.novaorganizasyon7.com.tr</p>
-            <p><strong>Faaliyet Kapsamı:</strong> Sahne prodüksiyonu, kurumsal etkinlik organizasyonu, tanımlı kapsamlı tesis hizmetleri ve kurumsal danışmanlık (4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir).</p>
+            <p><strong>Faaliyet Kapsamı:</strong> Otel ve tesis operasyon hizmetleri, banket ve kongre organizasyonu, çalışma izni / ikamet / öğrenci vizesi dosya danışmanlığı ve devlet teşvik danışmanlığı (4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir).</p>
           </div>
         </div>
       ),
@@ -108,10 +108,10 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
       <div className="relative w-full max-w-2xl max-h-[85vh] bg-white border border-black/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
         <div className="px-6 py-4 border-b border-black/10 flex items-center justify-between bg-[#F8F5F0]">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-[#6B1525]/10 text-[#6B1525]">
+            <div className="p-2 rounded-lg bg-[#5B0810]/10 text-[#5B0810]">
               <Icon size={18} />
             </div>
-            <h3 className="text-base font-bold text-[#2B0910]">{current.title}</h3>
+            <h3 className="text-base font-bold text-[#280408]">{current.title}</h3>
           </div>
           <button
             type="button"
@@ -129,7 +129,7 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-lg bg-[#6B1525] hover:bg-[#4A0F1A] text-white text-xs font-semibold cursor-pointer"
+            className="px-5 py-2 rounded-lg bg-[#5B0810] hover:bg-[#3E060C] text-white text-xs font-semibold cursor-pointer"
           >
             Kapat
           </button>
