@@ -38,8 +38,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-white/96 backdrop-blur-md border-b border-black/[0.08]"
-          : "bg-gradient-to-b from-black/55 to-transparent"
+          ? "bg-[#F7F3EE]/96 backdrop-blur-md border-b border-[#5B0810]/12"
+          : "bg-gradient-to-b from-[#1E0206]/70 to-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-6">
@@ -113,10 +113,10 @@ export default function Navbar() {
             <Link
               href="/#iletisim"
               onClick={(e) => handleNavClick(e, "/#iletisim")}
-              className={`px-5 py-2.5 text-[13px] font-semibold rounded-md transition-colors cursor-pointer ${
+              className={`px-5 py-2.5 text-[13px] font-semibold rounded-sm transition-colors cursor-pointer ${
                 isScrolled
-                  ? "bg-[#5B0810] hover:bg-[#3E060C] text-white"
-                  : "bg-white hover:bg-[#F5F2ED] text-[#280408]"
+                  ? "bg-[#3B060D] hover:bg-[#5B0810] text-white"
+                  : "bg-[#F7F3EE] hover:bg-white text-[#2B0409]"
               }`}
             >
               {t.nav.ctaButton}

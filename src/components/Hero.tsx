@@ -12,46 +12,49 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[82vh] flex flex-col justify-between bg-[#280408] text-white overflow-hidden"
+      className="relative min-h-[88vh] flex flex-col justify-between bg-[#240307] text-white overflow-hidden border-b border-white/10"
     >
-      {/* Full-Bleed Architectural Background Photography */}
+      {/* Full-Bleed Fine-Art Hospitality Photography */}
       <Image
-        src="/images/nova-hero-operations.jpg"
-        alt="NOVA Global Antalya otel operasyon ekibi ve yönetim koordinasyonu"
+        src="/images/nova-hero-service.jpg"
+        alt="Antalya lüks otel banket ve servis ekibi akşam hazırlığında"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[70%_25%] sm:object-right"
+        className="object-cover object-[72%_center] sm:object-right"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#1F0407]/95 via-[#2A050A]/72 to-[#1F0407]/15"
+        className="absolute inset-0 bg-gradient-to-r from-[#1F0206]/95 via-[#2B0409]/74 to-[#1F0206]/10"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#1F0407]/85 via-transparent to-black/25"
+        className="absolute inset-0 bg-gradient-to-t from-[#1F0206]/90 via-transparent to-black/30"
       />
 
-      {/* Main Editorial Statement */}
+      {/* Editorial Statement */}
       <div className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
-        <div className="max-w-2xl space-y-6">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/75">
-            {t.hero.eyebrow}
-          </p>
+        <div className="max-w-xl space-y-6">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-[#E8C9CE]/70" aria-hidden="true" />
+            <p className="text-xs font-semibold tracking-[0.24em] uppercase text-[#E8C9CE]">
+              {t.hero.eyebrow}
+            </p>
+          </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-white leading-[1.08] tracking-[-0.03em]">
+          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-white leading-[1.06] tracking-[-0.035em]">
             {t.hero.headline}
           </h1>
 
-          <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-xl font-normal">
+          <p className="text-base sm:text-[17px] text-white/80 leading-relaxed font-normal">
             {t.hero.subheadline}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-4 pt-3">
             <a
               href="#iletisim"
               onClick={(e) => scrollToSection(e, "iletisim")}
-              className="px-7 py-3.5 rounded-md bg-white hover:bg-[#F5F2ED] text-[#280408] font-semibold text-sm transition-colors cursor-pointer"
+              className="px-8 py-3.5 rounded-sm bg-[#F7F3EE] hover:bg-white text-[#2B0409] font-semibold text-sm transition-colors cursor-pointer"
             >
               {t.hero.primaryCta}
             </a>
@@ -59,7 +62,7 @@ export default function Hero() {
               href={`${siteConfig.social.whatsappUrl}?text=${encodedWa}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-3.5 rounded-md bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors cursor-pointer"
+              className="px-7 py-3.5 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors cursor-pointer"
             >
               WhatsApp ({t.nav.phone})
             </a>
@@ -67,12 +70,21 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Quiet Integrated Institutional Footer Bar */}
-      <div className="relative z-10 border-t border-white/15 bg-black/20 backdrop-blur-xs">
+      {/* Quiet Integrated Bottom Index Strip */}
+      <div className="relative z-10 border-t border-white/15 bg-[#1E0206]/65 backdrop-blur-xs">
         <div className="max-w-6xl mx-auto px-6 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-[13px] text-white/85">
-          <div>{t.hero.badge1}</div>
-          <div>{t.hero.badge2}</div>
-          <div>{t.hero.badge3}</div>
+          <div className="flex items-center gap-3">
+            <span className="text-[#E8C9CE]/70 text-[11px]">01</span>
+            <span>{t.hero.badge1}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-[#E8C9CE]/70 text-[11px]">02</span>
+            <span>{t.hero.badge2}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-[#E8C9CE]/70 text-[11px]">03</span>
+            <span>{t.hero.badge3}</span>
+          </div>
         </div>
       </div>
     </section>

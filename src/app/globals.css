@@ -1,25 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* NOVA Exact Logo Palette: Deep Wine Crimson (#5B0810), Crisp White & Warm Travertine */
-  --color-burgundy: #5B0810;
-  --color-burgundy-light: #75111C;
-  --color-burgundy-dark: #3E060C;
-  --color-burgundy-deeper: #280408;
+  /* NOVA Cohesive Artistic Palette: Deep Wine Burgundy & Warm Ivory */
+  --color-wine-deepest: #1E0206;
+  --color-wine-dark: #2B0409;
+  --color-wine-base: #3B060D;
+  --color-wine-accent: #5B0810;
+  --color-wine-hover: #73101B;
+  --color-ivory: #F7F3EE;
+  --color-ivory-soft: #EFE9E1;
+  --color-ink: #1A1315;
 
-  --color-cream: #F7F5F2;
-  --color-warm-gray: #EFECE7;
-  --color-background: #FFFFFF;
-  --color-foreground: #181516;
+  --color-background: #2B0409;
+  --color-foreground: #1A1315;
   --font-sans: var(--font-inter);
-
-  --color-brand-darkest: #240408;
-  --color-brand-deeper: #3E060C;
-  --color-brand-dark: #4A0810;
-  --color-brand-base: #5B0810;
-  --color-brand-light: #75111C;
-  --color-surface-warm: #F7F5F2;
-  --color-surface-cream: #FFFFFF;
+  --font-display: var(--font-jakarta);
 }
 
 html {
@@ -27,15 +22,19 @@ html {
 }
 
 body {
-  background: #FFFFFF;
-  color: #181516;
+  background: #F7F3EE;
+  color: #1A1315;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* Clean Architectural Deep Burgundy Surface (Zero Yellow/Gold Glare) */
+h1, h2, h3 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+/* Deep Velvety Wine Surface */
 .hero-mesh {
-  background: linear-gradient(155deg, #2D050A 0%, #4A0710 55%, #5B0810 100%);
+  background: linear-gradient(155deg, #240307 0%, #3B060D 60%, #4E0811 100%);
 }

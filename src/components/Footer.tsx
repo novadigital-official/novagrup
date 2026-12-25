@@ -44,7 +44,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#280408] text-white/80">
+    <footer className="bg-[#1E0206] text-white/80">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">

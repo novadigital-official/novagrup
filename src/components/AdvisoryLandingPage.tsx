@@ -39,7 +39,7 @@ export default function AdvisoryLandingPage({
   const waHref = `https://wa.me/905070871789?text=${encodeURIComponent(whatsappText)}`;
 
   return (
-    <div className="min-h-screen bg-white text-[#181516]">
+    <div className="min-h-screen bg-[#F7F3EE] text-[#1A1315]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -47,10 +47,10 @@ export default function AdvisoryLandingPage({
       <Navbar />
 
       <main>
-        {/* HERO: DEEP BURGUNDY */}
-        <section className="hero-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white">
+        {/* 1. HERO: DEEP WINE BURGUNDY */}
+        <section className="hero-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-white/10">
           <div className="max-w-6xl mx-auto px-6 space-y-6">
-            <nav aria-label="Breadcrumb" className="text-xs text-white/70 flex items-center gap-2">
+            <nav aria-label="Breadcrumb" className="text-xs text-white/65 flex items-center gap-2">
               <Link href="/" className="hover:text-white transition-colors">
                 Ana Sayfa
               </Link>
@@ -59,10 +59,10 @@ export default function AdvisoryLandingPage({
             </nav>
 
             <div className="max-w-3xl space-y-5">
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-white/70">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#E8C9CE]">
                 {eyebrow}
               </p>
-              <h1 className="text-3xl sm:text-5xl font-semibold text-white leading-[1.1] tracking-[-0.03em]">
+              <h1 className="text-3xl sm:text-5xl font-semibold text-white leading-[1.08] tracking-[-0.03em]">
                 {h1}
               </h1>
               <p className="text-base sm:text-lg text-white/80 leading-relaxed">{lead}</p>
@@ -71,13 +71,13 @@ export default function AdvisoryLandingPage({
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-7 py-3.5 rounded-md bg-white hover:bg-[#F5F2ED] text-[#280408] font-semibold text-sm transition-colors"
+                  className="px-7 py-3.5 rounded-sm bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold text-sm transition-colors"
                 >
                   WhatsApp'tan Bilgi Alın
                 </a>
                 <a
                   href="tel:05070871789"
-                  className="px-7 py-3.5 rounded-md bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
+                  className="px-7 py-3.5 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
                 >
                   0507 087 17 89
                 </a>
@@ -86,20 +86,21 @@ export default function AdvisoryLandingPage({
           </div>
         </section>
 
-        {/* SCOPE: PURE WHITE (HAIRLINE EDITORIAL GRID, ZERO BOXES) */}
-        <section className="py-24 bg-white border-b border-black/[0.08]">
+        {/* 2. SCOPE: WARM IVORY */}
+        <section className="py-24 bg-[#F7F3EE] border-b border-[#5B0810]/12">
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-2xl space-y-3 mb-14">
-              <h2 className="text-3xl sm:text-4xl font-semibold text-[#181516] tracking-[-0.025em]">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.03em]">
                 {scopeTitle}
               </h2>
               <p className="text-base text-neutral-600 leading-relaxed">{scopeSubtitle}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-              {scopeItems.map((item) => (
-                <div key={item.title} className="pt-5 border-t border-black/20 space-y-2">
-                  <h3 className="text-base font-semibold text-[#181516]">{item.title}</h3>
+              {scopeItems.map((item, idx) => (
+                <div key={item.title} className="pt-6 border-t border-[#5B0810]/25 space-y-2.5">
+                  <span className="block text-2xl font-extralight text-[#5B0810]">0{idx + 1}</span>
+                  <h3 className="text-base font-semibold text-[#1A1315]">{item.title}</h3>
                   <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -107,65 +108,65 @@ export default function AdvisoryLandingPage({
           </div>
         </section>
 
-        {/* PROCESS: WARM STONE */}
-        <section className="py-24 bg-[#F5F2ED] border-b border-black/[0.08]">
+        {/* 3. PROCESS: DEEP WINE BURGUNDY */}
+        <section className="py-24 bg-[#3B060D] text-white border-b border-white/10">
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-2xl space-y-2 mb-14">
-              <h2 className="text-3xl sm:text-4xl font-semibold text-[#181516] tracking-[-0.025em]">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-[-0.03em]">
                 {processTitle}
               </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
               {processSteps.map((step, idx) => (
-                <div key={step.title} className="pt-5 border-t border-black/20 space-y-2">
-                  <span className="block text-xs font-medium text-[#5B0810]">0{idx + 1}</span>
-                  <h3 className="text-base font-semibold text-[#181516]">{step.title}</h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed">{step.desc}</p>
+                <div key={step.title} className="pt-6 border-t border-white/20 space-y-2.5">
+                  <span className="block text-3xl font-extralight text-[#E8C9CE]">0{idx + 1}</span>
+                  <h3 className="text-base font-semibold text-white">{step.title}</h3>
+                  <p className="text-sm text-white/75 leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* FAQ & LEGAL NOTICE: PURE WHITE */}
-        <section className="py-24 bg-white border-b border-black/[0.08]">
+        {/* 4. FAQ & LEGAL NOTICE: WARM IVORY */}
+        <section className="py-24 bg-[#F7F3EE] border-b border-[#5B0810]/12">
           <div className="max-w-6xl mx-auto px-6 space-y-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-4 space-y-2">
-                <h2 className="text-3xl font-semibold text-[#181516] tracking-[-0.025em]">
+                <h2 className="text-3xl font-semibold text-[#1A1315] tracking-[-0.03em]">
                   Sık sorulan sorular
                 </h2>
                 <p className="text-sm text-neutral-600">
                   Evrak listesi, süreç sınırları ve yasal işleyiş hakkında net bilgiler.
                 </p>
               </div>
-              <div className="lg:col-span-8 divide-y divide-black/15 border-y border-black/15">
+              <div className="lg:col-span-8 divide-y divide-[#5B0810]/20 border-y border-[#5B0810]/20">
                 {faqs.map((f) => (
                   <div key={f.q} className="py-6 space-y-2">
-                    <h3 className="text-base font-medium text-[#181516]">{f.q}</h3>
+                    <h3 className="text-base font-medium text-[#1A1315]">{f.q}</h3>
                     <p className="text-sm text-neutral-600 leading-relaxed">{f.a}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-8 border-t border-black/10 text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-4xl">
-              <strong className="text-[#181516] block mb-1">Yasal Bilgilendirme</strong>
+            <div className="pt-8 border-t border-[#5B0810]/15 text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-4xl">
+              <strong className="text-[#5B0810] block mb-1">Yasal Bilgilendirme</strong>
               {legalNote}
             </div>
           </div>
         </section>
 
-        {/* DIRECT CTA & RELATED LINKS: WARM STONE */}
-        <section className="py-24 bg-[#F5F2ED]">
+        {/* 5. DIRECT CTA & RELATED LINKS: DEEP WINE BURGUNDY */}
+        <section className="py-24 bg-[#2B0409] text-white border-b border-white/10">
           <div className="max-w-6xl mx-auto px-6 space-y-12">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-black/12">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-white/15">
               <div className="space-y-2 max-w-xl">
-                <h2 className="text-2xl sm:text-3xl font-semibold text-[#181516] tracking-[-0.025em]">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-[-0.03em]">
                   Başvuru dosyanız için ön değerlendirme alın
                 </h2>
-                <p className="text-sm sm:text-base text-neutral-600">
+                <p className="text-sm sm:text-base text-white/75">
                   Tüm danışmanlık hizmetleri yazılı sözleşme ve fatura kapsamında sunulur.
                 </p>
               </div>
@@ -174,13 +175,13 @@ export default function AdvisoryLandingPage({
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-7 py-3.5 rounded-md bg-[#5B0810] hover:bg-[#3E060C] text-white font-semibold text-sm transition-colors"
+                  className="px-7 py-3.5 rounded-sm bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold text-sm transition-colors"
                 >
                   WhatsApp'tan Yazın
                 </a>
                 <a
                   href="tel:05070871789"
-                  className="px-7 py-3.5 rounded-md bg-white hover:bg-neutral-50 text-[#181516] border border-black/20 font-medium text-sm transition-colors"
+                  className="px-7 py-3.5 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
                 >
                   0507 087 17 89
                 </a>
@@ -192,12 +193,12 @@ export default function AdvisoryLandingPage({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group flex items-center justify-between py-2 border-b border-black/15 hover:border-[#5B0810] transition-colors"
+                  className="group flex items-center justify-between py-2.5 border-b border-white/20 hover:border-white transition-colors"
                 >
-                  <span className="text-sm font-medium text-[#181516] group-hover:text-[#5B0810] transition-colors">
+                  <span className="text-sm font-medium text-white/90 group-hover:text-white transition-colors">
                     {item.label}
                   </span>
-                  <span className="text-xs text-neutral-500 group-hover:text-[#5B0810]">İncele</span>
+                  <span className="text-xs text-[#E8C9CE] group-hover:text-white">İncele</span>
                 </Link>
               ))}
             </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
@@ -12,10 +12,17 @@ const inter = Inter({
   display: "swap",
 });
 
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "NOVA GLOBAL | Otel Operasyon, Çalışma İzni & Vize Danışmanlığı",
+  title: "NOVA GLOBAL | Otel & Fabrika Operasyonu, İzin & Vize Danışmanlığı",
   description:
-    "Antalya ve Ege otelleri için kat hizmetleri, temizlik ve banket operasyonu; işletmeler ve bireyler için çalışma izni, ikamet ve öğrenci vizesi danışmanlığı.",
+    "Antalya ve Ege otellerinde servis, banket, kat hizmetleri ile fabrika saha operasyonları; çalışma izni, ikamet ve öğrenci vizesi dosya danışmanlığı.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -66,10 +73,10 @@ export const metadata: Metadata = {
     siteName: "NOVA GLOBAL",
     images: [
       {
-        url: "/images/nova-hero-operations.jpg",
+        url: "/images/nova-hero-service.jpg",
         width: 1200,
         height: 675,
-        alt: "NOVA GLOBAL Antalya Otel Operasyon Hizmetleri ve İzin Danışmanlığı",
+        alt: "NOVA GLOBAL Antalya Otel Servis, Fabrika Operasyon ve İzin Danışmanlığı",
       },
     ],
   },
@@ -111,7 +118,7 @@ const jsonLd = {
       "@type": "LocalBusiness",
       "@id": "https://www.novaorganizasyon7.com.tr/#localbusiness",
       name: "NOVA GLOBAL Antalya",
-      image: "https://www.novaorganizasyon7.com.tr/images/nova-hero-operations.jpg",
+      image: "https://www.novaorganizasyon7.com.tr/images/nova-hero-service.jpg",
       url: "https://www.novaorganizasyon7.com.tr",
       telephone: "+905070871789",
       email: "iknovaofis@gmail.com",
@@ -198,7 +205,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${inter.variable} antialiased selection:bg-[#5B0810] selection:text-white`}>
+      <body className={`${inter.variable} ${jakarta.variable} antialiased selection:bg-[#5B0810] selection:text-white`}>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
