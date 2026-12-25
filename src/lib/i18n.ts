@@ -21,7 +21,7 @@ export const content = {
       headlineGold: "Hazır Ekipler",
       headlinePart2: "",
       subheadline:
-        "İşletmeniz için yasal çalışma izinli uluslararası kadrolar, anahtar teslim tesis operasyonları ve devlet teşvik danışmanlığı — tek muhatap, net bütçe.",
+        "İşletmeniz için yasal çalışma izinli uluslararası kadrolar, anahtar teslim tesis operasyonları ve devlet teşvik danışmanlığı sunuyoruz.",
       badge1: "0 $ İşveren Uçak Maliyeti",
       badge2: "Yasal & Sözleşmeli Süreç",
       badge3: "24 Saatte Yazılı Teklif",
@@ -53,10 +53,10 @@ export const content = {
     },
     services: {
       badge: "Uzmanlık Alanlarımız",
-      titlePart1: "İhtiyacınıza Göre ",
-      titlePart2: "Net ve Ölçülebilir Çözümler",
+      titlePart1: "Hizmet alanlarımız",
+      titlePart2: "",
       subtitle:
-        "Karmaşık prosedürleri biz yönetiyoruz; siz sadece işletmenize ve işinize odaklanın. Sektörünüze uygun hizmet alanını seçin.",
+        "Otel, fabrika ve şantiyeler için tüm ekip ve operasyon süreçlerini tek elden yönetiyoruz.",
       ctaCard: "Teklif Alın",
       cardBadge: "Öne Çıkan",
       filters: [

@@ -1,40 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* === NOVA 2026 Editorial Palette (Warm Ivory Stone, Deep Espresso-Burgundy & Brushed Champagne) === */
-  --color-burgundy: #5A1220;
-  --color-burgundy-light: #76192B;
-  --color-burgundy-dark: #3B0B15;
-  --color-burgundy-deeper: #24080E;
+  --color-burgundy: #6B1525;
+  --color-burgundy-light: #8A1E32;
+  --color-burgundy-dark: #4A0F1A;
+  --color-burgundy-deeper: #181315;
 
-  /* Accent: Brushed Champagne Gold */
-  --color-gold: #C8A24A;
-  --color-gold-light: #DEC073;
-  --color-gold-dark: #9A792D;
+  --color-gold: #A88332;
+  --color-gold-light: #C8A24A;
+  --color-gold-dark: #876724;
 
-  /* Neutrals & Architectural Paper Surfaces */
-  --color-ivory: #FAF7F2;
-  --color-stone: #F3EDE3;
-  --color-paper: #FFFDF9;
-  --color-cream: #FAF7F2;
-  --color-warm-gray: #EFE7DB;
-  --color-background: #FAF7F2;
-  --color-foreground: #24080E;
-
-  /* Typography */
+  --color-cream: #F9F8F6;
+  --color-warm-gray: #F3F1ED;
+  --color-background: #FFFFFF;
+  --color-foreground: #181315;
   --font-sans: var(--font-inter);
-  --font-editorial: var(--font-editorial);
 
-  /* Semantic Brand Colors */
-  --color-brand-darkest: #170408;
-  --color-brand-deeper: #24080E;
+  --color-brand-darkest: #181315;
+  --color-brand-deeper: #181315;
   --color-brand-dark: #3B0B15;
-  --color-brand-base: #5A1220;
-  --color-brand-light: #76192B;
-  --color-gold-bright: #E4C97D;
-  --color-surface-warm: #FAF7F2;
-  --color-surface-stone: #F3EDE3;
-  --color-surface-cream: #FFFDF9;
+  --color-brand-base: #6B1525;
+  --color-brand-light: #8A1E32;
+  --color-gold-bright: #C8A24A;
+  --color-surface-warm: #F9F8F6;
+  --color-surface-cream: #FFFFFF;
 }
 
 html {
@@ -42,54 +31,10 @@ html {
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-foreground);
+  background: #FFFFFF;
+  color: #181315;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-.font-editorial {
-  font-family: var(--font-editorial), Georgia, "Times New Roman", serif;
-}
-
-::-webkit-scrollbar {
-  width: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: #24080E;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #C8A24A;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #DEC073;
-}
-
-/* Warm Ivory Editorial Canvas with Subtle Architectural Glow */
-.editorial-ivory-canvas {
-  background:
-    radial-gradient(ellipse 60% 50% at 88% 8%, rgba(200, 162, 74, 0.13) 0%, transparent 65%),
-    radial-gradient(ellipse 45% 40% at 8% 85%, rgba(90, 18, 32, 0.05) 0%, transparent 65%),
-    #FAF7F2;
-}
-
-/* Deep Espresso-Burgundy Luxury Editorial Surface */
-.editorial-espresso-surface {
-  background:
-    radial-gradient(ellipse 65% 55% at 82% 18%, rgba(200, 162, 74, 0.1) 0%, transparent 65%),
-    linear-gradient(150deg, #170408 0%, #24080E 48%, #3B0B15 100%);
-}
-
-/* Subtle Architectural Hairline Grid */
-.editorial-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(36, 8, 14, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(36, 8, 14, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
 }
