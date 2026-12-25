@@ -35,14 +35,14 @@ export default function StatsBar() {
   ];
 
   return (
-    <section className="relative -mt-6 z-20 bg-surface-warm pt-2 pb-6">
+    <section className="relative z-20 bg-surface-warm pt-6 pb-2">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
-          className="bg-gradient-to-br from-brand-deeper via-brand-dark to-brand-deeper rounded-2xl p-1 shadow-xl shadow-black/20 border border-gold/20"
+          transition={{ duration: 0.45 }}
+          className="bg-gradient-to-br from-brand-deeper via-brand-dark to-brand-deeper rounded-2xl p-1.5 shadow-lg shadow-brand-deeper/15 border border-gold/25"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat, index) => (

@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import StatsBar from "@/components/StatsBar";
 import Services from "@/components/Services";
 import Workflow from "@/components/Workflow";
 import WhyUs from "@/components/WhyUs";
@@ -14,6 +15,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <StatsBar />
         <Services />
         <Workflow />
         <WhyUs />
