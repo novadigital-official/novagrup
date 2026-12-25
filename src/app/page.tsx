@@ -18,39 +18,47 @@ const homeFaqJsonLd = {
       name: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi aracılığı yapar mı?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Hayır. NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz kendi saha ekibimizle üstlendiğimiz otel ve fabrika operasyon hizmetleri (hizmet alımı) ile çalışma izni, ikamet, öğrenci vizesi ve teşvik dosya danışmanlığı ile sınırlıdır.",
+        text: "Hayır. NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz kendi saha ekibimiz ve sorumlumuzla üstlendiğimiz otel ve fabrika operasyon hizmetleri (hizmet alımı) ile çalışma izni, ikamet izni, öğrenci vizesi ve devlet teşvikleri dosya danışmanlığı ile sınırlıdır.",
       },
     },
     {
       "@type": "Question",
-      name: "Otel servis, temizlik ve fabrika saha operasyonları nasıl yürütülür?",
+      name: "Otel restoran servisi, kat hizmetleri ve fabrika saha operasyonu nasıl yürütülür?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Tesisin sezon veya üretim programına göre hizmet kapsamı yazılı olarak belirlenir. Operasyon, NOVA Global'in kendi saha ekibi ve sabit saha sorumlusu ile bağımsız hizmet alımı sözleşmesi kapsamında yürütülür ve resmi fatura ile belgelenir.",
+        text: "İşletmenin sezon veya vardiya programına göre yapılacak iş kalemleri yazılı sözleşmeyle netleştirilir. Operasyon, NOVA Global'in kendi saha ekibi ve başında duran sabit saha sorumlusu tarafından bağımsız hizmet alımı modeliyle yürütülür ve resmi fatura ile belgelenir.",
       },
     },
     {
       "@type": "Question",
-      name: "Devlet teşvikleri ve hibe danışmanlığı hangi alanları kapsar?",
+      name: "Antalya ikamet izni (oturma izni) ve öğrenci vizesi danışmanlığı neleri kapsar?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "İşletmenizin mevcut SGK prim teşvikleri, KOSGEB programları ve Ticaret Bakanlığı fuar ve ihracat desteklerinden yararlanma uygunluğu analiz edilir ve resmi başvuru dosyaları hazırlanır.",
+        text: "Kısa dönem, öğrenci ve aile ikamet izni (e-İkamet) ile yurt dışı üniversite/dil okulu öğrenci vizesi başvurularında güncel evrak listesinin çıkarılması, dosya düzeninin kontrolü ve randevu sürecinde rehberlik sağlanır. Nihai değerlendirme ve onay yetkisi yalnızca ilgili konsolosluklara ve Göç İdaresi Başkanlığı'na aittir; onay garantisi veya avukatlık temsili sunulmaz.",
       },
     },
     {
       "@type": "Question",
-      name: "İkamet izni, öğrenci vizesi ve çalışma izni danışmanlığı neleri kapsar?",
+      name: "Çalışma izni dosya danışmanlığında hangi aşamaları takip ediyorsunuz?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Başvuru türüne göre gerekli evrak listesinin çıkarılması, dosya düzeninin kontrolü ve resmi randevu sürecinde rehberlik hizmetini kapsar. Nihai değerlendirme ve onay yetkisi yalnızca ilgili konsolosluklara, Göç İdaresi Başkanlığı'na ve Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi, iş bulma aracılığı veya avukatlık temsili sunulmaz.",
+        text: "6735 sayılı Uluslararası İşgücü Kanunu kapsamında işyerinin mevcut yabancı çalışanları için istihdam ve ödenmiş sermaye kriterlerinin ön kontrolü, ilk başvuru veya süre uzatma evraklarının hazırlanması ve e-İzin sistemine uygun dosya düzeni konusunda rehberlik sunuyoruz. Nihai karar yetkisi Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir.",
       },
     },
     {
       "@type": "Question",
-      name: "Hizmetleriniz hangi bölgelerde sunulmaktadır?",
+      name: "Hangi il ve ilçelerde hizmet veriyorsunuz?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Merkezimiz Antalya olmak üzere Belek, Kundu, Lara, Kemer, Manavgat, Alanya ve Ege bölgesindeki otel ve kurumsal tesislere hizmet veriyoruz.",
+        text: "Merkez ofisimiz Antalya Kepez'dedir. Saha operasyonlarında Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya Organize Sanayi Bölgesi (OSB) ile Ege'de Bodrum, Marmaris ve Fethiye'ye hizmet veriyoruz. İzin, vize ve teşvik dosya danışmanlığında Türkiye geneli çevrimiçi ve yüz yüze destek sağlıyoruz.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Teklif ve ön değerlendirme için ne kadar bekleriz?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Form, telefon (0507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor; kapsam netleştikten sonra en geç 24 saat içinde yazılı teklif iletiyoruz.",
       },
     },
   ],
@@ -78,4 +86,3 @@ export default function Home() {
     </>
   );
 }
-

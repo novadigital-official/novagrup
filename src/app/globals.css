@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* NOVA Cohesive Artistic Palette: Deep Wine Burgundy & Warm Ivory */
+  /* NOVA Cohesive Palette: Deep Wine Burgundy & Warm Ivory */
   --color-wine-deepest: #1E0206;
   --color-wine-dark: #2B0409;
   --color-wine-base: #3B060D;
@@ -19,12 +19,15 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background: #F7F3EE;
   color: #1A1315;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -34,7 +37,15 @@ h1, h2, h3 {
   font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
 }
 
-/* Deep Velvety Wine Surface */
 .hero-mesh {
   background: linear-gradient(155deg, #240307 0%, #3B060D 60%, #4E0811 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

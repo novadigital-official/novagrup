@@ -16,7 +16,7 @@ export default function ContactCTA() {
     name: "",
     hotelName: "",
     phone: "",
-    department: "Otel Servis, Banket ve Salon Operasyonu",
+    department: "Otel Restoran, Servis ve Banket Operasyonu",
     message: "",
     corpKvkkConsent: false,
     corpWhatsAppConsent: false,
@@ -24,11 +24,11 @@ export default function ContactCTA() {
 
   useEffect(() => {
     const serviceKeyToOption: Record<string, string> = {
-      fb_service: "Otel Servis, Banket ve Salon Operasyonu",
-      factory_ops: "Fabrika, Paketleme ve Tesis Saha Operasyonu",
-      housekeeping: "Kat Hizmetleri ve Genel Alan Temizliği",
+      fb_service: "Otel Restoran, Servis ve Banket Operasyonu",
+      factory_ops: "Fabrika, Paketleme ve Depo Saha Operasyonu",
+      housekeeping: "Otel Kat Hizmetleri ve Genel Alan Temizliği",
       work_permit: "Çalışma İzni Dosya Hazırlık Danışmanlığı",
-      permit_visa_advisory: "İkamet İzni (Oturma İzni) Dosya Danışmanlığı",
+      permit_visa_advisory: "Antalya İkamet İzni (e-İkamet) Dosya Danışmanlığı",
       congress_events: "Kongre Organizasyonu, SGK ve KOSGEB Teşvikleri",
     };
 
@@ -105,7 +105,7 @@ export default function ContactCTA() {
           name: "",
           hotelName: "",
           phone: "",
-          department: "Otel Servis, Banket ve Salon Operasyonu",
+          department: "Otel Restoran, Servis ve Banket Operasyonu",
           message: "",
           corpKvkkConsent: false,
           corpWhatsAppConsent: false,
@@ -119,40 +119,40 @@ export default function ContactCTA() {
   return (
     <section
       id="iletisim"
-      className="py-24 sm:py-32 bg-[#2B0409] text-white border-b border-white/10 scroll-mt-20"
+      className="py-16 sm:py-24 lg:py-32 bg-[#2B0409] text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
     >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
-          {/* Left: Direct Office Info & Google Map on Deep Wine Burgundy */}
-          <div className="lg:col-span-5 space-y-6">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left: Direct Office Info & Google Map */}
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             <div className="space-y-3">
-              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#E8C9CE]">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E8C9CE]">
                 {language === "tr" ? "Merkez Ofis ve İletişim" : "Head Office & Contact"}
               </p>
-              <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-[-0.03em]">
+              <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
                 {language === "tr" ? "Görüşme ve teklif talebi" : "Request a consultation"}
               </h2>
-              <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              <p className="text-sm sm:text-base text-white/80 leading-relaxed">
                 {language === "tr"
-                  ? "Otel servisi, fabrika operasyonu, kat hizmetleri veya çalışma izni, ikamet ve öğrenci vizesi danışmanlığı için bilgilerinizi iletin; aynı iş günü içinde dönüş yapalım."
+                  ? "Otel restoranı, kat hizmetleri, fabrika operasyonu veya çalışma izni, Antalya ikamet ve öğrenci vizesi danışmanlığı için bilgilerinizi iletin; aynı iş günü içinde dönüş yapalım."
                   : "Share your hotel, factory operations, or permit/visa advisory details for a same-day response."}
               </p>
             </div>
 
-            <div className="space-y-3.5 pt-4 border-t border-white/15 text-sm text-white/85">
-              <a href="tel:05070871789" className="flex items-center gap-3 hover:text-white transition-colors">
+            <div className="space-y-3 pt-4 border-t border-white/15 text-sm text-white/85">
+              <a href="tel:05070871789" className="flex items-center gap-3 min-h-[36px] hover:text-white transition-colors">
                 <Phone size={15} className="text-[#E8C9CE] shrink-0" />
                 <span className="font-semibold text-white">0507 087 17 89</span>
               </a>
-              <a href={`mailto:${siteConfig.contact.email}`} className="flex items-center gap-3 hover:text-white transition-colors">
+              <a href={`mailto:${siteConfig.contact.email}`} className="flex items-center gap-3 min-h-[36px] hover:text-white transition-colors">
                 <Mail size={15} className="text-[#E8C9CE] shrink-0" />
-                <span>{siteConfig.contact.email}</span>
+                <span className="break-all">{siteConfig.contact.email}</span>
               </a>
               <div className="flex items-start gap-3">
-                <MapPin size={15} className="text-[#E8C9CE] shrink-0 mt-0.5" />
-                <span className="text-white/80">{siteConfig.company.address}</span>
+                <MapPin size={15} className="text-[#E8C9CE] shrink-0 mt-1" />
+                <span className="text-white/80 leading-relaxed">{siteConfig.company.address}</span>
               </div>
-              <p className="text-xs text-white/55 pt-1">
+              <p className="text-xs text-white/60 pt-1">
                 Pazartesi - Cumartesi, 09:00 - 18:30 | MERSİS: {siteConfig.company.mersis}
               </p>
             </div>
@@ -162,24 +162,24 @@ export default function ContactCTA() {
                 title="NOVA Global Antalya Merkez Ofis Konumu"
                 src="https://maps.google.com/maps?q=K%C3%BClt%C3%BCr%20Mahallesi%203856%20Sokak%20Kepez%20Antalya&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
-                height="205"
+                height="190"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="block w-full"
+                className="block w-full h-[180px] sm:h-[205px]"
               />
             </div>
 
-            <p className="text-xs text-white/60 leading-relaxed pt-2 border-t border-white/15">
+            <p className="text-xs text-white/65 leading-relaxed pt-2 border-t border-white/15">
               {language === "tr"
                 ? "Şirketimiz 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş bulma aracılığı yapmaz. Vize, ikamet ve çalışma izni süreçlerinde yalnızca dosya hazırlık rehberliği sunulur; nihai karar yetkisi ilgili resmi kurumlara aittir."
                 : "NOVA Global is not a private employment agency under Turkish Law No. 4904. For visa and permit applications, we strictly provide document guidance; final decisions rest solely with official authorities."}
             </p>
           </div>
 
-          {/* Right: Crisp Warm Ivory Architectural Form Sheet */}
-          <div className="lg:col-span-7 bg-[#F7F3EE] text-[#1A1315] rounded-sm p-8 sm:p-11">
+          {/* Right: Warm Ivory Form Sheet (16px inputs prevent iOS auto-zoom) */}
+          <div className="lg:col-span-7 bg-[#F7F3EE] text-[#1A1315] rounded-sm p-6 sm:p-9 lg:p-11">
             {formState === "sent" ? (
-              <div className="py-16 text-center space-y-3">
+              <div className="py-14 text-center space-y-3">
                 <CheckCircle2 size={34} className="text-[#5B0810] mx-auto" />
                 <h3 className="text-xl font-semibold text-[#1A1315]">
                   {language === "tr" ? "Talebiniz alındı" : "Request received"}
@@ -191,10 +191,10 @@ export default function ContactCTA() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-2" htmlFor="corpName">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-1.5" htmlFor="corpName">
                       {language === "tr" ? "Ad Soyad" : "Full Name"}
                     </label>
                     <input
@@ -205,11 +205,11 @@ export default function ContactCTA() {
                       onChange={handleChange}
                       required
                       placeholder={language === "tr" ? "Adınız soyadınız" : "Your name"}
-                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors"
+                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors rounded-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-2" htmlFor="corpPhone">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-1.5" htmlFor="corpPhone">
                       {language === "tr" ? "Telefon" : "Phone"}
                     </label>
                     <input
@@ -220,14 +220,14 @@ export default function ContactCTA() {
                       onChange={handleChange}
                       required
                       placeholder="05XX XXX XX XX"
-                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors"
+                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors rounded-none"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-2" htmlFor="corpHotel">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-1.5" htmlFor="corpHotel">
                       {language === "tr" ? "Otel, Fabrika veya Başvuru Sahibi" : "Company or Applicant"}
                     </label>
                     <input
@@ -238,11 +238,11 @@ export default function ContactCTA() {
                       onChange={handleChange}
                       required
                       placeholder={language === "tr" ? "İşletme adı veya bireysel başvuru" : "Company or individual"}
-                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors"
+                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors rounded-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-2" htmlFor="corpDept">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-1.5" htmlFor="corpDept">
                       {language === "tr" ? "Hizmet Konusu" : "Service Area"}
                     </label>
                     <select
@@ -250,22 +250,22 @@ export default function ContactCTA() {
                       name="department"
                       value={corpData.department}
                       onChange={handleChange}
-                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors"
+                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors rounded-none"
                     >
-                      <option value="Otel Servis, Banket ve Salon Operasyonu">
-                        Otel Servis, Banket ve Salon Operasyonu
+                      <option value="Otel Restoran, Servis ve Banket Operasyonu">
+                        Otel Restoran, Servis ve Banket Operasyonu
                       </option>
-                      <option value="Fabrika, Paketleme ve Tesis Saha Operasyonu">
-                        Fabrika, Paketleme ve Tesis Saha Operasyonu
+                      <option value="Fabrika, Paketleme ve Depo Saha Operasyonu">
+                        Fabrika, Paketleme ve Depo Saha Operasyonu
                       </option>
-                      <option value="Kat Hizmetleri ve Genel Alan Temizliği">
-                        Kat Hizmetleri ve Genel Alan Temizliği
+                      <option value="Otel Kat Hizmetleri ve Genel Alan Temizliği">
+                        Otel Kat Hizmetleri ve Genel Alan Temizliği
                       </option>
                       <option value="Çalışma İzni Dosya Hazırlık Danışmanlığı">
                         Çalışma İzni Dosya Hazırlık Danışmanlığı
                       </option>
-                      <option value="İkamet İzni (Oturma İzni) Dosya Danışmanlığı">
-                        İkamet İzni (Oturma İzni) Dosya Danışmanlığı
+                      <option value="Antalya İkamet İzni (e-İkamet) Dosya Danışmanlığı">
+                        Antalya İkamet İzni (e-İkamet) Dosya Danışmanlığı
                       </option>
                       <option value="Öğrenci Vizesi Başvuru Dosyası Danışmanlığı">
                         Öğrenci Vizesi Başvuru Dosyası Danışmanlığı
@@ -278,7 +278,7 @@ export default function ContactCTA() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-2" htmlFor="corpMessage">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-1.5" htmlFor="corpMessage">
                     {language === "tr" ? "Kısa Özet" : "Brief Notes"}
                   </label>
                   <textarea
@@ -292,18 +292,18 @@ export default function ContactCTA() {
                         ? "Tesis kapsamı, sezon tarihleri veya izin/vize dosya talebinizi kısaca yazabilirsiniz."
                         : "Share venue scope, dates, or permit/visa advisory details."
                     }
-                    className="w-full py-3 px-0 bg-transparent border-b border-[#5B0810]/25 text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors resize-none"
+                    className="w-full py-2.5 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors resize-none rounded-none"
                   />
                 </div>
 
-                <div className="space-y-3 pt-2 text-xs text-neutral-600">
-                  <label className="flex items-start gap-2.5 cursor-pointer">
+                <div className="space-y-3 pt-1 text-xs text-neutral-700">
+                  <label className="flex items-start gap-2.5 cursor-pointer leading-relaxed">
                     <input
                       type="checkbox"
                       name="corpKvkkConsent"
                       checked={corpData.corpKvkkConsent}
                       onChange={handleChange}
-                      className="mt-0.5 accent-[#5B0810]"
+                      className="mt-1 w-4 h-4 accent-[#5B0810] shrink-0"
                       required
                     />
                     <span>
@@ -318,13 +318,13 @@ export default function ContactCTA() {
                     </span>
                   </label>
 
-                  <label className="flex items-start gap-2.5 cursor-pointer">
+                  <label className="flex items-start gap-2.5 cursor-pointer leading-relaxed">
                     <input
                       type="checkbox"
                       name="corpWhatsAppConsent"
                       checked={corpData.corpWhatsAppConsent}
                       onChange={handleChange}
-                      className="mt-0.5 accent-[#5B0810]"
+                      className="mt-1 w-4 h-4 accent-[#5B0810] shrink-0"
                     />
                     <span>
                       Gönderim sonrası WhatsApp iletişim penceresi açılsın (isteğe bağlı).
@@ -337,7 +337,7 @@ export default function ContactCTA() {
                 <button
                   type="submit"
                   disabled={formState === "sending"}
-                  className="px-9 h-12 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[48px] px-9 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {formState === "sending" ? (
                     <>

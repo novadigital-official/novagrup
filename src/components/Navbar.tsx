@@ -13,7 +13,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    const handleScroll = () => setIsScrolled(window.scrollY > 36);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -37,19 +37,19 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#F7F3EE]/96 backdrop-blur-md border-b border-[#5B0810]/12"
-          : "bg-gradient-to-b from-[#1E0206]/70 to-transparent"
+        isScrolled || isMobileMenuOpen
+          ? "bg-[#F7F3EE]/97 backdrop-blur-md border-b border-[#5B0810]/12"
+          : "bg-gradient-to-b from-[#1E0206]/80 to-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex items-center justify-between h-[78px]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <div className="flex items-center justify-between h-[64px] sm:h-[76px]">
           <Link
             href="/#hero"
             onClick={(e) => handleNavClick(e, "/#hero")}
-            className="flex items-center gap-3 shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0"
           >
-            <div className="w-9 h-9 rounded-md overflow-hidden bg-white flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm overflow-hidden bg-white flex items-center justify-center shrink-0">
               <Image
                 src="/images/nova-emblem.jpg"
                 alt="NOVA Global"
@@ -60,8 +60,8 @@ export default function Navbar() {
               />
             </div>
             <span
-              className={`font-semibold text-[15px] tracking-[0.04em] uppercase transition-colors ${
-                isScrolled ? "text-[#181516]" : "text-white"
+              className={`font-semibold text-[14px] sm:text-[15px] tracking-[0.04em] uppercase transition-colors ${
+                isScrolled || isMobileMenuOpen ? "text-[#1A1315]" : "text-white"
               }`}
             >
               NOVA Global
@@ -76,7 +76,7 @@ export default function Navbar() {
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`text-[13.5px] font-medium transition-colors cursor-pointer ${
                   isScrolled
-                    ? "text-neutral-600 hover:text-[#5B0810]"
+                    ? "text-neutral-700 hover:text-[#5B0810]"
                     : "text-white/85 hover:text-white"
                 }`}
               >
@@ -90,7 +90,7 @@ export default function Navbar() {
               href="tel:+905070871789"
               className={`text-[13.5px] font-medium transition-colors ${
                 isScrolled
-                  ? "text-[#181516] hover:text-[#5B0810]"
+                  ? "text-[#1A1315] hover:text-[#5B0810]"
                   : "text-white/90 hover:text-white"
               }`}
             >
@@ -102,7 +102,7 @@ export default function Navbar() {
               onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
               className={`text-xs font-semibold tracking-wider uppercase cursor-pointer transition-colors ${
                 isScrolled
-                  ? "text-neutral-500 hover:text-[#181516]"
+                  ? "text-neutral-600 hover:text-[#1A1315]"
                   : "text-white/75 hover:text-white"
               }`}
               aria-label={language === "tr" ? "Switch to English" : "Türkçe Diline Geç"}
@@ -123,13 +123,24 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <div className="flex lg:hidden items-center gap-3">
+          <div className="flex lg:hidden items-center gap-2.5">
+            <a
+              href="tel:+905070871789"
+              className={`px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors ${
+                isScrolled || isMobileMenuOpen
+                  ? "bg-[#3B060D] text-white"
+                  : "bg-[#F7F3EE] text-[#2B0409]"
+              }`}
+            >
+              {language === "tr" ? "Ara" : "Call"}
+            </a>
             <button
               type="button"
               onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
-              className={`text-xs font-semibold uppercase cursor-pointer ${
-                isScrolled ? "text-[#181516]" : "text-white"
+              className={`min-w-[36px] min-h-[36px] text-xs font-semibold uppercase cursor-pointer ${
+                isScrolled || isMobileMenuOpen ? "text-[#1A1315]" : "text-white"
               }`}
+              aria-label={language === "tr" ? "Switch to English" : "Türkçe Diline Geç"}
             >
               {language === "tr" ? "EN" : "TR"}
             </button>
@@ -137,9 +148,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Menüyü aç"
-              className={`p-2 rounded-md border ${
-                isScrolled
-                  ? "border-black/15 text-[#181516]"
+              className={`w-10 h-10 flex items-center justify-center rounded-sm border ${
+                isScrolled || isMobileMenuOpen
+                  ? "border-[#5B0810]/20 text-[#1A1315]"
                   : "border-white/30 text-white"
               }`}
             >
@@ -150,28 +161,28 @@ export default function Navbar() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-black/10 px-6 pt-2 pb-6 space-y-1 shadow-xl">
+        <div className="lg:hidden bg-[#F7F3EE] border-t border-[#5B0810]/15 px-5 pt-2 pb-6 space-y-1 shadow-xl">
           {navLinks.map((link) => (
             <Link
               key={link.href + link.label}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="block py-3.5 text-sm font-medium text-[#181516] border-b border-black/[0.06]"
+              className="flex items-center min-h-[48px] text-[15px] font-medium text-[#1A1315] border-b border-[#5B0810]/12"
             >
               {link.label}
             </Link>
           ))}
-          <div className="pt-4 grid grid-cols-2 gap-3">
+          <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <a
               href="tel:+905070871789"
-              className="text-center py-2.5 rounded-md border border-black/15 text-sm font-medium text-[#181516]"
+              className="flex items-center justify-center min-h-[46px] rounded-sm border border-[#5B0810]/25 text-sm font-semibold text-[#1A1315]"
             >
               {t.nav.phone}
             </a>
             <Link
               href="/#iletisim"
               onClick={(e) => handleNavClick(e, "/#iletisim")}
-              className="text-center py-2.5 rounded-md bg-[#5B0810] text-white text-sm font-medium"
+              className="flex items-center justify-center min-h-[46px] rounded-sm bg-[#3B060D] text-white text-sm font-semibold"
             >
               {t.nav.mobileCta}
             </Link>

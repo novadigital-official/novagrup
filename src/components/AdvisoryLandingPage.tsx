@@ -48,8 +48,8 @@ export default function AdvisoryLandingPage({
 
       <main>
         {/* 1. HERO: DEEP WINE BURGUNDY */}
-        <section className="hero-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-white/10">
-          <div className="max-w-6xl mx-auto px-6 space-y-6">
+        <section className="hero-mesh pt-24 pb-16 sm:pt-36 sm:pb-24 text-white border-b border-white/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-5 sm:space-y-6">
             <nav aria-label="Breadcrumb" className="text-xs text-white/65 flex items-center gap-2">
               <Link href="/" className="hover:text-white transition-colors">
                 Ana Sayfa
@@ -66,18 +66,18 @@ export default function AdvisoryLandingPage({
                 {h1}
               </h1>
               <p className="text-base sm:text-lg text-white/80 leading-relaxed">{lead}</p>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
                 <a
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-7 py-3.5 rounded-sm bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold text-sm transition-colors"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold text-sm transition-colors"
                 >
                   WhatsApp'tan Bilgi Alın
                 </a>
                 <a
                   href="tel:05070871789"
-                  className="px-7 py-3.5 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
                 >
                   0507 087 17 89
                 </a>
@@ -87,8 +87,8 @@ export default function AdvisoryLandingPage({
         </section>
 
         {/* 2. SCOPE: WARM IVORY */}
-        <section className="py-24 bg-[#F7F3EE] border-b border-[#5B0810]/12">
-          <div className="max-w-6xl mx-auto px-6">
+        <section className="py-16 sm:py-24 bg-[#F7F3EE] border-b border-[#5B0810]/12">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <div className="max-w-2xl space-y-3 mb-14">
               <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.03em]">
                 {scopeTitle}
@@ -109,8 +109,8 @@ export default function AdvisoryLandingPage({
         </section>
 
         {/* 3. PROCESS: DEEP WINE BURGUNDY */}
-        <section className="py-24 bg-[#3B060D] text-white border-b border-white/10">
-          <div className="max-w-6xl mx-auto px-6">
+        <section className="py-16 sm:py-24 bg-[#3B060D] text-white border-b border-white/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <div className="max-w-2xl space-y-2 mb-14">
               <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-[-0.03em]">
                 {processTitle}
@@ -130,8 +130,8 @@ export default function AdvisoryLandingPage({
         </section>
 
         {/* 4. FAQ & LEGAL NOTICE: WARM IVORY */}
-        <section className="py-24 bg-[#F7F3EE] border-b border-[#5B0810]/12">
-          <div className="max-w-6xl mx-auto px-6 space-y-14">
+        <section className="py-16 sm:py-24 bg-[#F7F3EE] border-b border-[#5B0810]/12">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-12 sm:space-y-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-4 space-y-2">
                 <h2 className="text-3xl font-semibold text-[#1A1315] tracking-[-0.03em]">
@@ -159,8 +159,8 @@ export default function AdvisoryLandingPage({
         </section>
 
         {/* 5. DIRECT CTA & RELATED LINKS: DEEP WINE BURGUNDY */}
-        <section className="py-24 bg-[#2B0409] text-white border-b border-white/10">
-          <div className="max-w-6xl mx-auto px-6 space-y-12">
+        <section className="py-16 sm:py-24 bg-[#2B0409] text-white border-b border-white/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-10 sm:space-y-12">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-white/15">
               <div className="space-y-2 max-w-xl">
                 <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-[-0.03em]">
@@ -170,18 +170,18 @@ export default function AdvisoryLandingPage({
                   Tüm danışmanlık hizmetleri yazılı sözleşme ve fatura kapsamında sunulur.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <a
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-7 py-3.5 rounded-sm bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold text-sm transition-colors"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold text-sm transition-colors"
                 >
                   WhatsApp'tan Yazın
                 </a>
                 <a
                   href="tel:05070871789"
-                  className="px-7 py-3.5 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
                 >
                   0507 087 17 89
                 </a>

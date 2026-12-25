@@ -1,6 +1,6 @@
-# NOVA GLOBAL — Otel ve Fabrika Operasyon Hizmetleri, Çalışma İzni, İkamet ve Öğrenci Vizesi Danışmanlığı
+# NOVA GLOBAL — Otel Restoran, Fabrika Operasyonları, Çalışma İzni, İkamet ve Öğrenci Vizesi Danışmanlığı
 
-> Antalya ve Ege bölgesindeki otellerde servis, banket ve kat hizmetleri; üretim ve sanayi tesislerinde saha operasyon hizmetleri (hizmet alımı); şirketler ve bireyler için çalışma izni, ikamet izni, öğrenci vizesi ve devlet teşvikleri dosya danışmanlığı.
+> Antalya ve Ege bölgesindeki 5 yıldızlı otellerde restoran servisi, banket ve kat hizmetleri; Antalya OSB ve sanayi tesislerinde paketleme ile yardımcı saha operasyonları (bağımsız hizmet alımı); işletmeler ve bireyler için 6735 çalışma izni, Antalya e-İkamet (oturma izni), öğrenci vizesi ve SGK/KOSGEB devlet teşvikleri dosya danışmanlığı.
 
 - **Web Sitesi:** https://www.novaorganizasyon7.com.tr/
 - **Site Haritası:** https://www.novaorganizasyon7.com.tr/sitemap.xml
@@ -8,18 +8,20 @@
 - **E-posta:** iknovaofis@gmail.com
 - **Resmi Ünvan:** NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ
 - **MERSİS:** 0632159982000001 | **Vergi Dairesi / No:** Antalya Kurumlar V.D. / 632 159 9820
-- **Adres:** Kültür Mah. 3856 Sk. 1. Yeşil Yayla Apt. No:2 İç Kapı No:1, Kepez / Antalya
+- **Merkez Ofis:** Kültür Mah. 3856 Sk. 1. Yeşil Yayla Apt. No:2 İç Kapı No:1, Kepez / Antalya
+- **Hizmet Bölgeleri:** Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OSB, Bodrum, Marmaris, Fethiye (İzin/vize danışmanlığı: Türkiye geneli)
 
-## Hizmet Alanları
+## Hizmet Alanları ve Alt Sayfalar
 
-1. **Otel Kat Hizmetleri ve Genel Alan Temizliği:** Otel odaları, lobi ve kurumsal tesislerde kendi ekipmanımız, ekibimiz ve saha sorumlumuzla hizmet alımı sözleşmesi kapsamında temizlik operasyonu.
-2. **Banket, Gala ve Kongre Operasyonu:** Otel davetleri, kongre, fuar (ANFAŞ / Antalya Expo) ve kurumsal gala gecelerinde salon kurulumu, kayıt ve servis akışı yönetimi.
-3. **Çalışma İzni Dosya ve Süreç Danışmanlığı:** https://www.novaorganizasyon7.com.tr/calisma-izni-dosya-danismanligi — İşverenlerin mevcut yabancı çalışanları için 6735 sayılı Kanun kapsamında ilk başvuru ve süre uzatma dosya hazırlığı.
-4. **Antalya İkamet İzni Dosya Danışmanlığı:** https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-danismanligi — Kısa dönem, öğrenci ve aile ikamet izni (e-İkamet) evrak kontrolü ve randevu rehberliği.
-5. **Öğrenci Vizesi Başvuru Danışmanlığı:** https://www.novaorganizasyon7.com.tr/ogrenci-vizesi-danismanligi — Yurt dışı üniversite ve dil okulu öğrenci vizesi evrak listesi, niyet mektubu düzeni ve randevu rehberliği.
-6. **SGK Teşvikleri ve KOSGEB Danışmanlığı:** SGK prim teşvikleri, KOSGEB destekleri ve Ticaret Bakanlığı fuar/ihracat destekleri dosya yönetimi.
+1. **Otel Restoran, Servis ve Banket Operasyonu:** Açık büfe, alakart restoran, gala ve kongre banketlerinde kendi saha ekibimiz ve sorumlumuzla hizmet alımı sözleşmesi kapsamında servis koordinasyonu.
+2. **Fabrika, Paketleme ve Depo Saha Operasyonu:** Antalya OSB ve üretim tesislerinde paketleme, ayrıştırma ve vardiya uyumlu yardımcı saha hizmetleri.
+3. **Otel Kat Hizmetleri ve Genel Alan Temizliği:** Misafir odaları, lobi, SPA ve ortak alanlarda kendi ekipmanımız ve saha sorumlumuzla günlük ve sezonluk hijyen operasyonu.
+4. **Çalışma İzni Dosya ve Süreç Danışmanlığı:** https://www.novaorganizasyon7.com.tr/calisma-izni-dosya-danismanligi — 6735 sayılı Kanun işyeri kriter kontrolü, ilk başvuru ve süre uzatma dosya hazırlığı.
+5. **Antalya İkamet İzni (e-İkamet) Danışmanlığı:** https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-danismanligi — Kısa dönem, öğrenci ve aile oturma izni evrak listesi ve randevu rehberliği.
+6. **Öğrenci Vizesi Başvuru Danışmanlığı:** https://www.novaorganizasyon7.com.tr/ogrenci-vizesi-danismanligi — Yurt dışı üniversite ve dil okulu öğrenci vizesi evrak kontrolü, niyet mektubu düzeni ve randevu hazırlığı.
+7. **Kongre Organizasyonu, SGK ve KOSGEB Teşvikleri:** ANFAŞ ve otel kongrelerinde salon koordinasyonu ile SGK prim teşvikleri ve KOSGEB destek dosya takibi.
 
 ## Yasal Sınırlar
 
 - NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu (ÖİB) değildir; iş bulma veya işçi aracılığı faaliyeti yürütmez.
-- İkamet izni, öğrenci vizesi ve çalışma izni süreçlerinde yalnızca başvuru dosyası hazırlık rehberliği sunulur. Nihai onay yetkisi ilgili konsolosluklara, Göç İdaresi Başkanlığı'na ve Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi veya avukatlık temsili sunulmaz.
+- İkamet izni, öğrenci vizesi ve çalışma izni süreçlerinde yalnızca başvuru dosyası hazırlık ve süreç rehberliği sunulur. Nihai onay yetkisi ilgili konsolosluklara, Göç İdaresi Başkanlığı'na ve Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi veya avukatlık temsili sunulmaz.

@@ -96,7 +96,7 @@ export default function Footer() {
             : "Legal Notice: NOVA GLOBAL is not a private employment agency under Turkish Law No. 4904. For residence permits, student visas, and work permits, we strictly provide application file guidance; final decisions rest solely with official authorities."}
         </div>
 
-        <div className="py-5 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
+        <div className="py-5 pb-20 sm:pb-5 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
           <div className="flex flex-wrap gap-5">
             <button type="button" onClick={() => setActiveLegal("kvkk")} className="hover:text-white underline cursor-pointer">
               KVKK
