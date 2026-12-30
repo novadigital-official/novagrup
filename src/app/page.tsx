@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import RegionTicker from "@/components/RegionTicker";
 import StatsBar from "@/components/StatsBar";
 import Services from "@/components/Services";
 import Workflow from "@/components/Workflow";
@@ -10,57 +9,118 @@ import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
-const homeFaqJsonLd = {
+const homeStructuredData = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
+  "@graph": [
     {
-      "@type": "Question",
-      name: "NOVA Global bir Özel İstihdam Bürosu mudur veya işçi aracılığı yapar mı?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Hayır. NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi aracılığı faaliyeti yürütmez. Faaliyetlerimiz kendi saha ekibimizle üstlendiğimiz otel ve fabrika operasyon hizmetleri (hizmet alımı), otel sahne/animasyon prodüksiyonu ile çalışma izni, ikamet izni, öğrenci vizesi ve teşvik dosya danışmanlığı ile sınırlıdır.",
-      },
+      "@type": "Service",
+      name: "Antalya İkamet İzni (e-İkamet) Dosya Danışmanlığı",
+      description:
+        "Antalya kısa dönem, tapu, aile ve öğrenci ikamet izni ilk başvuru, 60 günlük süre uzatma ve kapalı mahalle kontrol rehberliği (TR/EN/RU).",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Konyaaltı", "Muratpaşa", "Alanya", "Türkiye"],
+      serviceType: "İkamet İzni Dosya Danışmanlığı",
+      url: "https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-danismanligi",
     },
     {
-      "@type": "Question",
-      name: "Otel restoran servisi, kat hizmetleri, animasyon ve fabrika operasyonu nasıl yürütülür?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "İşletmenin sezon, akşam programı veya vardiya takvimine göre yapılacak iş kalemleri yazılı sözleşmeyle netleştirilir. Operasyon, NOVA Global'in kendi saha ekibi ve sabit proje sorumlusu tarafından bağımsız hizmet alımı modeliyle yürütülür ve resmi fatura ile belgelenir.",
-      },
+      "@type": "Service",
+      name: "İşveren Çalışma İzni (6735) Dosya Danışmanlığı",
+      description:
+        "6735 sayılı kanun kapsamında 5 Türk çalışan ve mali kriter kontrolü, e-İzin başvuru dosyası hazırlığı ve SGK/KOSGEB teşvik rehberliği.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Türkiye"],
+      serviceType: "Çalışma İzni Dosya Danışmanlığı",
+      url: "https://www.novaorganizasyon7.com.tr/calisma-izni-dosya-danismanligi",
     },
     {
-      "@type": "Question",
-      name: "Antalya ikamet izni (oturma izni) ve öğrenci vizesi danışmanlığı neleri kapsar?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Kısa dönem, öğrenci ve aile ikamet izni (e-İkamet) ile yurt dışı üniversite/dil okulu öğrenci vizesi başvurularında güncel evrak listesinin çıkarılması, dosya düzeninin kontrolü ve randevu sürecinde rehberlik sağlanır. Nihai değerlendirme ve onay yetkisi yalnızca ilgili konsolosluklara ve Göç İdaresi Başkanlığı'na aittir; onay garantisi veya avukatlık temsili sunulmaz.",
-      },
+      "@type": "Service",
+      name: "Yurt Dışı Öğrenci Vizesi Dosya Danışmanlığı",
+      description:
+        "Yurt dışı üniversite ve dil okulu öğrencileri için kabul mektubu sonrası evrak listesi, finansal kanıt, niyet mektubu ve konsolosluk randevu hazırlığı.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Türkiye"],
+      serviceType: "Öğrenci Vizesi Dosya Danışmanlığı",
+      url: "https://www.novaorganizasyon7.com.tr/ogrenci-vizesi-danismanligi",
     },
     {
-      "@type": "Question",
-      name: "Çalışma izni dosya danışmanlığında hangi aşamaları takip ediyorsunuz?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "6735 sayılı Uluslararası İşgücü Kanunu kapsamında işyerinin mevcut yabancı çalışanları için istihdam ve ödenmiş sermaye kriterlerinin ön kontrolü, ilk başvuru veya süre uzatma evraklarının hazırlanması ve e-İzin sistemine uygun dosya düzeni konusunda rehberlik sunuyoruz. Nihai karar yetkisi Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir.",
-      },
+      "@type": "Service",
+      name: "Otel Restoran, Banket ve Kat Hizmetleri Operasyonu",
+      description:
+        "Antalya ve Ege otelleri için kendi saha ekibimiz ve sorumlumuzla restoran, banket ve kat temizliği operasyon yönetimi.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Bodrum", "Marmaris"],
+      serviceType: "Otel ve Tesis Operasyon Hizmetleri",
     },
     {
-      "@type": "Question",
-      name: "Hangi il ve ilçelerde hizmet veriyorsunuz?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Merkezimiz Antalya'dadır. Saha operasyonları ve otel animasyon prodüksiyonlarında Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya Organize Sanayi Bölgesi (OSB) ile Ege'de Bodrum, Marmaris ve Fethiye'ye hizmet veriyoruz. İzin, vize ve teşvik dosya danışmanlığında Türkiye geneli çevrimiçi ve yüz yüze destek sağlıyoruz.",
-      },
+      "@type": "Service",
+      name: "Fabrika, Paketleme ve Depo Saha Operasyonu",
+      description:
+        "Antalya OSB ve sanayi tesislerinde paketleme, ayrıştırma ve vardiya uyumlu yardımcı saha operasyon hizmetleri.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Antalya OSB", "Türkiye"],
+      serviceType: "Fabrika ve Tesis Saha Operasyonu",
     },
     {
-      "@type": "Question",
-      name: "Teklif ve ön değerlendirme için ne kadar bekleriz?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Form, telefon (0507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor ve kapsam netleştikten sonra yazılı teklif iletiyoruz.",
-      },
+      "@type": "Service",
+      name: "Otel Animasyon, Sahne Şovları ve Kongre Koordinasyonu",
+      description:
+        "Antalya ve Ege resort otelleri için akşam sahne şovları, canlı müzik prodüksiyonu ve ANFAŞ/otel kongre salon koordinasyonu.",
+      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
+      areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Bodrum", "Marmaris"],
+      serviceType: "Otel Animasyon ve Kongre Organizasyonu",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Antalya ikamet izni (oturma izni) başvurusunda nelere dikkat edilmelidir?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Antalya’da Konyaaltı (Liman, Hurma, Sarısu), Alanya (Mahmutlar, Kestel, Avsallar, Kargıcak), Muratpaşa (Topçular) ve Döşemealtı (AOSB 2-3. Kısım) mahalleleri yeni ikamet başvurularına kapalıdır. Göç İdaresi listeyi güncelleyebileceğinden kira kontratı veya başvuru öncesi adresin uygunluğu e-İkamet ve YİMER 157 üzerinden teyit edilmeli; pasaport geçerliliği, sağlık sigortası ve gelir belgeleri eksiksiz hazırlanmalıdır.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "İşveren çalışma izni (6735) için temel şartlar nelerdir?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "6735 sayılı kanun kapsamında genel kural olarak her yabancı çalışan için işyerinde en az 5 Türk vatandaşının istihdam edilmesi gerekir. Ayrıca şirketin en az 500.000 TL ödenmiş sermayeye (veya faal şirketlerde 8.000.000 TL net satış ya da 150.000 USD ihracata) sahip olması aranır. Dosya öncesi şirket uygunluk kontrolü yapıp e-İzin başvuru evraklarını eksiksiz hazırlıyoruz.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Yurt dışı öğrenci vizesi dosyası nasıl hazırlanır?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Üniversite veya dil okulundan resmi kabul mektubu (Letter of Acceptance) alındıktan sonra hedef ülkenin güncel konsolosluk standartlarına göre bloke hesap/sponsor finansal kanıtları, niyet mektubu (SOP), apostilli tercümeler, sağlık sigortası ve randevu dosyası tek tek kontrol edilerek hazırlanır.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Otel ve fabrika operasyon hizmetleriniz nasıl yürütülür?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "İşletmenin sezon, gala, animasyon veya vardiya takvimine göre iş kapsamı yazılı sözleşmeyle belirlenir. Operasyon, NOVA Global’in kendi saha ekibi ve sabit proje sorumlusu tarafından sözleşmeli hizmet modeliyle yürütülür ve resmi fatura ile belgelenir.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Hangi bölgelerde ve dillerde hizmet veriyorsunuz?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Saha operasyonları ve otel animasyonlarında Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OSB ile Bodrum, Marmaris ve Fethiye’ye hizmet veriyoruz. İkamet, çalışma izni ve öğrenci vizesi dosya danışmanlığında Türkçe, İngilizce ve Rusça destek sağlıyoruz.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Ön değerlendirme ve teklif ne kadar sürede iletilir?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Form, telefon (+90 507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor, kapsam netleştikten sonra yazılı teklifimizi paylaşıyoruz.",
+          },
+        },
+      ],
     },
   ],
 };
@@ -70,12 +130,11 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
       />
       <Navbar />
       <main>
         <Hero />
-        <RegionTicker />
         <StatsBar />
         <Services />
         <Workflow />

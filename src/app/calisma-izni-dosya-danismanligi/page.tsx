@@ -4,44 +4,52 @@ import AdvisoryLandingPage from "@/components/AdvisoryLandingPage";
 const PAGE_URL = "https://www.novaorganizasyon7.com.tr/calisma-izni-dosya-danismanligi";
 
 export const metadata: Metadata = {
-  title: "Çalışma İzni Dosya Hazırlık Danışmanlığı | 6735 Evrak Rehberi",
+  title: "Antalya Yabancı Çalışma İzni Danışmanlığı (6735) | NOVA Global",
   description:
-    "İşverenlerin kendi çalışanları için yapacağı çalışma izni ve uzatma başvurularında 6735 evrak kontrolü, e-İzin dosya hazırlığı ve süreç rehberliği.",
+    "Antalya ve Türkiye genelinde işverenlerin mevcut çalışanları ve şirket ortakları için 6735 çalışma izni, 5 Türk şartı analizi ve e-İzin dosya danışmanlığı.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Çalışma İzni Dosya Hazırlık Danışmanlığı | NOVA Global",
+    title: "Antalya Yabancı Çalışma İzni Danışmanlığı (6735) | NOVA Global",
     description:
-      "Mevcut çalışanı için başvuru yapacak işletmelere yönelik çalışma izni dosya hazırlığı ve evrak kontrol danışmanlığı.",
+      "6735 sayılı Kanun kapsamında 5 Türk çalışan ve mali kriter kontrolü, e-İzin dosya hazırlığı ve çalışma izni uzatma danışmanlığı.",
     url: PAGE_URL,
+    siteName: "NOVA GLOBAL",
     type: "website",
     locale: "tr_TR",
     images: [
       {
-        url: "/images/nova-office-advisory.jpg",
+        url: "/images/nova-grants-meeting.jpg",
         width: 1200,
         height: 675,
-        alt: "Çalışma İzni Dosya Hazırlık Danışmanlığı | NOVA Global",
+        alt: "Antalya Yabancı Çalışma İzni Dosya Danışmanlığı | NOVA Global",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Antalya Yabancı Çalışma İzni Danışmanlığı (6735) | NOVA Global",
+    description:
+      "İşverenler ve şirket ortakları için 6735 çalışma izni kriter kontrolü ve e-İzin dosya hazırlık danışmanlığı.",
+    images: ["/images/nova-grants-meeting.jpg"],
   },
 };
 
 const faqs = [
   {
-    q: "Çalışma izni danışmanlığı kapsamında işçi veya personel buluyor musunuz?",
-    a: "Hayır. NOVA Global 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi temini aracılığı yapmaz. Bu hizmet yalnızca kendi çalışanı için başvuru yapacak işverenlere veya başvuru sahiplerine evrak ve dosya hazırlık rehberliğidir.",
+    q: "6735 sayılı Kanun'da işveren çalışma izni için temel şartlar nelerdir?",
+    a: "Genel kural olarak her yabancı çalışan için işyerinde en az 5 Türk vatandaşının istihdam edilmesi gerekir (son yıl net satışı 50.000.000 TL ve üzeri olan işyerlerinde ilk 5 yabancı için muafiyet uygulanır). Mali kriter olarak en az 500.000 TL ödenmiş sermaye veya faal şirketlerde 8.000.000 TL net satış ya da 150.000 USD ihracat aranır.",
   },
   {
-    q: "Çalışma izni başvurusunu kim yapar ve kim onaylar?",
-    a: "6735 sayılı Uluslararası İşgücü Kanunu gereği resmi başvurular e-İzin sistemi üzerinden doğrudan işveren veya yasal temsilcisi tarafından yapılır; değerlendirme ve onay yetkisi yalnızca Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir.",
+    q: "Yabancı şirket ortağı kendi şirketinde çalışma iznine nasıl başvurur?",
+    a: "Sermaye payı en az %20 ve 500.000 TL olan yabancı şirket ortağının ilk çalışma izninde ilk 6 ay 5 Türk vatandaşı istihdam şartı aranmaz; bu şart 7. aydan itibaren uygulanır. Sermaye payı 100.000 USD ve üzeri olan ortaklarda istihdam ve mali kriter muafiyeti bulunur.",
   },
   {
-    q: "Çalışma izni onayı için garanti veriliyor mu?",
-    a: "Hayır. Onay kararı tamamen Çalışma ve Sosyal Güvenlik Bakanlığı kriterlerine ve değerlendirmesine bağlıdır. Danışmanlık hizmetimiz başvuru öncesi mali kriterlerin ve evrakların eksiksiz kontrol edilmesine yöneliktir.",
+    q: "Çalışma izni uzatma başvurusu için hazırlığa ne zaman başlanmalıdır?",
+    a: "Yasal uzatma başvurusu mevcut çalışma izninin bitişinden önceki 60 gün içinde yapılmalıdır. SGK prim, bilanço ve sözleşme kontrollerinin 60 günlük uzatma penceresi açılmadan önce başlatılması aksaklık riskini azaltır.",
   },
   {
-    q: "Uzatma başvurularında ne zaman hazırlığa başlanmalıdır?",
-    a: "Mevcut çalışma izninin bitiş tarihinden en az 60 gün önce evrak ve SGK yükümlülüklerinin kontrol edilmesi önerilir.",
+    q: "Başvuruyu kim yapar ve değerlendirme yetkisi kime aittir?",
+    a: "Resmi başvurular e-İzin sistemi üzerinden doğrudan işveren veya yasal temsilcisi tarafından e-imza ile yapılır; değerlendirme ve onay yetkisi yalnızca T.C. Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir. NOVA Global yalnızca mevcut çalışanlar ve şirket ortakları için dosya hazırlık danışmanlığı sunar.",
   },
 ];
 
@@ -49,13 +57,23 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: "Antalya Yabancı Çalışma İzni Danışmanlığı (6735) | NOVA Global",
+      inLanguage: "tr-TR",
+      dateModified: "2026-12-31",
+    },
+    {
       "@type": "Service",
-      name: "Çalışma İzni Dosya Hazırlık Danışmanlığı",
+      name: "Antalya Yabancı Çalışma İzni Dosya Danışmanlığı (6735)",
+      url: PAGE_URL,
       description:
-        "Kendi çalışanı için başvuru yapacak işletmelere yönelik 6735 sayılı Kanun kapsamında evrak kontrolü ve e-İzin dosya hazırlık rehberliği.",
+        "İşverenlerin kendi çalışanları ve yabancı şirket ortakları için 6735 sayılı Kanun kapsamında 5 Türk çalışan ve mali kriter kontrolü, e-İzin dosya hazırlığı ve SGK/KOSGEB teşvik rehberliği.",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Antalya", "Türkiye"],
       serviceType: "Çalışma İzni Dosya Hazırlık Danışmanlığı",
+      inLanguage: "tr-TR",
     },
     {
       "@type": "FAQPage",
@@ -68,7 +86,7 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://www.novaorganizasyon7.com.tr/" },
+        { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://www.novaorganizasyon7.com.tr" },
         { "@type": "ListItem", position: 2, name: "Çalışma İzni Dosya Danışmanlığı", item: PAGE_URL },
       ],
     },
@@ -81,35 +99,70 @@ export default function CalismaIzniPage() {
       lang="tr"
       wizardTopic="calisma"
       breadcrumbLabel="Çalışma İzni Dosya Danışmanlığı"
-      eyebrow="İşverenler İçin 6735 Evrak Rehberliği"
-      h1="Çalışma İzni Dosya Hazırlık Danışmanlığı"
-      lead="Kendi bünyesinde istihdam edeceği yabancı personel için e-İzin başvurusu yapacak işletmelere, başvuru öncesi evrak kontrolü, dosya düzeni ve uzatma takvimi konusunda şeffaf danışmanlık sunuyoruz."
-      whatsappText="Merhaba, işveren olarak mevcut çalışanımız için çalışma izni dosya danışmanlığı hakkında bilgi almak istiyorum."
+      h1="Antalya Yabancı Çalışma İzni Dosya Danışmanlığı (6735)"
+      lead="Kendi bünyesinde istihdam edeceği yabancı personel veya yabancı şirket ortağı için e-İzin başvurusu yapacak işletmelere 5 Türk çalışan ve mali kriter kontrolü, eksiksiz evrak hazırlığı ve uzatma takvimi danışmanlığı sunuyoruz."
+      whatsappText="Merhaba, işveren olarak mevcut çalışanımız veya şirket ortağımız için çalışma izni dosya danışmanlığı hakkında bilgi almak istiyorum."
       scopeTitle="Dosya danışmanlığı neleri kapsar?"
-      scopeSubtitle="İşverenlerin kendi e-İzin başvurularını hatasız hazırlayabilmeleri için evrak ve süreç rehberliği sağlıyoruz."
+      scopeSubtitle="İşverenlerin kendi e-İzin başvurularını eksiksiz ve mevzuata uygun hazırlayabilmeleri için evrak ve süreç rehberliği sağlıyoruz."
       scopeItems={[
         {
-          title: "Ön Uygunluk İncelemesi",
-          desc: "Şirketin faaliyet alanı, bilanço ve istihdam kriterlerinin başvuru öncesi kontrol edilmesi.",
+          title: "6735 Ön Uygunluk Analizi",
+          desc: "5 Türk çalışan oranı, 500.000 TL ödenmiş sermaye, 8M TL net satış veya 150K USD ihracat kriterlerinin başvuru öncesi kontrolü.",
         },
         {
           title: "Yurt İçi ve Yurt Dışı Dosya",
-          desc: "Geçerli ikameti olan veya konsolosluk referans numarasıyla yapılacak başvuruların belge listesi.",
+          desc: "En az 6 aylık geçerli ikameti olan veya konsolosluk referans numarasıyla yapılacak başvuruların belge listesi ve dosya düzeni.",
         },
         {
-          title: "Uzatma Başvurusu Hazırlığı",
-          desc: "Süresi dolmak üzere olan izinler için SGK, vergi ve güncel evrak kontrolü.",
+          title: "Uzatma ve Şirket Ortağı",
+          desc: "60 günlük uzatma penceresi, SGK borç/prim kontrolü ve %20 pay / 500.000 TL yabancı şirket ortağı dosya hazırlığı.",
         },
         {
-          title: "Süreç Takip Bilgilendirmesi",
-          desc: "Ek belge talepleri ve başvuru aşamalarında işverene düzenli evrak rehberliği.",
+          title: "SGK ve KOSGEB Teşvik Rehberliği",
+          desc: "İşletmelerin çalışma izni dosyalarına ek olarak yararlanabileceği SGK prim teşviki ve KOSGEB destek dosya yönlendirmesi.",
+        },
+      ]}
+      extraSectionTitle="6735 Çalışma İzni Temel İşveren Kriterleri (Özet)"
+      extraSectionSubtitle="Başvuru öncesinde şirketinizin ve pozisyonun karşılaması gereken güncel Bakanlık kriterleri:"
+      extraBlocks={[
+        {
+          heading: "İstihdam Kotası",
+          items: [
+            "1 yabancı çalışan için en az 5 Türk vatandaşı",
+            "50M TL+ net satışta ilk 5 yabancı muaf",
+            "Güncel SGK hizmet listesi doğrulaması",
+          ],
+        },
+        {
+          heading: "Mali Yeterlilik",
+          items: [
+            "En az 500.000 TL ödenmiş sermaye (yeni şirket zorunlu)",
+            "Veya faal şirketlerde 8.000.000 TL net satış",
+            "Veya son yıl 150.000 USD ihracat tutarı",
+          ],
+        },
+        {
+          heading: "Şirket Ortakları",
+          items: [
+            "En az %20 hisse ve 500.000 TL sermaye payı",
+            "İlk 6 ay 5 Türk şartı muafiyeti (7. ay başlar)",
+            "100.000 USD+ payda kriter muafiyeti",
+          ],
+        },
+        {
+          heading: "e-İzin Evrakları",
+          items: [
+            "İş sözleşmesi, TTSG, faaliyet belgesi, vergi levhası",
+            "SMMM onaylı bilanço ve gelir tablosu",
+            "Pasaport, diploma tercümesi ve işveren e-İmzası",
+          ],
         },
       ]}
       processTitle="Süreç nasıl ilerler?"
       processSteps={[
         {
           title: "Kriter Kontrolü",
-          desc: "İşletmenin 6735 sayılı Kanun kapsamındaki temel başvuru şartları gözden geçirilir.",
+          desc: "İşletmenin 6735 sayılı Kanun kapsamındaki istihdam ve mali şartları başvuru öncesi incelenir.",
         },
         {
           title: "Belge Listesi",
@@ -117,19 +170,19 @@ export default function CalismaIzniPage() {
         },
         {
           title: "Dosya Düzeni",
-          desc: "Belgelerin formatı, güncelliği ve bilgi tutarlılığı kontrol edilir.",
+          desc: "Sözleşme, ücret katsayısı, tercüme ve bilanço evraklarının bilgi tutarlılığı kontrol edilir.",
         },
         {
           title: "Başvuru Rehberliği",
-          desc: "İşverenin resmi e-İzin portalı üzerinden yapacağı başvuru ve takip adımları planlanır.",
+          desc: "İşverenin resmi e-İzin portalı üzerinden yapacağı başvuru, harç ve takip adımları planlanır.",
         },
       ]}
       faqs={faqs}
-      legalNote="NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi temini aracılığı yapmaz. Çalışma izni başvurularında değerlendirme ve onay yetkisi yalnızca T.C. Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi ve 1136 sayılı Avukatlık Kanunu kapsamına giren hukuki temsil sunulmaz."
+      legalNote="NOVA Global yalnızca mevcut çalışanı veya şirket ortağı için başvuru yapacak işverenlere 6735 dosya hazırlık danışmanlığı sunar; 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir ve işçi aracılığı yapmaz. Nihai karar yetkisi yalnızca Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi ve 1136 sayılı Kanun kapsamında hukuki temsil sunulmaz."
       relatedLinks={[
-        { label: "Çalışma İzni 5 Türk Şartı & 6735 Kriterleri", href: "/calisma-izni-5-turk-sarti-kriterleri" },
+        { label: "Çalışma İzni 5 Türk Şartı ve 6735 Kriterleri", href: "/calisma-izni-5-turk-sarti-kriterleri" },
         { label: "Antalya İkamet İzni Danışmanlığı", href: "/antalya-ikamet-izni-danismanligi" },
-        { label: "Öğrenci Vizesi Danışmanlığı", href: "/ogrenci-vizesi-danismanligi" },
+        { label: "Yurt Dışı Öğrenci Vizesi Danışmanlığı", href: "/ogrenci-vizesi-danismanligi" },
       ]}
       jsonLd={jsonLd}
     />

@@ -9,15 +9,55 @@ import { useLanguage } from "@/lib/LanguageContext";
 import { ServiceCategory } from "@/lib/i18n";
 import { scrollToSection } from "@/lib/scroll";
 import { Reveal } from "./Reveal";
-import DocumentCheckWizard from "./DocumentCheckWizard";
 
 const departmentMedia: Record<string, { image: string; objectPos: string }> = {
-  fb_service: { image: "/images/nova-banquet-hall.jpg", objectPos: "object-center" },
+  fb_housekeeping: { image: "/images/nova-banquet-hall.jpg", objectPos: "object-center" },
   factory_ops: { image: "/images/nova-factory-operations.jpg", objectPos: "object-center" },
-  housekeeping: { image: "/images/nova-hotel-housekeeping.jpg", objectPos: "object-center" },
-  animation_concert: { image: "/images/nova-stage-show.jpg", objectPos: "object-center" },
-  permit_visa_advisory: { image: "/images/nova-office-advisory.jpg", objectPos: "object-center" },
-  congress_events: { image: "/images/nova-congress-hall.jpg", objectPos: "object-center" },
+  animation_congress: { image: "/images/nova-stage-show.jpg", objectPos: "object-center" },
+  residence_permit: { image: "/images/nova-office-advisory.jpg", objectPos: "object-center" },
+  work_permit: { image: "/images/nova-grants-meeting.jpg", objectPos: "object-center" },
+  student_visa: { image: "/images/nova-advisory-office.jpg", objectPos: "object-center" },
+};
+
+const advisoryQuickLinks: Record<
+  string,
+  { tr: { label: string; href: string }[]; en: { label: string; href: string }[] }
+> = {
+  residence_permit: {
+    tr: [
+      { label: "e-İkamet Rehberi", href: "/antalya-ikamet-izni-danismanligi" },
+      { label: "Kapalı Mahalleler", href: "/antalya-kapali-mahalleler-ikamet-izni" },
+      { label: "Uzatma (60 Gün)", href: "/antalya-ikamet-izni-uzatma" },
+      { label: "English (e-Ikamet)", href: "/en/antalya-residence-permit" },
+      { label: "Русский (ВНЖ)", href: "/ru/vnzh-v-antalii" },
+    ],
+    en: [
+      { label: "English Guide (e-Ikamet)", href: "/en/antalya-residence-permit" },
+      { label: "Русский (ВНЖ в Анталии)", href: "/ru/vnzh-v-antalii" },
+      { label: "Closed Districts", href: "/antalya-kapali-mahalleler-ikamet-izni" },
+      { label: "Extension (60 Days)", href: "/antalya-ikamet-izni-uzatma" },
+    ],
+  },
+  work_permit: {
+    tr: [
+      { label: "Çalışma İzni Rehberi", href: "/calisma-izni-dosya-danismanligi" },
+      { label: "5 Türk Şartı (6735)", href: "/calisma-izni-5-turk-sarti-kriterleri" },
+    ],
+    en: [
+      { label: "Work Permit Guide (TR)", href: "/calisma-izni-dosya-danismanligi" },
+      { label: "Law 6735 Criteria (TR)", href: "/calisma-izni-5-turk-sarti-kriterleri" },
+    ],
+  },
+  student_visa: {
+    tr: [
+      { label: "Öğrenci Vizesi Rehberi", href: "/ogrenci-vizesi-danismanligi" },
+      { label: "Evrak Listesi", href: "/yurt-disi-ogrenci-vizesi-evrak-listesi" },
+    ],
+    en: [
+      { label: "Student Visa Guide (TR)", href: "/ogrenci-vizesi-danismanligi" },
+      { label: "Document List (TR)", href: "/yurt-disi-ogrenci-vizesi-evrak-listesi" },
+    ],
+  },
 };
 
 export default function Services() {
@@ -65,17 +105,17 @@ export default function Services() {
       className="spotlight-surface py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20 overflow-hidden"
     >
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6">
-        {/* Centered Header & Spring-Sliding Filter Pills */}
+        {/* Centered Header & Responsive Wrapping Filter */}
         <Reveal className="max-w-2xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
-            {t.services.badge}
+            {t.services.title}
           </h2>
           <p className="text-[15px] sm:text-base text-white/80 leading-relaxed">
             {t.services.subtitle}
           </p>
 
           <div className="pt-2 flex justify-center">
-            <div className="inline-flex items-center gap-1 bg-[#2B0409] p-1 rounded-md border border-white/15 overflow-x-auto max-w-full no-scrollbar">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1 bg-[#2B0409] p-1 rounded-md border border-white/15">
               {t.services.filters.map((filter) => {
                 const isActive = activeFilter === filter.id;
                 return (
@@ -103,7 +143,7 @@ export default function Services() {
           </div>
         </Reveal>
 
-        {/* 6 Crisp Centered Warm-Ivory Cards with Motion Layout Transitions */}
+        {/* Symmetric 3+3 Warm-Ivory Cards (Left-Aligned Editorial Copy) */}
         <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
@@ -113,6 +153,7 @@ export default function Services() {
               const media = departmentMedia[dept.key];
               const imageSrc = media?.image || "/images/nova-office-advisory.jpg";
               const objectPos = media?.objectPos || "object-center";
+              const quickLinks = advisoryQuickLinks[dept.key]?.[language];
 
               return (
                 <motion.article
@@ -128,7 +169,6 @@ export default function Services() {
                   }}
                   className="group relative h-full bg-[#F7F3EE] text-[#1A1315] rounded-md overflow-hidden shadow-lg shadow-black/25 hover:shadow-2xl hover:shadow-black/45 ring-1 ring-white/10 hover:ring-[#E8C9CE]/45 flex flex-col justify-between transition-[box-shadow,translate] duration-300 hover:-translate-y-2"
                 >
-                  {/* Expanding Wine Top Accent Line on Hover */}
                   <span
                     aria-hidden="true"
                     className="absolute top-0 left-0 right-0 h-[3px] bg-[#5B0810] z-20 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -145,46 +185,35 @@ export default function Services() {
                       />
                     </div>
 
-                    <div className="p-5 sm:p-6 text-center space-y-2.5">
+                    <div className="p-5 sm:p-6 text-left space-y-2.5">
                       <h3 className="text-[17px] sm:text-lg font-semibold text-[#1A1315] group-hover:text-[#5B0810] transition-colors leading-snug">
                         {dept.title}
                       </h3>
                       <p className="text-sm text-neutral-700 leading-relaxed">
                         {dept.description}
                       </p>
-                      {dept.key === "permit_visa_advisory" && (
-                        <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#5B0810] pt-1.5">
-                          <Link
-                            href="/calisma-izni-dosya-danismanligi"
-                            className="hover:text-[#2B0409] underline underline-offset-4"
-                          >
-                            {language === "tr" ? "Çalışma İzni" : "Work Permit"}
-                          </Link>
-                          <span className="text-[#5B0810]/35">·</span>
-                          <Link
-                            href="/antalya-ikamet-izni-danismanligi"
-                            className="hover:text-[#2B0409] underline underline-offset-4"
-                          >
-                            {language === "tr" ? "İkamet" : "Residence"}
-                          </Link>
-                          <span className="text-[#5B0810]/35">·</span>
-                          <Link
-                            href="/ogrenci-vizesi-danismanligi"
-                            className="hover:text-[#2B0409] underline underline-offset-4"
-                          >
-                            {language === "tr" ? "Öğrenci Vizesi" : "Student Visa"}
-                          </Link>
+                      {quickLinks && (
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-[#5B0810] pt-2">
+                          {quickLinks.map((ql) => (
+                            <Link
+                              key={ql.href}
+                              href={ql.href}
+                              className="hover:text-[#2B0409] underline underline-offset-4"
+                            >
+                              {ql.label}
+                            </Link>
+                          ))}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  {/* Uniform Card Footer Bar — Every Card's "Teklif Al" Aligns Exactly */}
-                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#5B0810]/12 bg-[#EFE9E1]/75 group-hover:bg-[#5B0810] transition-colors duration-300 flex items-center justify-center">
+                  {/* Uniform Aligned Footer Bar */}
+                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#5B0810]/12 bg-[#EFE9E1]/75 group-hover:bg-[#5B0810] transition-colors duration-300 flex items-center justify-between">
                     <a
                       href="#iletisim"
                       onClick={(e) => handleSelectService(e, dept.key)}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[36px] w-full text-sm font-semibold text-[#5B0810] group-hover:text-white transition-colors duration-300 cursor-pointer"
+                      className="inline-flex items-center justify-between gap-1.5 min-h-[36px] w-full text-sm font-semibold text-[#5B0810] group-hover:text-white transition-colors duration-300 cursor-pointer"
                     >
                       <span>{t.services.ctaCard}</span>
                       <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -195,11 +224,6 @@ export default function Services() {
             })}
           </AnimatePresence>
         </motion.div>
-
-        {/* Interactive 30-Second Document Checklist Wizard (High-Conversion Lead Engine) */}
-        <Reveal delayMs={100} className="mt-14 sm:mt-16">
-          <DocumentCheckWizard lang={language === "en" ? "en" : "tr"} defaultTopic="ikamet" compact />
-        </Reveal>
       </div>
     </section>
   );

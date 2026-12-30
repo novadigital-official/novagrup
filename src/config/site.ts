@@ -1,11 +1,11 @@
 export const siteConfig = {
-  domain: "novaorganizasyon7.com.tr",
-  url: "https://novaorganizasyon7.com.tr",
+  domain: "www.novaorganizasyon7.com.tr",
+  url: "https://www.novaorganizasyon7.com.tr",
   company: {
-    name: "NOVA ORGANİZASYON",
+    name: "NOVA GLOBAL",
     legalName: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ",
-    city: "Antalya / Türkiye",
-    address: "Antalya / Türkiye",
+    city: "Antalya, Türkiye",
+    address: "Antalya, Türkiye",
   },
   contact: {
     phone: "0507 087 17 89",
@@ -13,9 +13,9 @@ export const siteConfig = {
     phoneRaw: "905070871789",
     secondaryPhone: "0507 087 17 89",
     email: "iknovaofis@gmail.com",
-    department: "Saha Operasyon & Danışmanlık Masası",
-    titleTR: "Saha Operasyon Masası",
-    titleEN: "Field Operations Dispatch",
+    department: "Saha Operasyon ve Danışmanlık Masası",
+    titleTR: "Saha Operasyon ve Danışmanlık",
+    titleEN: "Operations & Permit Advisory",
   },
   social: {
     instagram: "novaofisss",
@@ -23,9 +23,9 @@ export const siteConfig = {
     whatsappUrl: "https://wa.me/905070871789",
   },
   location: {
-    cityTR: "Antalya Merkez / Türkiye",
-    cityEN: "Antalya Central / Turkey",
-    regionsTR: "ANFAŞ Fuar Merkezi, Belek, Kundu, Kemer, Lara, Alanya",
-    regionsEN: "ANFAS Expo, Belek, Kundu, Kemer, Lara, Alanya",
+    cityTR: "Antalya, Türkiye",
+    cityEN: "Antalya, Turkey",
+    regionsTR: "Antalya Merkez, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OSB",
+    regionsEN: "Antalya Central, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OIZ",
   },
 } as const;

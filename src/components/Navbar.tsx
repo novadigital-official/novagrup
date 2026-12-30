@@ -4,14 +4,79 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/LanguageContext";
 import { scrollToSection } from "@/lib/scroll";
 
-export default function Navbar() {
-  const { language, setLanguage, t } = useLanguage();
+type PageLang = "tr" | "en" | "ru";
+
+const NAV_COPY: Record<
+  PageLang,
+  {
+    services: string;
+    residence: string;
+    workPermit: string;
+    studentVisa: string;
+    contact: string;
+    cta: string;
+    call: string;
+    menuAria: string;
+    phone: string;
+    residenceHref: string;
+  }
+> = {
+  tr: {
+    services: "Hizmetler",
+    residence: "İkamet İzni",
+    workPermit: "Çalışma İzni",
+    studentVisa: "Öğrenci Vizesi",
+    contact: "İletişim",
+    cta: "Teklif Alın",
+    call: "Ara",
+    menuAria: "Menüyü aç",
+    phone: "+90 507 087 17 89",
+    residenceHref: "/antalya-ikamet-izni-danismanligi",
+  },
+  en: {
+    services: "Services",
+    residence: "Residence Permit",
+    workPermit: "Work Permit",
+    studentVisa: "Student Visa",
+    contact: "Contact",
+    cta: "Request Quote",
+    call: "Call",
+    menuAria: "Open menu",
+    phone: "+90 507 087 17 89",
+    residenceHref: "/en/antalya-residence-permit",
+  },
+  ru: {
+    services: "Услуги",
+    residence: "ВНЖ в Анталии",
+    workPermit: "Разрешение на работу",
+    studentVisa: "Студенческая виза",
+    contact: "Контакты",
+    cta: "Консультация",
+    call: "Позвонить",
+    menuAria: "Открыть меню",
+    phone: "+90 507 087 17 89",
+    residenceHref: "/ru/vnzh-v-antalii",
+  },
+};
+
+export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
+  const { language, setLanguage } = useLanguage();
+  const pathname = usePathname();
+  const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const effectiveLang: PageLang = pageLang ?? language;
+  const copy = NAV_COPY[effectiveLang];
+
+  useEffect(() => {
+    document.documentElement.lang = effectiveLang;
+  }, [effectiveLang]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,33 +91,67 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: t.nav.departments, href: "/#hizmetler" },
-    { label: t.nav.workflow, href: "/#is-akisi" },
-    { label: t.nav.whyUs, href: "/#neden-nova" },
-    { label: t.nav.contact, href: "/#iletisim" },
+    { label: copy.services, href: "/#hizmetler", isHash: true },
+    { label: copy.residence, href: copy.residenceHref, isHash: false },
+    { label: copy.workPermit, href: "/calisma-izni-dosya-danismanligi", isHash: false },
+    { label: copy.studentVisa, href: "/ogrenci-vizesi-danismanligi", isHash: false },
+    { label: copy.contact, href: "/#iletisim", isHash: true },
   ];
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    href: string,
+    isHash: boolean
   ) => {
     setIsMobileMenuOpen(false);
-    scrollToSection(e, href);
+    if (isHash) {
+      scrollToSection(e, href);
+    }
   };
+
+  const handleLangToggle = () => {
+    if (pathname === "/antalya-ikamet-izni-danismanligi") {
+      router.push("/en/antalya-residence-permit");
+      return;
+    }
+    if (pathname === "/en/antalya-residence-permit") {
+      router.push("/ru/vnzh-v-antalii");
+      return;
+    }
+    if (pathname === "/ru/vnzh-v-antalii") {
+      router.push("/antalya-ikamet-izni-danismanligi");
+      return;
+    }
+    setLanguage(language === "tr" ? "en" : "tr");
+  };
+
+  const langToggleLabel =
+    pathname === "/antalya-ikamet-izni-danismanligi"
+      ? "EN"
+      : pathname === "/en/antalya-residence-permit"
+        ? "RU"
+        : pathname === "/ru/vnzh-v-antalii"
+          ? "TR"
+          : language === "tr"
+            ? "EN"
+            : "TR";
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || isMobileMenuOpen
           ? "bg-[#F7F3EE]/97 backdrop-blur-md border-b border-[#5B0810]/12"
-          : "bg-gradient-to-b from-[#1E0206]/80 to-transparent"
+          : "bg-gradient-to-b from-[#1E0206]/85 to-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="flex items-center justify-between h-[64px] sm:h-[76px]">
           <Link
-            href="/#hero"
-            onClick={(e) => handleNavClick(e, "/#hero")}
+            href="/"
+            onClick={(e) => {
+              if (pathname === "/") handleNavClick(e, "/#hero", true);
+              else setIsMobileMenuOpen(false);
+            }}
             className="flex items-center gap-2.5 sm:gap-3 shrink-0"
           >
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm overflow-hidden bg-white flex items-center justify-center shrink-0">
@@ -74,16 +173,20 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-9">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.href + link.label}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`text-[13.5px] font-medium transition-colors cursor-pointer ${
-                  isScrolled
-                    ? "text-neutral-700 hover:text-[#5B0810]"
-                    : "text-white/85 hover:text-white"
+                onClick={(e) => handleNavClick(e, link.href, link.isHash)}
+                className={`text-[13.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  pathname === link.href
+                    ? isScrolled
+                      ? "text-[#5B0810] font-semibold"
+                      : "text-white font-semibold"
+                    : isScrolled
+                      ? "text-neutral-700 hover:text-[#5B0810]"
+                      : "text-white/85 hover:text-white"
                 }`}
               >
                 {link.label}
@@ -91,70 +194,70 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-4">
             <a
               href="tel:+905070871789"
-              className={`text-[13.5px] font-medium transition-colors ${
+              className={`text-[13px] font-medium transition-colors whitespace-nowrap ${
                 isScrolled
                   ? "text-[#1A1315] hover:text-[#5B0810]"
                   : "text-white/90 hover:text-white"
               }`}
             >
-              {t.nav.phone}
+              {copy.phone}
             </a>
 
             <button
               type="button"
-              onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
-              className={`text-xs font-semibold tracking-wider uppercase cursor-pointer transition-colors ${
+              onClick={handleLangToggle}
+              className={`min-w-[32px] min-h-[32px] text-xs font-semibold tracking-wider uppercase cursor-pointer transition-colors ${
                 isScrolled
                   ? "text-neutral-600 hover:text-[#1A1315]"
-                  : "text-white/75 hover:text-white"
+                  : "text-white/80 hover:text-white"
               }`}
-              aria-label={language === "tr" ? "Switch to English" : "Türkçe Diline Geç"}
+              aria-label={`Switch language to ${langToggleLabel}`}
             >
-              {language === "tr" ? "EN" : "TR"}
+              {langToggleLabel}
             </button>
 
             <Link
               href="/#iletisim"
-              onClick={(e) => handleNavClick(e, "/#iletisim")}
-              className={`px-5 py-2.5 text-[13px] font-semibold rounded-sm transition-colors cursor-pointer ${
+              onClick={(e) => handleNavClick(e, "/#iletisim", true)}
+              className={`px-4 py-2.5 text-[13px] font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
                 isScrolled
                   ? "bg-[#3B060D] hover:bg-[#5B0810] text-white"
                   : "bg-[#F7F3EE] hover:bg-white text-[#2B0409]"
               }`}
             >
-              {t.nav.ctaButton}
+              {copy.cta}
             </Link>
           </div>
 
-          <div className="flex lg:hidden items-center gap-2.5">
+          <div className="flex lg:hidden items-center gap-2">
             <a
               href="tel:+905070871789"
-              className={`px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors ${
+              className={`min-h-[44px] px-3.5 inline-flex items-center justify-center rounded-sm text-xs font-semibold transition-colors ${
                 isScrolled || isMobileMenuOpen
                   ? "bg-[#3B060D] text-white"
                   : "bg-[#F7F3EE] text-[#2B0409]"
               }`}
             >
-              {language === "tr" ? "Ara" : "Call"}
+              {copy.call}
             </a>
             <button
               type="button"
-              onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
-              className={`min-w-[36px] min-h-[36px] text-xs font-semibold uppercase cursor-pointer ${
+              onClick={handleLangToggle}
+              className={`min-w-[40px] min-h-[44px] text-xs font-semibold uppercase cursor-pointer ${
                 isScrolled || isMobileMenuOpen ? "text-[#1A1315]" : "text-white"
               }`}
-              aria-label={language === "tr" ? "Switch to English" : "Türkçe Diline Geç"}
+              aria-label={`Switch language to ${langToggleLabel}`}
             >
-              {language === "tr" ? "EN" : "TR"}
+              {langToggleLabel}
             </button>
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Menüyü aç"
-              className={`w-10 h-10 flex items-center justify-center rounded-sm border ${
+              aria-label={copy.menuAria}
+              className={`w-11 h-11 flex items-center justify-center rounded-sm border ${
                 isScrolled || isMobileMenuOpen
                   ? "border-[#5B0810]/20 text-[#1A1315]"
                   : "border-white/30 text-white"
@@ -172,7 +275,7 @@ export default function Navbar() {
             <Link
               key={link.href + link.label}
               href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
+              onClick={(e) => handleNavClick(e, link.href, link.isHash)}
               className="flex items-center min-h-[48px] text-[15px] font-medium text-[#1A1315] border-b border-[#5B0810]/12"
             >
               {link.label}
@@ -183,19 +286,18 @@ export default function Navbar() {
               href="tel:+905070871789"
               className="flex items-center justify-center min-h-[46px] rounded-sm border border-[#5B0810]/25 text-sm font-semibold text-[#1A1315]"
             >
-              {t.nav.phone}
+              {copy.phone}
             </a>
             <Link
               href="/#iletisim"
-              onClick={(e) => handleNavClick(e, "/#iletisim")}
+              onClick={(e) => handleNavClick(e, "/#iletisim", true)}
               className="flex items-center justify-center min-h-[46px] rounded-sm bg-[#3B060D] text-white text-sm font-semibold"
             >
-              {t.nav.mobileCta}
+              {copy.cta}
             </Link>
           </div>
         </div>
       )}
-      {/* Razor-thin Architectural Reading Progress Bar */}
       <div
         aria-hidden="true"
         className="h-[2px] bg-[#5B0810] transition-[width] duration-150 ease-out"

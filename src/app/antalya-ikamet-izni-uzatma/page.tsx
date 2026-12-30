@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import AdvisoryLandingPage from "@/components/AdvisoryLandingPage";
 
 const PAGE_URL = "https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-uzatma";
+const PARENT_URL = "https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-danismanligi";
 
 export const metadata: Metadata = {
-  title: "Antalya İkamet İzni Uzatma Evrakları & Rehberi | NOVA Global",
+  title: "Antalya İkamet İzni Uzatma Evrakları ve Rehberi | NOVA Global",
   description:
     "Antalya ikamet izni (oturma izni) uzatma başvurusu ne zaman yapılır, hangi evraklar gerekir? 60 gün kuralı, e-İkamet formu ve dosya kontrol danışmanlığı.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Antalya İkamet İzni Uzatma Evrakları & Rehberi | NOVA Global",
+    title: "Antalya İkamet İzni Uzatma Evrakları ve Rehberi | NOVA Global",
     description:
       "Antalya kısa dönem, öğrenci ve aile ikamet izni uzatma başvurularında 60 gün kuralı ve eksiksiz dosya hazırlığı.",
     url: PAGE_URL,
+    siteName: "NOVA GLOBAL",
     type: "website",
     locale: "tr_TR",
     images: [
@@ -23,6 +25,13 @@ export const metadata: Metadata = {
         alt: "Antalya İkamet İzni Uzatma Danışmanlığı | NOVA Global",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Antalya İkamet İzni Uzatma Evrakları ve Rehberi | NOVA Global",
+    description:
+      "Antalya ikamet izni uzatma başvurusu 60 gün kuralı, yerleşim yeri belgesi ve güncel evrak listesi.",
+    images: ["/images/nova-office-advisory.jpg"],
   },
 };
 
@@ -40,8 +49,8 @@ const faqs = [
     a: "Yeni yabancı sağlık sigortası poliçesinin başlangıç tarihi mevcut ikamet bitişiyle boşluk bırakmayacak şekilde hizalanmalı ve talep edilen yeni uzatma süresini tam kapsamalıdır.",
   },
   {
-    q: "Uzatma dosyasında onay garantisi veriliyor mu?",
-    a: "Hayır. Değerlendirme ve onay yetkisi yalnızca Göç İdaresi Başkanlığı'na aittir. Danışmanlık hizmetimiz süre kaçırma, eksik belge veya hatalı form girişlerini önlemeye yönelik dosya rehberliğidir.",
+    q: "Uzatma harçları nasıl ödenir ve değerlendirmeyi kim yapar?",
+    a: "Tüm resmi ikamet harçları ve kart bedeli başvuru sahibi tarafından doğrudan devlet bankalarına veya vergi dairesine yatırılır. Değerlendirme ve onay yetkisi yalnızca Göç İdaresi Başkanlığı'na aittir.",
   },
 ];
 
@@ -49,13 +58,23 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: "Antalya İkamet İzni Uzatma Evrakları ve Rehberi | NOVA Global",
+      inLanguage: "tr-TR",
+      dateModified: "2026-12-31",
+    },
+    {
       "@type": "Service",
       name: "Antalya İkamet İzni Uzatma Dosya Danışmanlığı",
+      url: PAGE_URL,
       description:
         "Antalya kısa dönem, öğrenci ve aile ikamet izni uzatma başvurularında 60 gün takibi, evrak kontrolü ve e-İkamet rehberliği.",
       provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       areaServed: ["Antalya", "Türkiye"],
       serviceType: "İkamet İzni Uzatma Dosya Danışmanlığı",
+      inLanguage: "tr-TR",
     },
     {
       "@type": "FAQPage",
@@ -69,7 +88,8 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://www.novaorganizasyon7.com.tr" },
-        { "@type": "ListItem", position: 2, name: "Antalya İkamet İzni Uzatma", item: PAGE_URL },
+        { "@type": "ListItem", position: 2, name: "Antalya İkamet İzni Danışmanlığı", item: PARENT_URL },
+        { "@type": "ListItem", position: 3, name: "Antalya İkamet İzni Uzatma", item: PAGE_URL },
       ],
     },
   ],
@@ -80,8 +100,9 @@ export default function AntalyaIkametUzatmaPage() {
     <AdvisoryLandingPage
       lang="tr"
       wizardTopic="ikamet"
+      defaultStage="renewal"
       breadcrumbLabel="Antalya İkamet İzni Uzatma"
-      eyebrow="ANTALYA e-İKAMET · 60 GÜN KURALI"
+      parentBreadcrumb={{ label: "Antalya İkamet İzni", href: "/antalya-ikamet-izni-danismanligi" }}
       h1="Antalya İkamet İzni Uzatma Evrakları ve Dosya Danışmanlığı"
       lead="Mevcut oturma izninizin süresi dolmadan son 60 gün içinde eksiksiz e-İkamet uzatma dosyanızı hazırlayın. Adres kaydı, yenilenmiş sağlık sigortası ve gelir belgelerinizi başvuru öncesi tek tek kontrol ediyoruz."
       whatsappText="Merhaba, Antalya ikamet izni uzatma başvurusu ve gerekli evraklar için ön bilgi almak istiyorum."
@@ -93,7 +114,7 @@ export default function AntalyaIkametUzatmaPage() {
           desc: "Mevcut kartınızın bitiş tarihine göre en uygun başvuru penceresinin ve pasaport geçerliliğinin kontrolü.",
         },
         {
-          title: "Yerleşim Yeri & Adres Kaydı",
+          title: "Yerleşim Yeri ve Adres Kaydı",
           desc: "Nüfus Müdürlüğü / e-Devlet adres kaydının mevcut ikamet adresinizle birebir tutarlılığının teyidi.",
         },
         {
@@ -101,8 +122,44 @@ export default function AntalyaIkametUzatmaPage() {
           desc: "Yeni yabancı sağlık sigortasının önceki poliçe bitişiyle kesintisiz şekilde eşleştirilmesi.",
         },
         {
-          title: "Harç & Teslim Düzeni",
+          title: "Harç ve Teslim Düzeni",
           desc: "e-İkamet uzatma formu çıktısı, resmi harç/kart ödeme makbuzları ve eksiksiz başvuru klasörü.",
+        },
+      ]}
+      extraSectionTitle="İkamet İzni Uzatma Temel Evrak Özeti (60 Gün Kuralı)"
+      extraSectionSubtitle="Kısa dönem, öğrenci ve aile ikamet izni uzatma başvurularında istenen ana belge grupları:"
+      extraBlocks={[
+        {
+          heading: "Kimlik ve Süre",
+          items: [
+            "Mevcut ikamet kartı ön-arka fotokopisi",
+            "Talep edilen süreden +60 gün geçerli pasaport",
+            "Son 6 ayda çekilmiş 4 biyometrik fotoğraf",
+          ],
+        },
+        {
+          heading: "Adres ve Sigorta",
+          items: [
+            "e-Devlet / Nüfus yerleşim yeri belgesi",
+            "Önceki poliçe bitişiyle boşluksuz sağlık sigortası",
+            "Taşınma varsa noter onaylı güncel kira veya tapu",
+          ],
+        },
+        {
+          heading: "Gelir / Eğitim",
+          items: [
+            "Kısa dönemde güncel banka dökümü / gelir belgesi",
+            "Öğrencide aktif öğrenci belgesi (güncel dönem)",
+            "Ailede destekleyici SGK, gelir ve adli sicil",
+          ],
+        },
+        {
+          heading: "Form ve Harçlar",
+          items: [
+            "İmzalı e-İkamet uzatma başvuru formu",
+            "Vergi dairesi / banka harç ve kart dekontları",
+            "Başvuru sonrası kargo / randevu takip kontrolü",
+          ],
         },
       ]}
       processTitle="Uzatma dosyanızı 4 adımda tamamlıyoruz"
@@ -116,7 +173,7 @@ export default function AntalyaIkametUzatmaPage() {
           desc: "Adres kaydı, gelir/banka dökümü veya öğrenci belgesindeki eksikler baştan belirlenir.",
         },
         {
-          title: "Form & Dosya Hazırlığı",
+          title: "Form ve Dosya Hazırlığı",
           desc: "e-İkamet uzatma bilgileri eksiksiz düzenlenir ve tüm ek belgeler sıraya konur.",
         },
         {
@@ -125,7 +182,7 @@ export default function AntalyaIkametUzatmaPage() {
         },
       ]}
       faqs={faqs}
-      legalNote="NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir ve 1136 sayılı Kanun kapsamında avukatlık hizmeti sunmaz. İkamet izni uzatma değerlendirme ve onay yetkisi yalnızca Göç İdaresi Başkanlığı'na aittir; tüm resmi harçlar başvuru sahibi tarafından doğrudan devlet kanallarına ödenir."
+      legalNote="NOVA Global yalnızca ikamet izni uzatma dosyası hazırlık ve süreç danışmanlığı sunar. Değerlendirme ve onay yetkisi yalnızca Göç İdaresi Başkanlığı'na aittir; onay garantisi ve 1136 sayılı Kanun kapsamında hukuki temsil sunulmaz."
       relatedLinks={[
         { label: "Antalya İkamet İzni Danışmanlığı", href: "/antalya-ikamet-izni-danismanligi" },
         { label: "Antalya Kapalı Mahalleler", href: "/antalya-kapali-mahalleler-ikamet-izni" },

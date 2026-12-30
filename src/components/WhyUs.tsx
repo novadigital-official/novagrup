@@ -6,7 +6,7 @@ import { useLanguage } from "@/lib/LanguageContext";
 import { Reveal } from "./Reveal";
 
 export default function WhyUs() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -30,23 +30,24 @@ export default function WhyUs() {
             <div className="group relative aspect-[16/10] lg:aspect-[4/3] w-full rounded-md overflow-hidden bg-black/30 ring-1 ring-white/15 shadow-xl shadow-black/30">
               <Image
                 src="/images/nova-office-advisory.jpg"
-                alt="NOVA Global Antalya danışmanlık ofisinde birebir görüşme"
+                alt={
+                  language === "tr"
+                    ? "NOVA Global Antalya danışmanlık ofisinde birebir görüşme"
+                    : "One-on-one consultation at NOVA Global Antalya office"
+                }
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-700 ease-out"
               />
             </div>
             <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[#E8C9CE]/75 pt-0.5">
-              <span>NOVA Global Danışmanlık</span>
-              <span>Antalya · Türkiye</span>
+              <span>{language === "tr" ? "NOVA Global Antalya Ofisi" : "NOVA Global Antalya Office"}</span>
+              <span>{language === "tr" ? "Antalya, Türkiye" : "Antalya, Turkey"}</span>
             </div>
           </Reveal>
 
           <Reveal delayMs={100} className="lg:col-span-7 space-y-6 sm:space-y-8">
             <div className="space-y-2.5 max-w-xl">
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E8C9CE]">
-                {t.whyUs.badge}
-              </p>
               <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
                 {t.whyUs.title}
               </h2>
@@ -56,14 +57,11 @@ export default function WhyUs() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {t.whyUs.advantages.map((adv, idx) => (
+              {t.whyUs.advantages.map((adv) => (
                 <div
                   key={adv.title}
                   className="bg-[#2B0409]/90 border border-white/12 hover:border-[#E8C9CE]/35 hover:-translate-y-1 transition-all duration-300 rounded-md p-5 space-y-1.5"
                 >
-                  <span className="text-[11px] font-semibold tracking-[0.14em] text-[#E8C9CE]/80">
-                    0{idx + 1}
-                  </span>
                   <h3 className="text-[15px] font-semibold text-white">{adv.title}</h3>
                   <p className="text-sm text-white/75 leading-relaxed">
                     {adv.description}

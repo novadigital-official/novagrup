@@ -17,14 +17,9 @@ export default function Faq() {
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <Reveal className="lg:col-span-4 space-y-4">
-            <div className="space-y-2.5">
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#5B0810]">
-                {t.faq.badge}
-              </p>
-              <h2 className="text-2xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.025em] leading-tight">
-                {t.faq.title}
-              </h2>
-            </div>
+            <h2 className="text-2xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.025em] leading-tight">
+              {t.faq.title}
+            </h2>
             <p className="text-sm text-neutral-600 leading-relaxed">
               {t.faq.sideNote}
             </p>

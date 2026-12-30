@@ -21,9 +21,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NOVA GLOBAL | Otel, Fabrika Operasyonu & İzin, Vize Danışmanlığı",
+  title: "Antalya İkamet, Çalışma İzni ve Saha Operasyonu | NOVA Global",
   description:
-    "Antalya ve Ege otellerinde restoran, kat hizmetleri, animasyon şovları ve fabrika operasyonları; çalışma izni, ikamet ve öğrenci vizesi dosya danışmanlığı.",
+    "Antalya'da ikamet izni (e-İkamet), 6735 çalışma izni, öğrenci vizesi dosya danışmanlığı (TR/EN/RU) ve sözleşmeli otel-fabrika saha operasyonları.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -35,15 +35,15 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
   },
   keywords: [
-    "antalya otel kat hizmetleri temizlik operasyonu",
-    "antalya otel animasyon sahne şovları canlı müzik",
-    "otel tesis hizmet alımı antalya",
-    "antalya fabrika paketleme saha operasyonu",
-    "antalya çalışma izni dosya danışmanlığı",
     "antalya ikamet izni danışmanlığı",
-    "öğrenci vizesi başvuru dosyası danışmanlığı",
-    "otel banket kongre organizasyonu antalya",
-    "kosgeb sgk devlet teşvik danışmanlığı antalya",
+    "antalya oturma izni e-ikamet",
+    "antalya çalışma izni dosya danışmanlığı",
+    "yurt dışı öğrenci vizesi danışmanlığı",
+    "antalya residence permit advisory",
+    "внж в анталии икамет",
+    "antalya otel restoran kat hizmetleri operasyonu",
+    "antalya fabrika paketleme saha operasyonu",
+    "antalya otel animasyon sahne şovları",
     "nova global antalya",
   ],
   authors: [{ name: "NOVA GLOBAL", url: "https://www.novaorganizasyon7.com.tr" }],
@@ -70,24 +70,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: "https://www.novaorganizasyon7.com.tr",
-    title: "NOVA GLOBAL | Otel, Fabrika Operasyonu & İzin, Vize Danışmanlığı",
+    title: "Antalya İkamet, Çalışma İzni ve Saha Operasyonu | NOVA Global",
     description:
-      "Antalya ve Ege otellerinde restoran, kat hizmetleri, animasyon şovları ve fabrika operasyonları; çalışma izni, ikamet ve öğrenci vizesi dosya danışmanlığı.",
+      "Antalya'da ikamet izni (e-İkamet), 6735 çalışma izni, öğrenci vizesi dosya danışmanlığı (TR/EN/RU) ve sözleşmeli otel-fabrika saha operasyonları.",
     siteName: "NOVA GLOBAL",
     images: [
       {
         url: "/images/nova-hero-service.jpg",
         width: 1200,
         height: 675,
-        alt: "NOVA GLOBAL Antalya Otel Restoran, Fabrika Operasyonu ve İzin Danışmanlığı",
+        alt: "NOVA GLOBAL Antalya Saha Operasyonu ve İzin, Vize Danışmanlığı",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NOVA GLOBAL | Otel, Fabrika Operasyonu & İzin, Vize Danışmanlığı",
+    title: "Antalya İkamet, Çalışma İzni ve Saha Operasyonu | NOVA Global",
     description:
-      "Antalya ve Ege otellerinde restoran, kat hizmetleri, animasyon şovları ve fabrika operasyonları; çalışma izni, ikamet ve öğrenci vizesi dosya danışmanlığı.",
+      "Antalya'da ikamet izni (e-İkamet), 6735 çalışma izni, öğrenci vizesi dosya danışmanlığı (TR/EN/RU) ve sözleşmeli otel-fabrika saha operasyonları.",
+    images: ["/images/nova-hero-service.jpg"],
   },
 };
 
@@ -103,6 +104,7 @@ const jsonLd = {
       logo: "https://www.novaorganizasyon7.com.tr/images/nova-emblem.jpg",
       telephone: "+905070871789",
       email: "iknovaofis@gmail.com",
+      sameAs: ["https://instagram.com/novaofisss", "https://novadigital.com.tr"],
       parentOrganization: {
         "@type": "Organization",
         "@id": "https://novadigital.com.tr/#organization",
@@ -114,7 +116,7 @@ const jsonLd = {
         "@type": "ContactPoint",
         telephone: "+905070871789",
         contactType: "customer service",
-        availableLanguage: ["Turkish", "English"],
+        availableLanguage: ["Turkish", "English", "Russian"],
       },
     },
     {
@@ -126,13 +128,23 @@ const jsonLd = {
       telephone: "+905070871789",
       email: "iknovaofis@gmail.com",
       priceRange: "₺₺₺",
+      knowsLanguage: ["tr", "en", "ru"],
+      sameAs: ["https://instagram.com/novaofisss", "https://novadigital.com.tr"],
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          opens: "09:00",
+          closes: "18:30",
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Antalya",
         addressRegion: "Antalya",
         addressCountry: "TR",
       },
-      areaServed: ["Antalya", "Belek", "Kundu", "Kemer", "Alanya", "Bodrum", "Marmaris", "Türkiye"],
+      areaServed: ["Antalya", "Konyaaltı", "Muratpaşa", "Belek", "Kundu", "Kemer", "Alanya", "Bodrum", "Marmaris", "Türkiye"],
     },
     {
       "@type": "WebSite",
@@ -140,61 +152,7 @@ const jsonLd = {
       url: "https://www.novaorganizasyon7.com.tr",
       name: "NOVA GLOBAL",
       publisher: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      inLanguage: ["tr-TR", "en-US"],
-    },
-    {
-      "@type": "Service",
-      name: "Otel Kat Hizmetleri ve Tesis Temizlik Operasyonu",
-      description:
-        "Antalya ve Ege otelleri için kendi saha ekibimiz, ekipmanımız ve sorumlumuzla oda ve genel alan temizlik operasyonu.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Bodrum", "Marmaris"],
-      serviceType: "Otel ve Tesis Operasyon Hizmetleri",
-    },
-    {
-      "@type": "Service",
-      name: "Banket, Gala ve Kongre Operasyon Yönetimi",
-      description:
-        "Otel davetleri, kongre, lansman ve gala organizasyonlarında salon kurulumu ve servis akışı yönetimi.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Antalya", "Türkiye"],
-      serviceType: "Kurumsal Etkinlik ve Banket Operasyonu",
-    },
-    {
-      "@type": "Service",
-      name: "Fabrika, Paketleme ve Depo Saha Operasyonu",
-      description:
-        "Antalya OSB ve sanayi tesislerinde paketleme, ayrıştırma ve vardiya uyumlu yardımcı saha operasyon hizmetleri.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Antalya", "Antalya OSB", "Türkiye"],
-      serviceType: "Fabrika ve Tesis Saha Operasyonu",
-    },
-    {
-      "@type": "Service",
-      name: "Otel Animasyon, Sahne Şovları ve Canlı Müzik Prodüksiyonu",
-      description:
-        "Antalya ve Ege 5 yıldızlı resort otelleri için profesyonel dans revüleri, akrobasi, canlı müzik ve sezonluk akşam sahne şovları prodüksiyon yönetimi.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Antalya", "Belek", "Kemer", "Alanya", "Bodrum", "Marmaris"],
-      serviceType: "Otel Animasyon ve Sahne Prodüksiyonu",
-    },
-    {
-      "@type": "Service",
-      name: "Devlet Destekleri ve Teşvik Danışmanlığı",
-      description:
-        "SGK prim teşvikleri, KOSGEB hibe başvuruları ve Ticaret Bakanlığı ihracat ile fuar desteği dosya yönetimi.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Türkiye"],
-      serviceType: "Devlet Teşvikleri Danışmanlığı",
-    },
-    {
-      "@type": "Service",
-      name: "İkamet İzni, Öğrenci Vizesi ve Çalışma İzni Dosya Danışmanlığı",
-      description:
-        "Kısa dönem ve öğrenci ikamet izni, yurt dışı öğrenci vizesi ile mevcut çalışanlar için çalışma izni başvuru dosyası hazırlık ve randevu rehberliği.",
-      provider: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
-      areaServed: ["Antalya", "Türkiye"],
-      serviceType: "İkamet, Öğrenci Vizesi ve Çalışma İzni Dosya Danışmanlığı",
+      inLanguage: ["tr-TR", "en-US", "ru-RU"],
     },
   ],
 };

@@ -1,14 +1,17 @@
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
-import DocumentCheckWizard, { WizardLang, WizardTopic } from "./DocumentCheckWizard";
+import DocumentCheckWizard, { StageKey, WizardLang, WizardTopic } from "./DocumentCheckWizard";
 
 export interface AdvisoryPageProps {
   lang?: WizardLang;
   wizardTopic?: WizardTopic;
+  defaultStage?: StageKey;
   breadcrumbLabel: string;
-  eyebrow: string;
+  parentBreadcrumb?: { label: string; href: string };
+  eyebrow?: string;
   h1: string;
   lead: string;
   whatsappText: string;
@@ -31,8 +34,8 @@ const LABELS = {
     home: "Ana Sayfa",
     waHero: "WhatsApp'tan Bilgi Alın",
     faqTitle: "Sık sorulan sorular",
-    faqSub: "Evrak listesi, süreç sınırları ve yasal işleyiş hakkında net bilgiler.",
-    legalHeading: "Yasal Bilgilendirme",
+    faqSub: "Evrak listesi, süreler ve başvuru işleyişi hakkında net yanıtlar.",
+    updatedLabel: "Güncelleme: 2026 Mevzuatına Uygundur",
     ctaTitle: "Başvuru dosyanız için ön değerlendirme alın",
     ctaSub: "Tüm danışmanlık hizmetleri yazılı sözleşme ve fatura kapsamında sunulur.",
     ctaWa: "WhatsApp'tan Yazın",
@@ -42,8 +45,8 @@ const LABELS = {
     home: "Home",
     waHero: "Get Info on WhatsApp",
     faqTitle: "Frequently Asked Questions",
-    faqSub: "Clear answers on document lists, legal boundaries, and application stages.",
-    legalHeading: "Legal Notice",
+    faqSub: "Clear answers on document lists, timelines, and application stages.",
+    updatedLabel: "Updated for 2026 Regulations",
     ctaTitle: "Request an initial assessment for your application file",
     ctaSub: "All advisory services are delivered under formal written contracts and invoicing.",
     ctaWa: "Message on WhatsApp",
@@ -53,8 +56,8 @@ const LABELS = {
     home: "Главная",
     waHero: "Написать в WhatsApp",
     faqTitle: "Частые вопросы",
-    faqSub: "Понятные ответы по документам, срокам и юридическим рамкам подачи.",
-    legalHeading: "Юридическое уведомление",
+    faqSub: "Понятные ответы по документам, срокам и этапам подачи.",
+    updatedLabel: "Актуально на 2026 год",
     ctaTitle: "Получите предварительную оценку вашего пакета документов",
     ctaSub: "Все консультационные услуги оказываются по письменному договору с официальным счётом.",
     ctaWa: "Написать в WhatsApp",
@@ -65,8 +68,9 @@ const LABELS = {
 export default function AdvisoryLandingPage({
   lang = "tr",
   wizardTopic = "ikamet",
+  defaultStage = "first",
   breadcrumbLabel,
-  eyebrow,
+  parentBreadcrumb,
   h1,
   lead,
   whatsappText,
@@ -87,29 +91,34 @@ export default function AdvisoryLandingPage({
   const l = LABELS[lang];
 
   return (
-    <div className="min-h-screen bg-[#F7F3EE] text-[#1A1315]">
+    <div lang={lang} className="min-h-screen bg-[#F7F3EE] text-[#1A1315]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Navbar />
+      <Navbar pageLang={lang} />
 
       <main>
         {/* 1. HERO: DEEP WINE BURGUNDY */}
         <section className="hero-mesh pt-24 pb-16 sm:pt-36 sm:pb-24 text-white border-b border-white/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-5 sm:space-y-6">
-            <nav aria-label="Breadcrumb" className="text-xs text-white/65 flex items-center gap-2">
+            <nav aria-label="Breadcrumb" className="text-xs text-white/65 flex flex-wrap items-center gap-2">
               <Link href="/" className="hover:text-white transition-colors">
                 {l.home}
               </Link>
+              {parentBreadcrumb && (
+                <>
+                  <span>/</span>
+                  <Link href={parentBreadcrumb.href} className="hover:text-white transition-colors">
+                    {parentBreadcrumb.label}
+                  </Link>
+                </>
+              )}
               <span>/</span>
               <span className="text-white">{breadcrumbLabel}</span>
             </nav>
 
             <div className="max-w-3xl space-y-5">
-              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#E8C9CE]">
-                {eyebrow}
-              </p>
               <h1 className="text-3xl sm:text-5xl font-semibold text-white leading-[1.08] tracking-[-0.03em]">
                 {h1}
               </h1>
@@ -130,15 +139,16 @@ export default function AdvisoryLandingPage({
                   +90 507 087 17 89
                 </a>
               </div>
+              <p className="text-xs text-white/55 pt-1">{l.updatedLabel}</p>
             </div>
           </div>
         </section>
 
-        {/* 2. SCOPE + OPTIONAL FACT TABLE/LIST: WARM IVORY */}
+        {/* 2. SCOPE + STATIC SSR FACT BLOCKS (AI & SEARCH EXTRACTABLE): WARM IVORY */}
         <section className="py-16 sm:py-24 bg-ivory-editorial border-b border-[#5B0810]/12">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-14">
             <div>
-              <div className="max-w-2xl space-y-3 mb-12">
+              <div className="max-w-2xl space-y-3 mb-10">
                 <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.03em]">
                   {scopeTitle}
                 </h2>
@@ -146,9 +156,8 @@ export default function AdvisoryLandingPage({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-                {scopeItems.map((item, idx) => (
+                {scopeItems.map((item) => (
                   <div key={item.title} className="bg-white border border-[#5B0810]/12 rounded-md p-5 sm:p-6 space-y-2.5">
-                    <span className="block text-2xl font-light text-[#5B0810]">0{idx + 1}</span>
                     <h3 className="text-base font-semibold text-[#1A1315]">{item.title}</h3>
                     <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
                   </div>
@@ -176,10 +185,10 @@ export default function AdvisoryLandingPage({
                       <h3 className="text-sm font-semibold uppercase tracking-wider text-[#5B0810]">
                         {blk.heading}
                       </h3>
-                      <ul className="space-y-1.5 text-sm text-neutral-700">
+                      <ul className="space-y-2 text-sm text-neutral-700">
                         {blk.items.map((it) => (
-                          <li key={it} className="flex items-start gap-2">
-                            <span className="text-[#5B0810]">·</span>
+                          <li key={it} className="flex items-start gap-2 leading-relaxed">
+                            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#5B0810]/70 shrink-0" aria-hidden="true" />
                             <span>{it}</span>
                           </li>
                         ))}
@@ -192,17 +201,22 @@ export default function AdvisoryLandingPage({
           </div>
         </section>
 
-        {/* 3. INTERACTIVE 30-SECOND CHECKLIST WIZARD ON DEEP WINE BURGUNDY */}
+        {/* 3. FOCUSED DOCUMENT CHECKLIST ON DEEP WINE BURGUNDY */}
         <section className="py-16 sm:py-24 bg-wine-editorial border-b border-white/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
-            <DocumentCheckWizard lang={lang} defaultTopic={wizardTopic} />
+            <DocumentCheckWizard
+              lang={lang}
+              defaultTopic={wizardTopic}
+              defaultStage={defaultStage}
+              lockTopic
+            />
           </div>
         </section>
 
         {/* 4. PROCESS: WARM IVORY */}
         <section className="py-16 sm:py-24 bg-ivory-editorial border-b border-[#5B0810]/12">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
-            <div className="max-w-2xl space-y-2 mb-12">
+            <div className="max-w-2xl space-y-2 mb-10">
               <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.03em]">
                 {processTitle}
               </h2>
@@ -211,7 +225,7 @@ export default function AdvisoryLandingPage({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {processSteps.map((step, idx) => (
                 <div key={step.title} className="bg-white border border-[#5B0810]/12 rounded-md p-5 sm:p-6 space-y-2.5">
-                  <span className="block text-2xl font-light text-[#5B0810]">0{idx + 1}</span>
+                  <span className="block text-xl font-medium text-[#5B0810]">0{idx + 1}</span>
                   <h3 className="text-base font-semibold text-[#1A1315]">{step.title}</h3>
                   <p className="text-sm text-neutral-600 leading-relaxed">{step.desc}</p>
                 </div>
@@ -220,7 +234,7 @@ export default function AdvisoryLandingPage({
           </div>
         </section>
 
-        {/* 5. FAQ & LEGAL NOTICE: DEEP WINE BURGUNDY WITH IVORY CARDS */}
+        {/* 5. ACCORDION FAQ & DIRECT CTA: DEEP WINE BURGUNDY */}
         <section className="py-16 sm:py-24 bg-wine-deep text-white border-b border-white/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -231,19 +245,28 @@ export default function AdvisoryLandingPage({
                 <p className="text-sm text-white/75">{l.faqSub}</p>
               </div>
               <div className="lg:col-span-8 bg-[#F7F3EE] text-[#1A1315] rounded-md divide-y divide-[#5B0810]/12">
-                {faqs.map((f) => (
-                  <div key={f.q} className="p-5 sm:p-6 space-y-2">
-                    <h3 className="text-base font-semibold text-[#1A1315]">{f.q}</h3>
-                    <p className="text-sm text-neutral-700 leading-relaxed">{f.a}</p>
-                  </div>
+                {faqs.map((f, idx) => (
+                  <details key={f.q} open={idx === 0} className="group px-5 sm:px-6">
+                    <summary className="list-none flex items-center justify-between gap-4 py-5 cursor-pointer select-none">
+                      <span className="text-base font-semibold text-[#1A1315] group-hover:text-[#5B0810] transition-colors">
+                        {f.q}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className="text-[#5B0810] shrink-0 transition-transform duration-200 group-open:rotate-180"
+                      />
+                    </summary>
+                    <p className="pb-5 pr-2 sm:pr-6 text-sm text-neutral-700 leading-relaxed">
+                      {f.a}
+                    </p>
+                  </details>
                 ))}
               </div>
             </div>
 
-            <div className="pt-8 border-t border-white/15 text-xs sm:text-sm text-white/75 leading-relaxed max-w-4xl">
-              <strong className="text-[#E8C9CE] block mb-1">{l.legalHeading}</strong>
+            <p className="pt-6 border-t border-white/10 text-xs text-white/55 leading-relaxed max-w-4xl">
               {legalNote}
-            </div>
+            </p>
 
             {/* DIRECT CTA & RELATED LINKS */}
             <div className="pt-8 border-t border-white/15 space-y-10">
@@ -293,8 +316,8 @@ export default function AdvisoryLandingPage({
         </section>
       </main>
 
-      <Footer />
-      <WhatsAppButton />
+      <Footer pageLang={lang} />
+      <WhatsAppButton pageLang={lang} />
     </div>
   );
 }

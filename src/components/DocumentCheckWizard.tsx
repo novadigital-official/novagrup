@@ -9,26 +9,26 @@ export type WizardTopic = "ikamet" | "calisma" | "ogrenci";
 interface DocumentCheckWizardProps {
   lang?: WizardLang;
   defaultTopic?: WizardTopic;
-  compact?: boolean;
+  defaultStage?: StageKey;
+  lockTopic?: boolean;
 }
 
-type StageKey = "first" | "renewal";
+export type StageKey = "first" | "renewal";
 
 const UI_COPY = {
   tr: {
-    eyebrow: "30 Saniyede Ön Kontrol",
-    title: "Başvurunuz için güncel evrak listesini hemen çıkarın",
+    title: "Başvuru Evrak Listesi",
     subtitle:
-      "Başvuru türünüzü ve aşamanızı seçin; dosyanızda gereken temel belgeleri anında görüp tek tıkla WhatsApp üzerinden ücretsiz ön kontrol isteyin.",
-    step1: "1. Başvuru Türü",
-    step2: "2. Başvuru Aşaması",
-    step3: "3. Başvuru Profili",
-    resultTitle: "Dosyanız İçin Temel Evrak Kontrol Listesi",
-    noteLabel: "Kritik Not",
-    waCta: "Listeyi WhatsApp'tan Gönder ve Ön Kontrol Al",
-    callCta: "0507 087 17 89",
+      "Başvuru aşamanızı seçerek güncel temel belgeleri görüntüleyebilir, WhatsApp üzerinden ön değerlendirme isteyebilirsiniz.",
+    step1: "Başvuru Türü",
+    step2: "Başvuru Aşaması",
+    step3: "Başvuru Profili",
+    resultTitle: "Temel Evrak Listesi",
+    noteLabel: "Önemli Not",
+    waCta: "WhatsApp'tan Ön Değerlendirme Al",
+    callCta: "+90 507 087 17 89",
     disclaimer:
-      "Bu liste genel bilgilendirme amaçlıdır. Nihai evrak talebi ve onay yetkisi yalnızca Göç İdaresi Başkanlığı, ÇSGB veya ilgili konsolosluklara aittir; onay garantisi sunulmaz.",
+      "Genel bilgilendirme amaçlıdır; nihai evrak talebi ve karar yetkisi ilgili resmi kurumlara aittir.",
     stages: [
       { id: "first" as StageKey, label: "İlk Başvuru" },
       { id: "renewal" as StageKey, label: "Süre Uzatma" },
@@ -42,7 +42,7 @@ const UI_COPY = {
             label: "Kısa Dönem (Kira / Turizm)",
             note: "Antalya'da ikamete kapalı mahallelerde (ör. Liman, Hurma, Sarısu, Mahmutlar vb.) yeni başvuru kabul edilmez; kira kontratı öncesi e-İkamet ve YİMER 157'den adres teyidi yapılmalıdır.",
             docsFirst: [
-              "En az 60 gün ek geçerliliği olan pasaport aslı ve fotokopisi",
+              "Talep edilen ikamet süresinden en az 60 gün fazla geçerliliği olan pasaport",
               "4 adet güncel biyometrik fotoğraf (son 6 ay, beyaz fon)",
               "Noter onaylı kira sözleşmesi ve ev sahibinin kimlik/tapu fotokopisi",
               "Başvuru süresini kapsayan geçerli yabancı sağlık sigortası poliçesi",
@@ -199,19 +199,18 @@ const UI_COPY = {
     },
   },
   en: {
-    eyebrow: "30-Second Pre-Check",
-    title: "Get your tailored document checklist instantly",
+    title: "Application Document Checklist",
     subtitle:
-      "Select your application type and stage to view the core required documents, then send your summary on WhatsApp for a free initial file check.",
-    step1: "1. Application Type",
-    step2: "2. Stage",
-    step3: "3. Applicant Profile",
-    resultTitle: "Core Document Checklist for Your File",
+      "Select your application stage to view the core required documents and request an initial file review on WhatsApp.",
+    step1: "Application Type",
+    step2: "Stage",
+    step3: "Applicant Profile",
+    resultTitle: "Core Document List",
     noteLabel: "Important Note",
-    waCta: "Send Checklist on WhatsApp for Free Pre-Check",
+    waCta: "Request Initial File Check on WhatsApp",
     callCta: "+90 507 087 17 89",
     disclaimer:
-      "For general guidance only. Final document requests and approval decisions rest solely with the Presidency of Migration Management, Ministry of Labor, or relevant consulates; no approval guarantee is provided.",
+      "For general information only; final document requests and approval decisions rest solely with official authorities.",
     stages: [
       { id: "first" as StageKey, label: "First Application" },
       { id: "renewal" as StageKey, label: "Renewal / Extension" },
@@ -319,19 +318,18 @@ const UI_COPY = {
     },
   },
   ru: {
-    eyebrow: "Проверка за 30 секунд",
-    title: "Получите актуальный список документов для вашей подачи",
+    title: "Список документов для подачи",
     subtitle:
-      "Выберите тип разрешения и этап — сразу увидите базовый пакет документов и сможете отправить запрос в WhatsApp на бесплатную предварительную проверку.",
-    step1: "1. Тип подачи",
-    step2: "2. Этап",
-    step3: "3. Профиль заявителя",
-    resultTitle: "Базовый список документов для вашего досье",
-    noteLabel: "Важно знать",
-    waCta: "Отправить список в WhatsApp на проверку",
+      "Выберите этап подачи, чтобы увидеть базовый пакет документов и запросить предварительную проверку в WhatsApp.",
+    step1: "Тип подачи",
+    step2: "Этап",
+    step3: "Профиль заявителя",
+    resultTitle: "Базовый список документов",
+    noteLabel: "Важно",
+    waCta: "Запросить проверку в WhatsApp",
     callCta: "+90 507 087 17 89",
     disclaimer:
-      "Список носит информационный характер. Окончательный запрос документов и решение об одобрении принимают исключительно Миграционная служба (Göç İdaresi), Министерство труда или консульства; гарантия одобрения не предоставляется.",
+      "Информация носит справочный характер; окончательное решение принимают исключительно официальные государственные органы.",
     stages: [
       { id: "first" as StageKey, label: "Первичная подача" },
       { id: "renewal" as StageKey, label: "Продление" },
@@ -343,7 +341,7 @@ const UI_COPY = {
           {
             id: "short",
             label: "Краткосрочный (Аренда / Туризм)",
-            note: "В закрытых районах Анталии (например, Лиман, Хурма, Сарысу, Махмутлар) первичные заявки на ВНЖ не принимаются. Обязательно проверяйте адрес до подписания договора аренды.",
+            note: "В закрытых районах Анталии (например, Лиман, Хурма, Сарысу, Махмутлар) первичные заявки на ВНЖ не принимаются. Обязательно проверяйте адрес через e-İkamet и YİMER 157 до подписания договора аренды.",
             docsFirst: [
               "Загранпаспорт (срок действия минимум на 60 дней дольше запрашиваемого ВНЖ)",
               "4 актуальные биометрические фотографии (белый фон, не старше 6 месяцев)",
@@ -464,11 +462,12 @@ const UI_COPY = {
 export default function DocumentCheckWizard({
   lang = "tr",
   defaultTopic = "ikamet",
-  compact = false,
+  defaultStage = "first",
+  lockTopic = true,
 }: DocumentCheckWizardProps) {
   const copy = UI_COPY[lang];
   const [topic, setTopic] = useState<WizardTopic>(defaultTopic);
-  const [stage, setStage] = useState<StageKey>("first");
+  const [stage, setStage] = useState<StageKey>(defaultStage);
   const topicData = copy.topics[topic];
   const [profileId, setProfileId] = useState<string>(topicData.profiles[0].id);
 
@@ -485,41 +484,33 @@ export default function DocumentCheckWizard({
 
   const waMessage =
     lang === "ru"
-      ? `Здравствуйте! Я проверил(а) список документов на сайте NOVA Global:\n• Направление: ${topicData.label}\n• Этап: ${stageLabel}\n• Профиль: ${activeProfile.label}\nХочу получить бесплатную предварительную консультацию.`
+      ? `Здравствуйте! Я ознакомился(лась) со списком документов на сайте NOVA Global:\n• Направление: ${topicData.label}\n• Этап: ${stageLabel}\n• Профиль: ${activeProfile.label}\nХочу получить предварительную оценку.`
       : lang === "en"
-        ? `Hello, I reviewed the document checklist on NOVA Global:\n• Topic: ${topicData.label}\n• Stage: ${stageLabel}\n• Profile: ${activeProfile.label}\nI would like a free initial file check.`
-        : `Merhaba, NOVA Global evrak kontrol aracından listeyi inceledim:\n• Konu: ${topicData.label}\n• Aşama: ${stageLabel}\n• Profil: ${activeProfile.label}\nÜcretsiz ön değerlendirme ve bilgi almak istiyorum.`;
+        ? `Hello, I reviewed the document list on NOVA Global:\n• Topic: ${topicData.label}\n• Stage: ${stageLabel}\n• Profile: ${activeProfile.label}\nI would like an initial assessment.`
+        : `Merhaba, NOVA Global sitesindeki evrak listesini inceledim:\n• Konu: ${topicData.label}\n• Aşama: ${stageLabel}\n• Profil: ${activeProfile.label}\nÖn değerlendirme ve bilgi almak istiyorum.`;
 
   const waHref = `https://wa.me/905070871789?text=${encodeURIComponent(waMessage)}`;
 
   return (
-    <div
-      className={`bg-[#F7F3EE] text-[#1A1315] rounded-md border border-[#5B0810]/15 shadow-xl shadow-black/15 overflow-hidden ${
-        compact ? "" : ""
-      }`}
-    >
-      <div className="bg-[#2B0409] text-white px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div className="bg-[#F7F3EE] text-[#1A1315] rounded-md border border-[#5B0810]/15 shadow-xl shadow-black/15 overflow-hidden">
+      <div className="bg-[#2B0409] text-white px-5 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-3">
         <div className="space-y-1">
-          <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E8C9CE]">
-            {copy.eyebrow}
-          </p>
-          <h3 className="text-lg sm:text-xl font-semibold text-white">
-            {copy.title}
-          </h3>
+          <h2 className="text-lg sm:text-xl font-semibold text-white">
+            {lockTopic ? `${topicData.label} — ${copy.resultTitle}` : copy.title}
+          </h2>
+          <p className="text-xs sm:text-sm text-white/75">{copy.subtitle}</p>
         </div>
-        <FileCheck2 size={24} className="text-[#E8C9CE] hidden sm:block shrink-0" />
+        <FileCheck2 size={22} className="text-[#E8C9CE] hidden sm:block shrink-0" />
       </div>
 
-      <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8">
-        {/* Left: 3 Quick Interactive Selectors */}
-        <div className="lg:col-span-5 space-y-5">
-          <p className="text-sm text-neutral-700 leading-relaxed">{copy.subtitle}</p>
-
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#5B0810]">
+      {/* Clean Horizontal Control Strip (Eliminates Sparse Left Column on 1-Profile Pages) */}
+      <div className="px-5 sm:px-8 py-4 sm:py-5 bg-[#EFE9E1]/80 border-b border-[#5B0810]/12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        {!lockTopic && (
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B0810]">
               {copy.step1}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2">
+            <div className="flex flex-wrap gap-2">
               {(["ikamet", "calisma", "ogrenci"] as WizardTopic[]).map((k) => {
                 const active = topic === k;
                 return (
@@ -527,7 +518,7 @@ export default function DocumentCheckWizard({
                     key={k}
                     type="button"
                     onClick={() => handleTopicChange(k)}
-                    className={`min-h-[42px] px-4 py-2.5 rounded-sm text-left text-sm font-semibold border transition-all cursor-pointer ${
+                    className={`min-h-[40px] px-3.5 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                       active
                         ? "bg-[#3B060D] text-white border-[#3B060D]"
                         : "bg-white text-[#1A1315] border-[#5B0810]/15 hover:border-[#5B0810]/40"
@@ -539,106 +530,103 @@ export default function DocumentCheckWizard({
               })}
             </div>
           </div>
+        )}
 
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#5B0810]">
-              {copy.step2}
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B0810]">
+            {copy.step2}
+          </p>
+          <div className="inline-flex flex-wrap gap-2">
+            {copy.stages.map((st) => {
+              const active = stage === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setStage(st.id)}
+                  className={`min-h-[40px] px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                    active
+                      ? "bg-[#5B0810] text-white border-[#5B0810]"
+                      : "bg-white text-[#1A1315] border-[#5B0810]/15 hover:border-[#5B0810]/40"
+                  }`}
+                >
+                  {st.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {topicData.profiles.length > 1 && (
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B0810]">
+              {copy.step3}
             </p>
-            <div className="grid grid-cols-2 gap-2">
-              {copy.stages.map((st) => {
-                const active = stage === st.id;
+            <div className="flex flex-wrap gap-2">
+              {topicData.profiles.map((prof) => {
+                const active = activeProfile.id === prof.id;
                 return (
                   <button
-                    key={st.id}
+                    key={prof.id}
                     type="button"
-                    onClick={() => setStage(st.id)}
-                    className={`min-h-[42px] px-3 py-2 rounded-sm text-center text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                    onClick={() => setProfileId(prof.id)}
+                    className={`min-h-[40px] px-3.5 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                       active
-                        ? "bg-[#5B0810] text-white border-[#5B0810]"
-                        : "bg-white text-[#1A1315] border-[#5B0810]/15 hover:border-[#5B0810]/40"
+                        ? "bg-[#2B0409] text-white border-[#2B0409]"
+                        : "bg-white text-neutral-700 border-[#5B0810]/15 hover:border-[#5B0810]/40"
                     }`}
                   >
-                    {st.label}
+                    {prof.label}
                   </button>
                 );
               })}
             </div>
           </div>
+        )}
+      </div>
 
-          {topicData.profiles.length > 1 && (
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#5B0810]">
-                {copy.step3}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {topicData.profiles.map((prof) => {
-                  const active = activeProfile.id === prof.id;
-                  return (
-                    <button
-                      key={prof.id}
-                      type="button"
-                      onClick={() => setProfileId(prof.id)}
-                      className={`px-3.5 py-2 rounded-sm text-xs font-semibold border transition-all cursor-pointer ${
-                        active
-                          ? "bg-[#2B0409] text-white border-[#2B0409]"
-                          : "bg-white text-neutral-700 border-[#5B0810]/15 hover:border-[#5B0810]/40"
-                      }`}
-                    >
-                      {prof.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+      {/* Full-Width Balanced Checklist + Direct Contact */}
+      <div className="p-5 sm:p-8 bg-white space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#5B0810]/12">
+          <h3 className="text-base font-semibold text-[#1A1315]">
+            {activeProfile.label} ({stageLabel})
+          </h3>
         </div>
 
-        {/* Right: Tailored Checklist + Direct WhatsApp Lead Conversion */}
-        <div className="lg:col-span-7 bg-white border border-[#5B0810]/12 rounded-md p-5 sm:p-6 flex flex-col justify-between gap-5">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#5B0810]/12">
-              <h4 className="text-base font-semibold text-[#1A1315]">{copy.resultTitle}</h4>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5B0810] bg-[#F7F3EE] px-2.5 py-1 rounded-sm">
-                {stageLabel} · {activeProfile.label}
-              </span>
-            </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+          {docs.map((item) => (
+            <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-700 leading-relaxed">
+              <CheckCircle2 size={16} className="text-[#5B0810] shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
 
-            <ul className="space-y-2.5">
-              {docs.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-700 leading-relaxed">
-                  <CheckCircle2 size={16} className="text-[#5B0810] shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+        <div className="bg-[#F7F3EE] border-l-2 border-[#5B0810] px-4 py-3 text-xs sm:text-[13px] text-neutral-700 leading-relaxed">
+          <strong className="text-[#5B0810]">{copy.noteLabel}: </strong>
+          {activeProfile.note}
+        </div>
 
-            <div className="bg-[#F7F3EE] border-l-2 border-[#5B0810] px-4 py-3 text-xs sm:text-[13px] text-neutral-700 leading-relaxed">
-              <strong className="text-[#5B0810]">{copy.noteLabel}: </strong>
-              {activeProfile.note}
-            </div>
+        <div className="space-y-3 pt-2 border-t border-[#5B0810]/12">
+          <div className="flex flex-col md:flex-row gap-3">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-sheen md:flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-colors text-center"
+            >
+              <MessageCircle size={16} className="shrink-0" />
+              <span>{copy.waCta}</span>
+            </a>
+            <a
+              href="tel:+905070871789"
+              className="min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-[#F7F3EE] hover:bg-[#EFE9E1] text-[#1A1315] border border-[#5B0810]/20 font-semibold text-sm transition-colors whitespace-nowrap"
+            >
+              <Phone size={15} className="text-[#5B0810]" />
+              <span>{copy.callCta}</span>
+            </a>
           </div>
-
-          <div className="space-y-3 pt-3 border-t border-[#5B0810]/12">
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sheen flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-colors text-center"
-              >
-                <MessageCircle size={16} className="shrink-0" />
-                <span>{copy.waCta}</span>
-              </a>
-              <a
-                href="tel:+905070871789"
-                className="min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-[#F7F3EE] hover:bg-[#EFE9E1] text-[#1A1315] border border-[#5B0810]/20 font-semibold text-sm transition-colors whitespace-nowrap"
-              >
-                <Phone size={15} className="text-[#5B0810]" />
-                <span>{copy.callCta}</span>
-              </a>
-            </div>
-            <p className="text-[11px] text-neutral-500 leading-relaxed">{copy.disclaimer}</p>
-          </div>
+          <p className="text-[11px] text-neutral-500 leading-relaxed">{copy.disclaimer}</p>
         </div>
       </div>
     </div>
