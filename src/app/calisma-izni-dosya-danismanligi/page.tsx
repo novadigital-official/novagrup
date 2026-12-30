@@ -78,6 +78,8 @@ const jsonLd = {
 export default function CalismaIzniPage() {
   return (
     <AdvisoryLandingPage
+      lang="tr"
+      wizardTopic="calisma"
       breadcrumbLabel="Çalışma İzni Dosya Danışmanlığı"
       eyebrow="İşverenler İçin 6735 Evrak Rehberliği"
       h1="Çalışma İzni Dosya Hazırlık Danışmanlığı"
@@ -125,9 +127,9 @@ export default function CalismaIzniPage() {
       faqs={faqs}
       legalNote="NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu değildir; iş arayanlara iş bulma veya işverenlere işçi temini aracılığı yapmaz. Çalışma izni başvurularında değerlendirme ve onay yetkisi yalnızca T.C. Çalışma ve Sosyal Güvenlik Bakanlığı'na aittir; onay garantisi ve 1136 sayılı Avukatlık Kanunu kapsamına giren hukuki temsil sunulmaz."
       relatedLinks={[
+        { label: "Çalışma İzni 5 Türk Şartı & 6735 Kriterleri", href: "/calisma-izni-5-turk-sarti-kriterleri" },
         { label: "Antalya İkamet İzni Danışmanlığı", href: "/antalya-ikamet-izni-danismanligi" },
-        { label: "Öğrenci Vizesi Dosya Danışmanlığı", href: "/ogrenci-vizesi-danismanligi" },
-        { label: "NOVA Global Ana Sayfa", href: "/" },
+        { label: "Öğrenci Vizesi Danışmanlığı", href: "/ogrenci-vizesi-danismanligi" },
       ]}
       jsonLd={jsonLd}
     />

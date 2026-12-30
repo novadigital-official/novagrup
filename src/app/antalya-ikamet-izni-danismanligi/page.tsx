@@ -7,7 +7,14 @@ export const metadata: Metadata = {
   title: "Antalya İkamet İzni Dosya Danışmanlığı | e-İkamet Rehberliği",
   description:
     "Antalya kısa dönem, öğrenci ve aile ikamet izni (oturma izni) başvurularında e-İkamet evrak kontrolü, dosya hazırlığı ve randevu rehberliği.",
-  alternates: { canonical: PAGE_URL },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: {
+      tr: PAGE_URL,
+      en: "https://www.novaorganizasyon7.com.tr/en/antalya-residence-permit",
+      ru: "https://www.novaorganizasyon7.com.tr/ru/vnzh-v-antalii",
+    },
+  },
   openGraph: {
     title: "Antalya İkamet İzni Dosya Danışmanlığı | NOVA Global",
     description:
@@ -78,6 +85,8 @@ const jsonLd = {
 export default function IkametIzniPage() {
   return (
     <AdvisoryLandingPage
+      lang="tr"
+      wizardTopic="ikamet"
       breadcrumbLabel="Antalya İkamet İzni Danışmanlığı"
       eyebrow="Antalya e-İkamet Dosya Rehberliği"
       h1="Antalya İkamet İzni (Oturma İzni) Dosya Danışmanlığı"
@@ -125,9 +134,9 @@ export default function IkametIzniPage() {
       faqs={faqs}
       legalNote="NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, Göç İdaresi Başkanlığı'nın resmi temsilcisi veya aracı kurumu değildir. Sunulan hizmet yalnızca başvuru dosyası hazırlık ve süreç rehberliğidir; nihai karar yetkisi münhasıran Göç İdaresi Başkanlığı'na aittir. Onay garantisi verilmez, 1136 sayılı Avukatlık Kanunu kapsamına giren dava/itiraz ve hukuki temsil hizmeti sunulmaz."
       relatedLinks={[
-        { label: "Öğrenci Vizesi Dosya Danışmanlığı", href: "/ogrenci-vizesi-danismanligi" },
-        { label: "Çalışma İzni Dosya Danışmanlığı", href: "/calisma-izni-dosya-danismanligi" },
-        { label: "NOVA Global Ana Sayfa", href: "/" },
+        { label: "Antalya Kapalı Mahalleler Rehberi", href: "/antalya-kapali-mahalleler-ikamet-izni" },
+        { label: "Antalya İkamet İzni Uzatma (60 Gün)", href: "/antalya-ikamet-izni-uzatma" },
+        { label: "EN: Residence Permit · RU: ВНЖ в Анталии", href: "/en/antalya-residence-permit" },
       ]}
       jsonLd={jsonLd}
     />

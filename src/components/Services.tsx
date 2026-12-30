@@ -9,6 +9,7 @@ import { useLanguage } from "@/lib/LanguageContext";
 import { ServiceCategory } from "@/lib/i18n";
 import { scrollToSection } from "@/lib/scroll";
 import { Reveal } from "./Reveal";
+import DocumentCheckWizard from "./DocumentCheckWizard";
 
 const departmentMedia: Record<string, { image: string; objectPos: string }> = {
   fb_service: { image: "/images/nova-banquet-hall.jpg", objectPos: "object-center" },
@@ -194,6 +195,11 @@ export default function Services() {
             })}
           </AnimatePresence>
         </motion.div>
+
+        {/* Interactive 30-Second Document Checklist Wizard (High-Conversion Lead Engine) */}
+        <Reveal delayMs={100} className="mt-14 sm:mt-16">
+          <DocumentCheckWizard lang={language === "en" ? "en" : "tr"} defaultTopic="ikamet" compact />
+        </Reveal>
       </div>
     </section>
   );

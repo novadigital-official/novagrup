@@ -78,6 +78,8 @@ const jsonLd = {
 export default function OgrenciVizesiPage() {
   return (
     <AdvisoryLandingPage
+      lang="tr"
+      wizardTopic="ogrenci"
       breadcrumbLabel="Öğrenci Vizesi Danışmanlığı"
       eyebrow="Öğrenci Vizesi Başvuru Rehberliği"
       h1="Öğrenci Vizesi Başvuru Dosyası Danışmanlığı"
@@ -125,9 +127,9 @@ export default function OgrenciVizesiPage() {
       faqs={faqs}
       legalNote="NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ, konsoloslukların veya büyükelçiliklerin resmi temsilcisi değildir. Vize değerlendirme, randevu atama ve onay yetkisi yalnızca ilgili konsolosluklara aittir; hiçbir başvuru için vize veya randevu garantisi verilmez. Tüm danışmanlık hizmetleri yazılı sözleşme ve fatura ile sunulur."
       relatedLinks={[
+        { label: "Yurt Dışı Öğrenci Vizesi Evrak Listesi", href: "/yurt-disi-ogrenci-vizesi-evrak-listesi" },
         { label: "Antalya İkamet İzni Danışmanlığı", href: "/antalya-ikamet-izni-danismanligi" },
         { label: "Çalışma İzni Dosya Danışmanlığı", href: "/calisma-izni-dosya-danismanligi" },
-        { label: "NOVA Global Ana Sayfa", href: "/" },
       ]}
       jsonLd={jsonLd}
     />

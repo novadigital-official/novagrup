@@ -15,11 +15,11 @@ export default function Footer() {
     {
       title: t.footer.col1Title,
       links: [
-        { label: t.footer.col1Link1, href: "/#hizmetler" },
-        { label: t.footer.col1Link2, href: "/#hizmetler" },
-        { label: language === "tr" ? "Antalya İkamet İzni Danışmanlığı" : "Residence Permit Advisory", href: "/antalya-ikamet-izni-danismanligi" },
-        { label: language === "tr" ? "Öğrenci Vizesi Danışmanlığı" : "Student Visa Advisory", href: "/ogrenci-vizesi-danismanligi" },
-        { label: language === "tr" ? "Çalışma İzni Dosya Danışmanlığı" : "Work Permit File Advisory", href: "/calisma-izni-dosya-danismanligi" },
+        { label: language === "tr" ? "Antalya İkamet İzni Danışmanlığı" : "Antalya Residence Permit (EN)", href: language === "tr" ? "/antalya-ikamet-izni-danismanligi" : "/en/antalya-residence-permit" },
+        { label: language === "tr" ? "Antalya Kapalı Mahalleler" : "ВНЖ в Анталии (RU)", href: language === "tr" ? "/antalya-kapali-mahalleler-ikamet-izni" : "/ru/vnzh-v-antalii" },
+        { label: language === "tr" ? "İkamet İzni Uzatma (60 Gün)" : "Residence Extension Guide", href: "/antalya-ikamet-izni-uzatma" },
+        { label: language === "tr" ? "Çalışma İzni & 5 Türk Şartı" : "Work Permit & Law 6735 Criteria", href: "/calisma-izni-5-turk-sarti-kriterleri" },
+        { label: language === "tr" ? "Öğrenci Vizesi & Evrak Listesi" : "Student Visa Checklist", href: "/yurt-disi-ogrenci-vizesi-evrak-listesi" },
       ],
     },
     {
@@ -28,7 +28,8 @@ export default function Footer() {
         { label: t.footer.col2Link1, href: "/#neden-nova" },
         { label: t.footer.col2Link2, href: "/#is-akisi" },
         { label: t.footer.col2Link3, href: "/#sss" },
-        { label: t.footer.col2Link4, href: "/#iletisim" },
+        { label: "English: Residence Permit", href: "/en/antalya-residence-permit" },
+        { label: "Русский: ВНЖ в Анталии", href: "/ru/vnzh-v-antalii" },
       ],
     },
     {
