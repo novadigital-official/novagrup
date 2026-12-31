@@ -10,6 +10,7 @@ import { useLanguage } from "@/lib/LanguageContext";
 import { scrollToSection } from "@/lib/scroll";
 
 type PageLang = "tr" | "en" | "ru";
+type NavKey = "services" | "residence" | "workPermit" | "studentVisa" | "contact";
 
 const NAV_COPY: Record<
   PageLang,
@@ -84,11 +85,41 @@ const LANG_CYCLES: Record<string, { label: string; next: string }> = {
   "/ru/studencheskaya-viza-turtsiya": { label: "TR", next: "/ogrenci-vizesi-danismanligi" },
 };
 
+const SECTION_GROUPS: Record<Exclude<NavKey, "services" | "contact">, string[]> = {
+  residence: [
+    "/antalya-ikamet-izni-danismanligi",
+    "/en/antalya-residence-permit",
+    "/ru/vnzh-v-antalii",
+    "/antalya-kapali-mahalleler-ikamet-izni",
+    "/antalya-ikamet-izni-uzatma",
+  ],
+  workPermit: [
+    "/calisma-izni-dosya-danismanligi",
+    "/en/turkey-work-permit-6735",
+    "/ru/razreshenie-na-rabotu-turtsiya",
+    "/calisma-izni-5-turk-sarti-kriterleri",
+  ],
+  studentVisa: [
+    "/ogrenci-vizesi-danismanligi",
+    "/turkiye-ogrenci-vizesi-evrak-listesi",
+    "/en/turkey-student-visa-private-universities",
+    "/ru/studencheskaya-viza-turtsiya",
+  ],
+};
+
+function getRouteActiveKey(pathname: string): NavKey | null {
+  if (SECTION_GROUPS.residence.includes(pathname)) return "residence";
+  if (SECTION_GROUPS.workPermit.includes(pathname)) return "workPermit";
+  if (SECTION_GROUPS.studentVisa.includes(pathname)) return "studentVisa";
+  return null;
+}
+
 export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
   const { language, setLanguage } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [homeActiveSection, setHomeActiveSection] = useState<"services" | "contact" | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
 
@@ -110,12 +141,41 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: copy.services, href: "/#hizmetler", isHash: true },
-    { label: copy.residence, href: copy.residenceHref, isHash: false },
-    { label: copy.workPermit, href: copy.workPermitHref, isHash: false },
-    { label: copy.studentVisa, href: copy.studentVisaHref, isHash: false },
-    { label: copy.contact, href: "/#iletisim", isHash: true },
+  // Scroll-spy for homepage sections (#hizmetler & #iletisim)
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const servicesEl = document.getElementById("hizmetler");
+    const contactEl = document.getElementById("iletisim");
+    if (!servicesEl && !contactEl) return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        if (visible.has("iletisim")) setHomeActiveSection("contact");
+        else if (visible.has("hizmetler")) setHomeActiveSection("services");
+        else setHomeActiveSection(null);
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: 0 }
+    );
+
+    if (servicesEl) observer.observe(servicesEl);
+    if (contactEl) observer.observe(contactEl);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const routeActiveKey = getRouteActiveKey(pathname);
+  const activeKey: NavKey | null = pathname === "/" ? homeActiveSection : routeActiveKey;
+
+  const navLinks: { key: NavKey; label: string; href: string; isHash: boolean }[] = [
+    { key: "services", label: copy.services, href: "/#hizmetler", isHash: true },
+    { key: "residence", label: copy.residence, href: copy.residenceHref, isHash: false },
+    { key: "workPermit", label: copy.workPermit, href: copy.workPermitHref, isHash: false },
+    { key: "studentVisa", label: copy.studentVisa, href: copy.studentVisaHref, isHash: false },
+    { key: "contact", label: copy.contact, href: "/#iletisim", isHash: true },
   ];
 
   const handleNavClick = (
@@ -180,24 +240,38 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href + link.label}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href, link.isHash)}
-                className={`text-[13.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                  pathname === link.href
-                    ? isScrolled
-                      ? "text-[#5B0810] font-semibold"
-                      : "text-white font-semibold"
-                    : isScrolled
-                      ? "text-neutral-700 hover:text-[#5B0810]"
-                      : "text-white/85 hover:text-white"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeKey === link.key;
+              return (
+                <Link
+                  key={link.key}
+                  href={link.href}
+                  aria-current={isActive ? (link.isHash ? "true" : "page") : undefined}
+                  onClick={(e) => handleNavClick(e, link.href, link.isHash)}
+                  className={`relative py-2 text-[13.5px] transition-colors cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? isScrolled
+                        ? "text-[#5B0810] font-semibold"
+                        : "text-white font-semibold"
+                      : isScrolled
+                        ? "text-neutral-700 hover:text-[#5B0810] font-medium"
+                        : "text-white/80 hover:text-white font-medium"
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nova-nav-active-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                      aria-hidden="true"
+                      className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full ${
+                        isScrolled ? "bg-[#5B0810]" : "bg-[#E8C9CE]"
+                      }`}
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="hidden lg:flex items-center gap-4">
@@ -275,17 +349,34 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-[#F7F3EE] border-t border-[#5B0810]/15 px-5 pt-2 pb-6 space-y-1 shadow-xl">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href + link.label}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href, link.isHash)}
-              className="flex items-center min-h-[48px] text-[15px] font-medium text-[#1A1315] border-b border-[#5B0810]/12"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav
+          aria-label="Mobile navigation"
+          className="lg:hidden bg-[#F7F3EE] border-t border-[#5B0810]/15 px-5 pt-2 pb-6 space-y-1 shadow-xl"
+        >
+          {navLinks.map((link) => {
+            const isActive = activeKey === link.key;
+            return (
+              <Link
+                key={link.key}
+                href={link.href}
+                aria-current={isActive ? (link.isHash ? "true" : "page") : undefined}
+                onClick={(e) => handleNavClick(e, link.href, link.isHash)}
+                className={`flex items-center justify-between min-h-[48px] px-3 rounded-sm border-b border-[#5B0810]/10 text-[15px] transition-colors ${
+                  isActive
+                    ? "bg-[#EFE9E1] border-l-[3px] border-l-[#5B0810] text-[#5B0810] font-semibold"
+                    : "text-[#1A1315] font-medium hover:bg-[#EFE9E1]/60"
+                }`}
+              >
+                <span>{link.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[#5B0810] shrink-0"
+                  />
+                )}
+              </Link>
+            );
+          })}
           <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <a
               href="tel:+905070871789"
@@ -301,7 +392,7 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
               {copy.cta}
             </Link>
           </div>
-        </div>
+        </nav>
       )}
 
       <motion.div

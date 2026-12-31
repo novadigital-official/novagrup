@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Phone, Mail, MessageCircle, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { Phone, Mail, MessageCircle, CheckCircle2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -43,7 +43,7 @@ const SERVICE_OPTIONS = [
 
 export default function ContactCTA() {
   const { language } = useLanguage();
-  const [formState, setFormState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [submittedWaHref, setSubmittedWaHref] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeLegal, setActiveLegal] = useState<LegalModalType>(null);
 
@@ -53,9 +53,7 @@ export default function ContactCTA() {
     phone: "",
     departmentKey: "residence_permit",
     message: "",
-    website: "",
     corpKvkkConsent: false,
-    corpWhatsAppConsent: false,
   });
 
   useEffect(() => {
@@ -78,13 +76,8 @@ export default function ContactCTA() {
 
   const buildInquiryText = () =>
     language === "tr"
-      ? `NOVA Global İletişim Talebi\nAd Soyad: ${corpData.name}\nİşletme / Başvuru Sahibi: ${corpData.hotelName}\nTelefon: ${corpData.phone}\nKonu: ${departmentLabel}\n${corpData.message ? `Not: ${corpData.message}` : ""}`
-      : `NOVA Global Inquiry\nName: ${corpData.name}\nCompany / Applicant: ${corpData.hotelName}\nPhone: ${corpData.phone}\nTopic: ${departmentLabel}\n${corpData.message ? `Note: ${corpData.message}` : ""}`;
-
-  const fallbackWaHref = `https://wa.me/905070871789?text=${encodeURIComponent(buildInquiryText())}`;
-  const fallbackMailHref = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
-    `[NOVA Global] ${departmentLabel} - ${corpData.name}`
-  )}&body=${encodeURIComponent(buildInquiryText())}`;
+      ? `NOVA Global İletişim Talebi\n• Ad Soyad: ${corpData.name.trim()}\n• İşletme / Başvuru Sahibi: ${corpData.hotelName.trim()}\n• Telefon: ${corpData.phone.trim()}\n• Konu: ${departmentLabel}${corpData.message.trim() ? `\n• Not: ${corpData.message.trim()}` : ""}`
+      : `NOVA Global Inquiry\n• Name: ${corpData.name.trim()}\n• Company / Applicant: ${corpData.hotelName.trim()}\n• Phone: ${corpData.phone.trim()}\n• Topic: ${departmentLabel}${corpData.message.trim() ? `\n• Note: ${corpData.message.trim()}` : ""}`;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -98,9 +91,20 @@ export default function ContactCTA() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+
+    const digitsOnly = corpData.phone.replace(/\D/g, "");
+    if (corpData.name.trim().length < 2 || digitsOnly.length < 9 || digitsOnly.length > 16) {
+      const msg =
+        language === "tr"
+          ? "Lütfen geçerli bir ad soyad ve telefon numarası girin."
+          : "Please enter a valid full name and phone number.";
+      setErrorMsg(msg);
+      toast.error(msg);
+      return;
+    }
 
     if (!corpData.corpKvkkConsent) {
       const msg =
@@ -112,78 +116,35 @@ export default function ContactCTA() {
       return;
     }
 
-    setFormState("sending");
+    const waHref = `${siteConfig.social.whatsappUrl}?text=${encodeURIComponent(buildInquiryText())}`;
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: corpData.name,
-          hotelName: corpData.hotelName,
-          phone: corpData.phone,
-          department: departmentLabel,
-          message: corpData.message,
-          website: corpData.website,
-          corpKvkkConsent: corpData.corpKvkkConsent,
-        }),
-      });
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", "generate_lead", {
+      event_category: "Lead_Form",
+      method: "whatsapp",
+      department: departmentLabel,
+    });
 
-      const payload = (await res.json().catch(() => null)) as {
-        success?: boolean;
-        error?: string;
-      } | null;
+    window.open(waHref, "_blank", "noopener,noreferrer");
+    setSubmittedWaHref(waHref);
+    toast.success(
+      language === "tr"
+        ? "Mesajınız WhatsApp için hazırlandı. Açılmazsa aşağıdaki butona tıklayın."
+        : "Your message is ready for WhatsApp. Click the button below if it didn't open."
+    );
+  };
 
-      if (!res.ok || !payload?.success) {
-        const msg =
-          payload?.error ||
-          (language === "tr"
-            ? "Form bildirimi şu an iletilemedi. Talebinizin kaybolmaması için WhatsApp veya telefonla doğrudan gönderin."
-            : "We could not deliver your email notification right now. Please send your inquiry directly via WhatsApp or phone.");
-        setFormState("failed");
-        setErrorMsg(msg);
-        toast.error(msg);
-        return;
-      }
-
-      const w = window as Window & { gtag?: (...args: unknown[]) => void };
-      w.gtag?.("event", "generate_lead", {
-        event_category: "Lead_Form",
-        department: departmentLabel,
-      });
-
-      if (corpData.corpWhatsAppConsent) {
-        window.open(fallbackWaHref, "_blank", "noopener,noreferrer");
-      }
-
-      setFormState("sent");
-      toast.success(
-        language === "tr"
-          ? "Talebiniz alındı. Aynı iş günü içinde dönüş yapacağız."
-          : "Request received. We will respond within the same business day."
-      );
-      setTimeout(() => {
-        setFormState("idle");
-        setCorpData({
-          name: "",
-          hotelName: "",
-          phone: "",
-          departmentKey: "residence_permit",
-          message: "",
-          website: "",
-          corpKvkkConsent: false,
-          corpWhatsAppConsent: false,
-        });
-      }, 5000);
-    } catch {
-      const msg =
-        language === "tr"
-          ? "Bağlantı hatası oluştu. Talebinizi aşağıdaki WhatsApp veya telefon bağlantısıyla doğrudan iletebilirsiniz."
-          : "Connection error. Please send your inquiry directly via WhatsApp or phone below.";
-      setFormState("failed");
-      setErrorMsg(msg);
-      toast.error(msg);
-    }
+  const handleReset = () => {
+    setSubmittedWaHref(null);
+    setErrorMsg(null);
+    setCorpData({
+      name: "",
+      hotelName: "",
+      phone: "",
+      departmentKey: "residence_permit",
+      message: "",
+      corpKvkkConsent: false,
+    });
   };
 
   return (
@@ -201,8 +162,8 @@ export default function ContactCTA() {
               </h2>
               <p className="text-sm sm:text-base text-white/80 leading-relaxed">
                 {language === "tr"
-                  ? "Saha operasyonları veya ikamet, çalışma izni ve Türkiye öğrenci vizesi / özel üniversite dosya danışmanlığı için bilgilerinizi iletin; aynı iş günü içinde dönüş yapalım."
-                  : "Share your field operations or residence permit, work permit, and Turkey student visa / private university advisory details for a same-day response."}
+                  ? "Bilgilerinizi doldurduğunuzda hazır mesajınız doğrudan WhatsApp hattımıza aktarılır; aynı iş günü içinde dönüş yapalım."
+                  : "Fill in your details to send a pre-filled inquiry directly to our WhatsApp line for a same-day response."}
               </p>
             </div>
 
@@ -246,45 +207,51 @@ export default function ContactCTA() {
             </div>
           </Reveal>
 
-          {/* Right: Warm Ivory Form Sheet */}
+          {/* Right: Warm Ivory Form Sheet (Direct WhatsApp Handoff) */}
           <Reveal delayMs={100} className="lg:col-span-7 bg-[#F7F3EE] text-[#1A1315] rounded-md shadow-xl shadow-black/25 p-6 sm:p-9 lg:p-11">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[#5B0810]/15">
               <h3 className="text-base sm:text-lg font-semibold text-[#1A1315]">
                 {language === "tr" ? "Teklif ve Ön Değerlendirme Formu" : "Proposal & Assessment Form"}
               </h3>
               <span className="text-xs font-medium text-[#5B0810]">
-                {language === "tr" ? "Aynı iş günü içinde dönüş" : "Same-day response"}
+                {language === "tr" ? "Doğrudan WhatsApp'a aktarılır" : "Opens directly in WhatsApp"}
               </span>
             </div>
 
-            {formState === "sent" ? (
-              <div className="py-14 text-center space-y-3" role="status">
-                <CheckCircle2 size={34} className="text-[#5B0810] mx-auto" />
-                <h3 className="text-xl font-semibold text-[#1A1315]">
-                  {language === "tr" ? "Talebiniz alındı" : "Request received"}
-                </h3>
-                <p className="text-sm text-neutral-600 max-w-md mx-auto">
-                  {language === "tr"
-                    ? "Ekibimiz verdiğiniz iletişim bilgileri üzerinden aynı iş günü içinde dönüş yapacaktır."
-                    : "Our team will respond to your inquiry within the same business day."}
-                </p>
+            {submittedWaHref ? (
+              <div className="py-10 text-center space-y-5" role="status">
+                <CheckCircle2 size={36} className="text-[#5B0810] mx-auto" />
+                <div className="space-y-2">
+                  <h3 className="text-xl font-semibold text-[#1A1315]">
+                    {language === "tr" ? "Mesajınız WhatsApp için hazır" : "Your message is ready for WhatsApp"}
+                  </h3>
+                  <p className="text-sm text-neutral-600 max-w-md mx-auto">
+                    {language === "tr"
+                      ? "WhatsApp penceresi otomatik açılmadıysa aşağıdaki butonla tek tıkla gönderebilirsiniz."
+                      : "If WhatsApp didn't open automatically, click the button below to send your message."}
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                  <a
+                    href={submittedWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-sheen w-full sm:w-auto min-h-[46px] px-7 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <MessageCircle size={16} />
+                    <span>{language === "tr" ? "WhatsApp'ta Gönder" : "Open in WhatsApp"}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="w-full sm:w-auto min-h-[46px] px-6 rounded-sm border border-[#5B0810]/25 bg-white hover:bg-[#EFE9E1] text-[#2B0409] font-semibold text-sm cursor-pointer transition-colors"
+                  >
+                    {language === "tr" ? "Yeni Talep Yaz" : "New Inquiry"}
+                  </button>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6" noValidate={false}>
-                {/* Honeypot anti-spam field */}
-                <div className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
-                  <label htmlFor="corpWebsite">Website</label>
-                  <input
-                    id="corpWebsite"
-                    type="text"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={corpData.website}
-                    onChange={handleChange}
-                  />
-                </div>
-
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-1.5" htmlFor="corpName">
@@ -378,7 +345,7 @@ export default function ContactCTA() {
                   />
                 </div>
 
-                <div className="space-y-3 pt-1 text-xs text-neutral-700">
+                <div className="pt-1 text-xs text-neutral-700">
                   <label className="flex items-start gap-2.5 cursor-pointer leading-relaxed">
                     <input
                       type="checkbox"
@@ -397,23 +364,8 @@ export default function ContactCTA() {
                         {language === "tr" ? "6698 sayılı KVKK Aydınlatma Metni" : "KVKK Privacy Notice (Law No. 6698)"}
                       </button>
                       {language === "tr"
-                        ? " kapsamında iletişim bilgilerimin yalnızca teklif ve danışmanlık iletişimi için işlenmesini onaylıyorum."
-                        : " — I consent to the processing of my contact details solely for proposal and advisory communication."}
-                    </span>
-                  </label>
-
-                  <label className="flex items-start gap-2.5 cursor-pointer leading-relaxed">
-                    <input
-                      type="checkbox"
-                      name="corpWhatsAppConsent"
-                      checked={corpData.corpWhatsAppConsent}
-                      onChange={handleChange}
-                      className="mt-1 w-4 h-4 accent-[#5B0810] shrink-0"
-                    />
-                    <span>
-                      {language === "tr"
-                        ? "Gönderim sonrası WhatsApp iletişim penceresi açılsın (isteğe bağlı)."
-                        : "Open WhatsApp chat window after submission (optional)."}
+                        ? " kapsamında bilgilerimin WhatsApp üzerinden teklif ve danışmanlık iletişimi için paylaşılmasını onaylıyorum."
+                        : " — I consent to sharing my inquiry details via WhatsApp solely for proposal and advisory communication."}
                     </span>
                   </label>
                 </div>
@@ -421,55 +373,19 @@ export default function ContactCTA() {
                 {errorMsg && (
                   <div
                     role="alert"
-                    className="rounded-sm border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-900 space-y-3"
+                    className="rounded-sm border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-900 flex items-start gap-2"
                   >
-                    <div className="flex items-start gap-2">
-                      <AlertCircle size={16} className="text-red-700 shrink-0 mt-0.5" />
-                      <p className="leading-relaxed font-medium">{errorMsg}</p>
-                    </div>
-                    {formState === "failed" && (
-                      <div className="flex flex-wrap gap-2 pt-0.5">
-                        <a
-                          href={fallbackWaHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold"
-                        >
-                          <MessageCircle size={14} />
-                          <span>{language === "tr" ? "WhatsApp ile Gönder" : "Send via WhatsApp"}</span>
-                        </a>
-                        <a
-                          href={fallbackMailHref}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-[#5B0810]/30 bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold"
-                        >
-                          <Mail size={14} />
-                          <span>{language === "tr" ? "E-posta ile Gönder" : "Send via Email"}</span>
-                        </a>
-                        <a
-                          href="tel:+905070871789"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-[#5B0810]/30 bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold"
-                        >
-                          <Phone size={14} />
-                          <span>+90 507 087 17 89</span>
-                        </a>
-                      </div>
-                    )}
+                    <AlertCircle size={16} className="text-red-700 shrink-0 mt-0.5" />
+                    <p className="leading-relaxed font-medium">{errorMsg}</p>
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  disabled={formState === "sending"}
-                  className="btn-sheen w-full sm:w-auto min-h-[48px] px-9 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#5B0810]/25 inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                  className="btn-sheen w-full sm:w-auto min-h-[48px] px-9 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#5B0810]/25 inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {formState === "sending" ? (
-                    <>
-                      <Loader2 size={16} className="animate-spin" />
-                      <span>{language === "tr" ? "Gönderiliyor..." : "Sending..."}</span>
-                    </>
-                  ) : (
-                    <span>{language === "tr" ? "Talebi Gönder" : "Submit Inquiry"}</span>
-                  )}
+                  <MessageCircle size={16} />
+                  <span>{language === "tr" ? "WhatsApp'tan Gönder" : "Send via WhatsApp"}</span>
                 </button>
               </form>
             )}
