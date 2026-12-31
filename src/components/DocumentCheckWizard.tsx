@@ -23,7 +23,6 @@ const UI_COPY = {
     step1: "Başvuru Türü",
     step2: "Başvuru Aşaması",
     step3: "Başvuru Profili",
-    resultTitle: "Temel Evrak Listesi",
     noteLabel: "Önemli Not",
     waCta: "WhatsApp'tan Ön Değerlendirme Al",
     callCta: "+90 507 087 17 89",
@@ -61,7 +60,7 @@ const UI_COPY = {
           {
             id: "student_rp",
             label: "Öğrenci İkamet İzni",
-            note: "Türkiye'de aktif üniversite veya TÖMER/dil okulu kaydı bulunan öğrenciler için eğitim süresiyle uyumlu dosya hazırlanır.",
+            note: "Türkiye'deki özel veya devlet üniversiteleri ile akredite TÖMER/dil okullarına aktif kaydı bulunan yabancı öğrenciler için eğitim süresiyle uyumlu dosya hazırlanır.",
             docsFirst: [
               "Üniversite veya yetkili kurumdan alınmış güncel öğrenci belgesi",
               "Geçerli pasaport ve 4 adet biyometrik fotoğraf",
@@ -150,48 +149,48 @@ const UI_COPY = {
         ],
       },
       ogrenci: {
-        label: "Öğrenci Vizesi",
+        label: "Türkiye Öğrenci Vizesi",
         profiles: [
           {
             id: "university",
-            label: "Yurt Dışı Üniversite",
-            note: "Konsolosluk vize randevuları yoğun dönemlerde haftalar sonrasına verildiği için okul kabul mektubu geldiği gün dosya hazırlığına başlanmalıdır.",
+            label: "Özel Üniversite (Lisans / YL)",
+            note: "Türkiye'deki özel (vakıf) üniversitelerden alınan şartlı veya kesin kabul mektubu sonrasında ilgili ülkedeki T.C. dış temsilciliğinden eğitim vizesi başvurusu yapılır; giriş sonrası öğrenci ikamet iznine (e-İkamet) geçilir.",
             docsFirst: [
-              "Yurt dışı üniversiteden alınmış resmi kabul mektubu (Letter of Acceptance)",
-              "Geçerli pasaport, biyometrik fotoğraf ve konsolosluk başvuru formu",
-              "Transkript, diploma ve yeminli tercümeleri (gerekiyorsa apostilli)",
-              "Bloke hesap, burs belgesi veya sponsor gelir/banka dökümleri",
-              "Eğitim hedefini açıklayan tutarlı niyet mektubu (Statement of Purpose) ve CV",
-              "Seyahat/öğrenci sağlık sigortası ve konaklama rezervasyon/yurt yazısı",
+              "Türkiye'deki özel üniversiteden alınmış resmi kabul mektubu (Acceptance Letter)",
+              "Geçerli pasaport ve biyometrik fotoğraf",
+              "Lise/lisans diploması, transkript ve yeminli tercümeleri (apostil/denklik)",
+              "Öğrenim ücreti ön ödeme/depozito dekontu veya burs belgesi",
+              "Eğitim ve yaşam giderlerini gösteren finansal yeterlilik / sponsor belgeleri",
+              "Türkiye'de geçerli sağlık sigortası ve yurt/konaklama ön belgesi",
             ],
             docsRenewal: [
-              "Üniversiteden alınmış güncel kayıt yenileme ve transkript belgesi",
-              "Mevcut oturum/vize kartı ve geçerli pasaport",
-              "Yeni dönem finansal yeterlilik veya sponsor banka belgeleri",
-              "Güncel öğrenci sağlık sigortası ve konaklama belgesi",
-              "İlgili ülke konsolosluk veya göç ofisi uzatma formu",
-              "Randevu öncesi eksik/tarihi geçmiş belge kontrolü",
+              "Özel üniversiteden alınmış aktif öğrenci belgesi ve güncel transkript",
+              "Mevcut öğrenci ikamet kartı (bitişten 60 gün önce başvuru) ve pasaport",
+              "Güncel yurt yazısı veya noter onaylı adres/yerleşim yeri belgesi",
+              "Genel Sağlık Sigortası (GSS) veya yenilenmiş özel sağlık sigortası",
+              "e-İkamet uzatma başvuru formu ve kart bedeli dekontu",
+              "4 adet güncel biyometrik fotoğraf",
             ],
           },
           {
             id: "language",
-            label: "Yurt Dışı Dil Okulu",
-            note: "Dil okulu vizelerinde eğitim planının kariyer veya akademik hedeflerle tutarlılığı ve finansal sponsorluk belgeleri belirleyicidir.",
+            label: "TÖMER / Türkçe Hazırlık",
+            note: "Üniversiteye bağlı Türkçe hazırlık (TÖMER) veya akredite dil programlarında kayıt ve vize/ikamet süresi program takvimine göre planlanır.",
             docsFirst: [
-              "Dil okulu resmi kayıt ve ödeme/kabul belgesi",
-              "Geçerli pasaport, biyometrik fotoğraf ve eksiksiz vize formu",
-              "Sponsor veya başvuru sahibine ait son 3–6 aylık kaşeli banka hesap dökümü",
-              "Çalışma, SGK veya öğrencilik durumunu gösteren destekleyici evraklar",
-              "Eğitim amacı ve dönüş planını net anlatan niyet mektubu",
-              "Konaklama belgesi ve kapsayıcı seyahat sağlık sigortası",
+              "Akredite TÖMER veya üniversite hazırlık programı resmi kayıt/kabul yazısı",
+              "Geçerli pasaport ve güncel biyometrik fotoğraflar",
+              "Program ücret ödeme makbuzu ve eğitim takvimi belgesi",
+              "Eğitim süresi boyunca geçerli finansal destek / banka dökümleri",
+              "Sağlık sigortası ve konaklama / yurt belgesi",
+              "18 yaş altı öğrenciler için apostilli aile muvafakatnamesi ve doğum belgesi",
             ],
             docsRenewal: [
-              "Dil okulundan devamlılık (attendance) ve yeni kur kayıt belgesi",
-              "Güncel banka finansal yeterlilik dökümü",
-              "Mevcut vize/pasaport ve yeni dönem sağlık sigortası",
-              "Güncel konaklama ve adres belgeleri",
-              "Uzatma başvuru formu ve harç dekontu",
-              "Dosya tutarlılık ve randevu kontrolü",
+              "TÖMER devamlılık ve yeni kur/seviye kayıt belgesi",
+              "Üniversite lisans/YL geçişi varsa yeni kabul ve öğrenci belgesi",
+              "Güncel yerleşim yeri kaydı veya yurt yazısı",
+              "Geçerli sağlık sigortası poliçesi ve pasaport",
+              "e-İkamet uzatma formu ve kart bedeli ödeme dekontu",
+              "4 adet güncel biyometrik fotoğraf",
             ],
           },
         ],
@@ -205,7 +204,6 @@ const UI_COPY = {
     step1: "Application Type",
     step2: "Stage",
     step3: "Applicant Profile",
-    resultTitle: "Core Document List",
     noteLabel: "Important Note",
     waCta: "Request Initial File Check on WhatsApp",
     callCta: "+90 507 087 17 89",
@@ -241,11 +239,32 @@ const UI_COPY = {
             ],
           },
           {
+            id: "family_title",
+            label: "Family or Property (TAPU)",
+            note: "For TAPU-based short-term permits, confirm neighborhood eligibility and current property valuation rules before filing.",
+            docsFirst: [
+              "Title deed (TAPU), current registry extract, and DASK policy (or marriage book)",
+              "Passport, 4 biometric photos, and Turkish foreign health insurance",
+              "For family permits: sponsor income, SGK record, and criminal record certificate",
+              "Municipal numbering certificate (Numarataj) and valuation report for property files",
+              "Signed e-Ikamet application form and official state fee receipts",
+              "Apostille and certified translation for foreign civil status documents",
+            ],
+            docsRenewal: [
+              "Current residence card, valid passport, and 4 biometric photos",
+              "Updated title deed continuation / civil registry record",
+              "Updated address registration certificate and renewed health insurance",
+              "Sponsor income and SGK records (for family permit renewals)",
+              "e-Ikamet extension form and official payment receipts",
+              "Supporting address and status confirmation papers",
+            ],
+          },
+          {
             id: "student_rp",
             label: "Student Residence Permit",
-            note: "Applies to foreign students actively enrolled in a Turkish university or accredited language program.",
+            note: "Applies to foreign students actively enrolled in a Turkish private/state university or accredited language program (TÖMER).",
             docsFirst: [
-              "Current active student certificate from the university/institution",
+              "Current active student certificate from the Turkish university/institution",
               "Valid passport and 4 biometric photos",
               "Dormitory letter or notarized rental contract / host undertaking",
               "General Health Insurance (GSS) or private foreign health insurance",
@@ -287,30 +306,72 @@ const UI_COPY = {
               "e-Permit renewal submission and official fee payment tracking",
             ],
           },
+          {
+            id: "partner",
+            label: "Foreign Company Partner",
+            note: "Partners holding at least 20% equity and 500,000 TL capital are exempt from the 5-Turkish-staff rule during the first 6 months (applies from month 7).",
+            docsFirst: [
+              "Trade Registry Gazette showing ownership share and capital",
+              "CPA paid-in capital confirmation report or balance sheet",
+              "Company tax plate, signature circular, and Chamber activity certificate",
+              "Foreign partner passport, biometric photo, and residence permit/reference no.",
+              "Corporate e-Signature authorization on the e-Permit system",
+              "Sectoral pre-authorization letter if required by the ministry",
+            ],
+            docsRenewal: [
+              "5-Turkish-employee quota & SGK status check from month 7 onwards",
+              "Updated year-end balance sheet, income statement, and activity certificate",
+              "Tax and SGK compliance verification",
+              "Updated passport and biometric photo",
+              "e-Permit renewal file prep and fee tracking",
+              "Updated Trade Registry Gazette if shareholding changed",
+            ],
+          },
         ],
       },
       ogrenci: {
-        label: "Student Visa",
+        label: "Turkey Student Visa",
         profiles: [
           {
             id: "university",
-            label: "University / Language School",
-            note: "Consulate appointment queues can take weeks; start organizing your file as soon as you receive your official school acceptance letter.",
+            label: "Private University (BA / MA)",
+            note: "After receiving an official acceptance letter from a Turkish private (foundation) university, apply for a student visa at the Turkish consulate abroad, then transition to a student e-Ikamet card after arrival.",
             docsFirst: [
-              "Official Letter of Acceptance from the university or language school",
-              "Valid passport, biometric photos, and completed consulate visa form",
-              "Diplomas, transcripts, and certified translations (apostilled if required)",
-              "Blocked account, scholarship letter, or sponsor bank statements",
-              "Clear Statement of Purpose (SOP) and academic CV",
-              "Student travel health insurance and accommodation confirmation",
+              "Official Acceptance Letter from the Turkish private university",
+              "Valid passport and biometric photos",
+              "Diploma, transcripts, and certified translations (apostille / equivalency check)",
+              "Tuition deposit receipt or official scholarship confirmation",
+              "Financial proof / sponsor bank statements covering study and living costs",
+              "Health insurance valid in Turkey and dormitory/accommodation confirmation",
             ],
             docsRenewal: [
-              "Updated school enrollment & attendance/transcript confirmation",
-              "Current visa/residence card and valid passport",
-              "Updated financial sufficiency or sponsor bank statements",
-              "Renewed health insurance and accommodation proof",
-              "Extension application form and official fee receipt",
-              "Pre-appointment document consistency review",
+              "Updated active student certificate and transcript from the university",
+              "Current student residence card (apply 60 days prior) and valid passport",
+              "Updated dormitory letter or notarized address registration",
+              "Valid GSS or renewed private health insurance policy",
+              "e-Ikamet extension form and card fee receipt",
+              "4 recent biometric photos",
+            ],
+          },
+          {
+            id: "language",
+            label: "TÖMER / Turkish Prep",
+            note: "For university-affiliated Turkish prep (TÖMER) or accredited language courses, visa and residence dates align strictly with enrollment schedules.",
+            docsFirst: [
+              "Official TÖMER or university prep enrollment / acceptance letter",
+              "Valid passport and recent biometric photos",
+              "Program tuition payment receipt and academic calendar",
+              "Financial support / bank statements covering program duration",
+              "Health insurance and dormitory / housing confirmation",
+              "Apostilled parental consent and birth certificate if under 18",
+            ],
+            docsRenewal: [
+              "TÖMER attendance confirmation and next-level enrollment letter",
+              "New university acceptance certificate if transitioning to BA/MA",
+              "Updated official address registration or dormitory letter",
+              "Valid health insurance policy and passport",
+              "e-Ikamet extension form and card fee payment receipt",
+              "4 recent biometric photos",
             ],
           },
         ],
@@ -324,7 +385,6 @@ const UI_COPY = {
     step1: "Тип подачи",
     step2: "Этап",
     step3: "Профиль заявителя",
-    resultTitle: "Базовый список документов",
     noteLabel: "Важно",
     waCta: "Запросить проверку в WhatsApp",
     callCta: "+90 507 087 17 89",
@@ -383,7 +443,7 @@ const UI_COPY = {
           {
             id: "student_rp",
             label: "Студенческий ВНЖ",
-            note: "Оформляется при наличии официального зачисления в университет или лицензированные курсы турецкого языка (TÖMER).",
+            note: "Оформляется при наличии официального зачисления в частный или государственный вуз Турции либо лицензированные курсы TÖMER.",
             docsFirst: [
               "Актуальная справка студента (Öğrenci Belgesi) из вуза/школы",
               "Загранпаспорт и 4 биометрические фотографии",
@@ -408,7 +468,7 @@ const UI_COPY = {
         profiles: [
           {
             id: "employer",
-            label: "Работодатель / Партнёр компании",
+            label: "Работодатель / Сотрудник",
             note: "По Закону № 6735 стандартный критерий: минимум 5 граждан Турции на 1 иностранного сотрудника и оплаченный уставный капитал от 500 000 TL (или оборот 8 млн TL / экспорт 150 тыс. $).",
             docsFirst: [
               "Подписанный трудовой договор с компанией-работодателем",
@@ -427,30 +487,72 @@ const UI_COPY = {
               "Подача продления через e-İzin и контроль оплаты пошлины",
             ],
           },
+          {
+            id: "partner",
+            label: "Партнёр компании",
+            note: "При доле от 20% и капитале 500 000 TL правило 5 граждан Турции не применяется первые 6 месяцев (действует с 7-го месяца).",
+            docsFirst: [
+              "Торговый реестр (TTSG) с указанием доли и капитала",
+              "Отчёт бухгалтера (SMMM) об оплате уставного капитала",
+              "Налоговая табличка, циркуляр подписей и справка из палаты",
+              "Паспорт, фото и ВНЖ/референс-номер партнёра",
+              "Корпоративная e-İmza для портала e-İzin",
+              "Отраслевое предварительное разрешение (при необходимости)",
+            ],
+            docsRenewal: [
+              "Проверка квоты 5 граждан Турции и SGK с 7-го месяца",
+              "Актуальный баланс, отчёт о прибылях и справка о деятельности",
+              "Проверка отсутствия долгов по налогам и SGK",
+              "Обновлённые паспорт и биометрические фото",
+              "Подача продления через e-İzin и оплата пошлины",
+              "Обновлённый TTSG при изменении состава учредителей",
+            ],
+          },
         ],
       },
       ogrenci: {
-        label: "Студенческая виза",
+        label: "Студенческая виза в Турцию",
         profiles: [
           {
             id: "university",
-            label: "Университет / Языковая школа",
-            note: "Из-за очередей в консульствах подготовку досье лучше начинать сразу после получения письма о зачислении.",
+            label: "Частный вуз Турции (Бакалавр / Магистратура)",
+            note: "После получения письма о зачислении в частный университет Турции оформляется учебная виза в консульстве Турции, а после приезда — студенческий ВНЖ (e-İkamet).",
             docsFirst: [
-              "Официальное письмо о зачислении (Letter of Acceptance)",
-              "Загранпаспорт, биометрические фото и анкета консульства",
-              "Дипломы, выписки оценок и заверенные переводы",
-              "Выписки с банковского счёта, блокированный счёт или документы спонсора",
-              "Мотивационное письмо (SOP) и резюме",
-              "Медицинская страховка и подтверждение проживания",
+              "Официальное письмо о зачислении (Acceptance Letter) из частного вуза Турции",
+              "Загранпаспорт и биометрические фотографии",
+              "Аттестат/диплом, выписка оценок и заверенные переводы (апостиль/эквивалентность)",
+              "Квитанция об оплате депозита обучения или письмо о стипендии",
+              "Подтверждение финансовой состоятельности / выписки спонсора",
+              "Медицинская страховка и подтверждение общежития/жилья в Турции",
             ],
             docsRenewal: [
-              "Подтверждение продолжения учёбы и успеваемости",
-              "Действующий паспорт и текущая виза/карта",
-              "Актуальные финансовые документы",
-              "Продлённая медицинская страховка и жильё",
-              "Форма продления и квитанция об оплате",
-              "Проверка комплектности документов перед визитом",
+              "Актуальная справка студента и транскрипт из вуза",
+              "Действующая карта студенческого ВНЖ (подача за 60 дней) и паспорт",
+              "Актуальная справка о регистрации адреса или общежитии",
+              "Действующая страховка GSS или частный полис",
+              "Анкета e-İkamet на продление и квитанция за карту",
+              "4 актуальные биометрические фотографии",
+            ],
+          },
+          {
+            id: "language",
+            label: "TÖMER / Подготовительный курс",
+            note: "Для языковых программ TÖMER при университетах сроки визы и ВНЖ привязываются к датам учебного плана.",
+            docsFirst: [
+              "Официальное письмо о зачислении в аккредитованный центр TÖMER",
+              "Загранпаспорт и актуальные биометрические фотографии",
+              "Квитанция об оплате курса и учебный график",
+              "Выписки о финансовой поддержке на весь период обучения",
+              "Медицинская страховка и подтверждение жилья",
+              "Апостилированное согласие родителей (если нет 18 лет)",
+            ],
+            docsRenewal: [
+              "Справка о посещаемости TÖMER и записи на следующий уровень",
+              "Новое письмо о зачислении при переходе в вуз",
+              "Актуальная регистрация адреса или общежитие",
+              "Действующий полис медстраховки и паспорт",
+              "Анкета e-İkamet на продление и оплата карты",
+              "4 свежие биометрические фотографии",
             ],
           },
         ],
@@ -493,17 +595,17 @@ export default function DocumentCheckWizard({
 
   return (
     <div className="bg-[#F7F3EE] text-[#1A1315] rounded-md border border-[#5B0810]/15 shadow-xl shadow-black/15 overflow-hidden">
-      <div className="bg-[#2B0409] text-white px-5 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-3">
+      <div className="px-5 sm:px-8 py-5 sm:py-6 bg-[#2B0409] text-white flex items-start justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-lg sm:text-xl font-semibold text-white">
-            {lockTopic ? `${topicData.label} — ${copy.resultTitle}` : copy.title}
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em]">
+            {topicData.label} — {copy.title}
           </h2>
-          <p className="text-xs sm:text-sm text-white/75">{copy.subtitle}</p>
+          <p className="text-xs sm:text-sm text-white/80">{copy.subtitle}</p>
         </div>
         <FileCheck2 size={22} className="text-[#E8C9CE] hidden sm:block shrink-0" />
       </div>
 
-      {/* Clean Horizontal Control Strip (Eliminates Sparse Left Column on 1-Profile Pages) */}
+      {/* Horizontal Control Strip */}
       <div className="px-5 sm:px-8 py-4 sm:py-5 bg-[#EFE9E1]/80 border-b border-[#5B0810]/12 flex flex-col md:flex-row md:items-end justify-between gap-4">
         {!lockTopic && (
           <div className="space-y-1.5">
@@ -517,8 +619,9 @@ export default function DocumentCheckWizard({
                   <button
                     key={k}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => handleTopicChange(k)}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                    className={`min-h-[40px] px-3.5 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B0810]/50 ${
                       active
                         ? "bg-[#3B060D] text-white border-[#3B060D]"
                         : "bg-white text-[#1A1315] border-[#5B0810]/15 hover:border-[#5B0810]/40"
@@ -543,8 +646,9 @@ export default function DocumentCheckWizard({
                 <button
                   key={st.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setStage(st.id)}
-                  className={`min-h-[40px] px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                  className={`min-h-[40px] px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B0810]/50 ${
                     active
                       ? "bg-[#5B0810] text-white border-[#5B0810]"
                       : "bg-white text-[#1A1315] border-[#5B0810]/15 hover:border-[#5B0810]/40"
@@ -569,8 +673,9 @@ export default function DocumentCheckWizard({
                   <button
                     key={prof.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setProfileId(prof.id)}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                    className={`min-h-[40px] px-3.5 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B0810]/50 ${
                       active
                         ? "bg-[#2B0409] text-white border-[#2B0409]"
                         : "bg-white text-neutral-700 border-[#5B0810]/15 hover:border-[#5B0810]/40"
@@ -589,7 +694,7 @@ export default function DocumentCheckWizard({
       <div className="p-5 sm:p-8 bg-white space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#5B0810]/12">
           <h3 className="text-base font-semibold text-[#1A1315]">
-            {activeProfile.label} ({stageLabel})
+            {activeProfile.label} — {stageLabel}
           </h3>
         </div>
 
@@ -626,7 +731,7 @@ export default function DocumentCheckWizard({
               <span>{copy.callCta}</span>
             </a>
           </div>
-          <p className="text-[11px] text-neutral-500 leading-relaxed">{copy.disclaimer}</p>
+          <p className="text-xs text-neutral-600 leading-relaxed">{copy.disclaimer}</p>
         </div>
       </div>
     </div>

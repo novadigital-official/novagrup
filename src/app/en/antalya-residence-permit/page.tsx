@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     description:
       "Structured e-Ikamet document checklist review, extension guidance, and closed-district checks in Antalya, Turkey.",
     url: PAGE_URL,
-    siteName: "NOVA GLOBAL",
+    siteName: "NOVA Global",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "/images/nova-office-advisory.jpg",
+        url: "/images/og-residence.jpg",
         width: 1200,
-        height: 675,
+        height: 630,
         alt: "Antalya Residence Permit Advisory | NOVA Global",
       },
     ],
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: "Antalya Residence Permit Advisory (e-Ikamet) | NOVA Global",
     description:
       "Structured e-Ikamet document checklist review, 60-day renewal guidance, and closed-district checks in Antalya.",
-    images: ["/images/nova-office-advisory.jpg"],
+    images: ["/images/og-residence.jpg"],
   },
 };
 

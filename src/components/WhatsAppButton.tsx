@@ -7,9 +7,9 @@ import { useLanguage } from "@/lib/LanguageContext";
 type PageLang = "tr" | "en" | "ru";
 
 const WA_TEXT: Record<PageLang, string> = {
-  tr: "Merhaba, NOVA Global ikamet izni, çalışma izni, öğrenci vizesi danışmanlığı veya otel/fabrika operasyon hizmetleri hakkında bilgi almak istiyorum.",
-  en: "Hello, I would like information about NOVA Global Antalya residence permit, work permit, student visa advisory, or hotel/factory operations.",
-  ru: "Здравствуйте! Я хотел(а) бы получить консультацию по ВНЖ в Анталии (Икамет), разрешению на работу или студенческой визе в NOVA Global.",
+  tr: "Merhaba, NOVA Global ikamet izni, çalışma izni, Türkiye özel üniversite öğrenci vizesi danışmanlığı veya otel/fabrika operasyon hizmetleri hakkında bilgi almak istiyorum.",
+  en: "Hello, I would like information about NOVA Global Antalya residence permit, work permit, Turkey student visa (private universities), or hotel/factory operations.",
+  ru: "Здравствуйте! Я хотел(а) бы получить консультацию по ВНЖ в Анталии (Икамет), разрешению на работу или студенческой визе в частные вузы Турции в NOVA Global.",
 };
 
 export default function WhatsAppButton({ pageLang }: { pageLang?: PageLang }) {

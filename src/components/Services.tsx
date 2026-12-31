@@ -25,37 +25,43 @@ const advisoryQuickLinks: Record<
 > = {
   residence_permit: {
     tr: [
-      { label: "e-İkamet Rehberi", href: "/antalya-ikamet-izni-danismanligi" },
+      { label: "e-İkamet", href: "/antalya-ikamet-izni-danismanligi" },
       { label: "Kapalı Mahalleler", href: "/antalya-kapali-mahalleler-ikamet-izni" },
-      { label: "Uzatma (60 Gün)", href: "/antalya-ikamet-izni-uzatma" },
-      { label: "English (e-Ikamet)", href: "/en/antalya-residence-permit" },
-      { label: "Русский (ВНЖ)", href: "/ru/vnzh-v-antalii" },
+      { label: "Uzatma", href: "/antalya-ikamet-izni-uzatma" },
+      { label: "EN", href: "/en/antalya-residence-permit" },
+      { label: "RU", href: "/ru/vnzh-v-antalii" },
     ],
     en: [
-      { label: "English Guide (e-Ikamet)", href: "/en/antalya-residence-permit" },
-      { label: "Русский (ВНЖ в Анталии)", href: "/ru/vnzh-v-antalii" },
+      { label: "e-Ikamet (EN)", href: "/en/antalya-residence-permit" },
+      { label: "RU", href: "/ru/vnzh-v-antalii" },
       { label: "Closed Districts", href: "/antalya-kapali-mahalleler-ikamet-izni" },
-      { label: "Extension (60 Days)", href: "/antalya-ikamet-izni-uzatma" },
+      { label: "Extension", href: "/antalya-ikamet-izni-uzatma" },
     ],
   },
   work_permit: {
     tr: [
-      { label: "Çalışma İzni Rehberi", href: "/calisma-izni-dosya-danismanligi" },
-      { label: "5 Türk Şartı (6735)", href: "/calisma-izni-5-turk-sarti-kriterleri" },
+      { label: "Rehber", href: "/calisma-izni-dosya-danismanligi" },
+      { label: "5 Türk Şartı", href: "/calisma-izni-5-turk-sarti-kriterleri" },
+      { label: "EN", href: "/en/turkey-work-permit-6735" },
+      { label: "RU", href: "/ru/razreshenie-na-rabotu-turtsiya" },
     ],
     en: [
-      { label: "Work Permit Guide (TR)", href: "/calisma-izni-dosya-danismanligi" },
-      { label: "Law 6735 Criteria (TR)", href: "/calisma-izni-5-turk-sarti-kriterleri" },
+      { label: "Law 6735 (EN)", href: "/en/turkey-work-permit-6735" },
+      { label: "RU", href: "/ru/razreshenie-na-rabotu-turtsiya" },
+      { label: "5-Staff Rule (TR)", href: "/calisma-izni-5-turk-sarti-kriterleri" },
     ],
   },
   student_visa: {
     tr: [
-      { label: "Öğrenci Vizesi Rehberi", href: "/ogrenci-vizesi-danismanligi" },
-      { label: "Evrak Listesi", href: "/yurt-disi-ogrenci-vizesi-evrak-listesi" },
+      { label: "Rehber", href: "/ogrenci-vizesi-danismanligi" },
+      { label: "Evrak Listesi", href: "/turkiye-ogrenci-vizesi-evrak-listesi" },
+      { label: "EN", href: "/en/turkey-student-visa-private-universities" },
+      { label: "RU", href: "/ru/studencheskaya-viza-turtsiya" },
     ],
     en: [
-      { label: "Student Visa Guide (TR)", href: "/ogrenci-vizesi-danismanligi" },
-      { label: "Document List (TR)", href: "/yurt-disi-ogrenci-vizesi-evrak-listesi" },
+      { label: "Guide (EN)", href: "/en/turkey-student-visa-private-universities" },
+      { label: "RU", href: "/ru/studencheskaya-viza-turtsiya" },
+      { label: "Checklist (TR)", href: "/turkiye-ogrenci-vizesi-evrak-listesi" },
     ],
   },
 };
@@ -105,7 +111,6 @@ export default function Services() {
       className="spotlight-surface py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20 overflow-hidden"
     >
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6">
-        {/* Centered Header & Responsive Wrapping Filter */}
         <Reveal className="max-w-2xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
             {t.services.title}
@@ -122,9 +127,10 @@ export default function Services() {
                   <button
                     key={filter.id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActiveFilter(filter.id)}
                     className={`relative px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] font-semibold rounded-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${
-                      isActive ? "text-[#2B0409]" : "text-white/75 hover:text-white"
+                      isActive ? "text-[#2B0409]" : "text-white/80 hover:text-white"
                     }`}
                   >
                     {isActive && (
@@ -143,7 +149,6 @@ export default function Services() {
           </div>
         </Reveal>
 
-        {/* Symmetric 3+3 Warm-Ivory Cards (Left-Aligned Editorial Copy) */}
         <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
@@ -193,12 +198,12 @@ export default function Services() {
                         {dept.description}
                       </p>
                       {quickLinks && (
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-[#5B0810] pt-2">
+                        <div className="flex flex-wrap items-center gap-1.5 pt-2">
                           {quickLinks.map((ql) => (
                             <Link
                               key={ql.href}
                               href={ql.href}
-                              className="hover:text-[#2B0409] underline underline-offset-4"
+                              className="px-2 py-1 rounded-sm bg-[#EFE9E1] hover:bg-[#5B0810] text-[#5B0810] hover:text-white text-[11px] font-semibold transition-colors whitespace-nowrap"
                             >
                               {ql.label}
                             </Link>
@@ -208,7 +213,6 @@ export default function Services() {
                     </div>
                   </div>
 
-                  {/* Uniform Aligned Footer Bar */}
                   <div className="px-5 sm:px-6 py-3.5 border-t border-[#5B0810]/12 bg-[#EFE9E1]/75 group-hover:bg-[#5B0810] transition-colors duration-300 flex items-center justify-between">
                     <a
                       href="#iletisim"

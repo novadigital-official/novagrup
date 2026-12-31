@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { motion, useScroll } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -23,6 +24,8 @@ const NAV_COPY: Record<
     menuAria: string;
     phone: string;
     residenceHref: string;
+    workPermitHref: string;
+    studentVisaHref: string;
   }
 > = {
   tr: {
@@ -36,6 +39,8 @@ const NAV_COPY: Record<
     menuAria: "Menüyü aç",
     phone: "+90 507 087 17 89",
     residenceHref: "/antalya-ikamet-izni-danismanligi",
+    workPermitHref: "/calisma-izni-dosya-danismanligi",
+    studentVisaHref: "/ogrenci-vizesi-danismanligi",
   },
   en: {
     services: "Services",
@@ -48,6 +53,8 @@ const NAV_COPY: Record<
     menuAria: "Open menu",
     phone: "+90 507 087 17 89",
     residenceHref: "/en/antalya-residence-permit",
+    workPermitHref: "/en/turkey-work-permit-6735",
+    studentVisaHref: "/en/turkey-student-visa-private-universities",
   },
   ru: {
     services: "Услуги",
@@ -60,7 +67,21 @@ const NAV_COPY: Record<
     menuAria: "Открыть меню",
     phone: "+90 507 087 17 89",
     residenceHref: "/ru/vnzh-v-antalii",
+    workPermitHref: "/ru/razreshenie-na-rabotu-turtsiya",
+    studentVisaHref: "/ru/studencheskaya-viza-turtsiya",
   },
+};
+
+const LANG_CYCLES: Record<string, { label: string; next: string }> = {
+  "/antalya-ikamet-izni-danismanligi": { label: "EN", next: "/en/antalya-residence-permit" },
+  "/en/antalya-residence-permit": { label: "RU", next: "/ru/vnzh-v-antalii" },
+  "/ru/vnzh-v-antalii": { label: "TR", next: "/antalya-ikamet-izni-danismanligi" },
+  "/calisma-izni-dosya-danismanligi": { label: "EN", next: "/en/turkey-work-permit-6735" },
+  "/en/turkey-work-permit-6735": { label: "RU", next: "/ru/razreshenie-na-rabotu-turtsiya" },
+  "/ru/razreshenie-na-rabotu-turtsiya": { label: "TR", next: "/calisma-izni-dosya-danismanligi" },
+  "/ogrenci-vizesi-danismanligi": { label: "EN", next: "/en/turkey-student-visa-private-universities" },
+  "/en/turkey-student-visa-private-universities": { label: "RU", next: "/ru/studencheskaya-viza-turtsiya" },
+  "/ru/studencheskaya-viza-turtsiya": { label: "TR", next: "/ogrenci-vizesi-danismanligi" },
 };
 
 export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
@@ -68,22 +89,21 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
   const pathname = usePathname();
   const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
 
   const effectiveLang: PageLang = pageLang ?? language;
   const copy = NAV_COPY[effectiveLang];
 
   useEffect(() => {
-    document.documentElement.lang = effectiveLang;
-  }, [effectiveLang]);
+    if (!pageLang) {
+      document.documentElement.lang = effectiveLang;
+    }
+  }, [effectiveLang, pageLang]);
 
   useEffect(() => {
     const handleScroll = () => {
-      const y = window.scrollY;
-      setIsScrolled(y > 36);
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0);
+      setIsScrolled(window.scrollY > 36);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -93,8 +113,8 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
   const navLinks = [
     { label: copy.services, href: "/#hizmetler", isHash: true },
     { label: copy.residence, href: copy.residenceHref, isHash: false },
-    { label: copy.workPermit, href: "/calisma-izni-dosya-danismanligi", isHash: false },
-    { label: copy.studentVisa, href: "/ogrenci-vizesi-danismanligi", isHash: false },
+    { label: copy.workPermit, href: copy.workPermitHref, isHash: false },
+    { label: copy.studentVisa, href: copy.studentVisaHref, isHash: false },
     { label: copy.contact, href: "/#iletisim", isHash: true },
   ];
 
@@ -104,42 +124,28 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
     isHash: boolean
   ) => {
     setIsMobileMenuOpen(false);
-    if (isHash) {
+    if (isHash && pathname === "/") {
       scrollToSection(e, href);
     }
   };
 
+  const cycle = LANG_CYCLES[pathname];
+  const langToggleLabel = cycle ? cycle.label : language === "tr" ? "EN" : "TR";
+
   const handleLangToggle = () => {
-    if (pathname === "/antalya-ikamet-izni-danismanligi") {
-      router.push("/en/antalya-residence-permit");
-      return;
-    }
-    if (pathname === "/en/antalya-residence-permit") {
-      router.push("/ru/vnzh-v-antalii");
-      return;
-    }
-    if (pathname === "/ru/vnzh-v-antalii") {
-      router.push("/antalya-ikamet-izni-danismanligi");
+    if (cycle) {
+      router.push(cycle.next);
       return;
     }
     setLanguage(language === "tr" ? "en" : "tr");
   };
 
-  const langToggleLabel =
-    pathname === "/antalya-ikamet-izni-danismanligi"
-      ? "EN"
-      : pathname === "/en/antalya-residence-permit"
-        ? "RU"
-        : pathname === "/ru/vnzh-v-antalii"
-          ? "TR"
-          : language === "tr"
-            ? "EN"
-            : "TR";
+  const lightChrome = isScrolled || isMobileMenuOpen;
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen
+        lightChrome
           ? "bg-[#F7F3EE]/97 backdrop-blur-md border-b border-[#5B0810]/12"
           : "bg-gradient-to-b from-[#1E0206]/85 to-transparent"
       }`}
@@ -154,19 +160,19 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
             }}
             className="flex items-center gap-2.5 sm:gap-3 shrink-0"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm overflow-hidden bg-white flex items-center justify-center shrink-0">
-              <Image
-                src="/images/nova-emblem.jpg"
-                alt="NOVA Global"
-                width={36}
-                height={36}
-                className="object-contain w-full h-full scale-125"
-                priority
-              />
-            </div>
+            <Image
+              src="/images/nova-emblem-transparent.png"
+              alt="NOVA Global"
+              width={26}
+              height={37}
+              className={`h-8 sm:h-9 w-auto object-contain transition-all duration-300 ${
+                lightChrome ? "" : "brightness-0 invert"
+              }`}
+              priority
+            />
             <span
-              className={`font-semibold text-[14px] sm:text-[15px] tracking-[0.04em] uppercase transition-colors ${
-                isScrolled || isMobileMenuOpen ? "text-[#1A1315]" : "text-white"
+              className={`font-semibold text-[15px] sm:text-[16px] tracking-[0.02em] transition-colors ${
+                lightChrome ? "text-[#1A1315]" : "text-white"
               }`}
             >
               NOVA Global
@@ -211,8 +217,8 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
               onClick={handleLangToggle}
               className={`min-w-[32px] min-h-[32px] text-xs font-semibold tracking-wider uppercase cursor-pointer transition-colors ${
                 isScrolled
-                  ? "text-neutral-600 hover:text-[#1A1315]"
-                  : "text-white/80 hover:text-white"
+                  ? "text-neutral-700 hover:text-[#1A1315]"
+                  : "text-white/85 hover:text-white"
               }`}
               aria-label={`Switch language to ${langToggleLabel}`}
             >
@@ -236,9 +242,7 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
             <a
               href="tel:+905070871789"
               className={`min-h-[44px] px-3.5 inline-flex items-center justify-center rounded-sm text-xs font-semibold transition-colors ${
-                isScrolled || isMobileMenuOpen
-                  ? "bg-[#3B060D] text-white"
-                  : "bg-[#F7F3EE] text-[#2B0409]"
+                lightChrome ? "bg-[#3B060D] text-white" : "bg-[#F7F3EE] text-[#2B0409]"
               }`}
             >
               {copy.call}
@@ -247,7 +251,7 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
               type="button"
               onClick={handleLangToggle}
               className={`min-w-[40px] min-h-[44px] text-xs font-semibold uppercase cursor-pointer ${
-                isScrolled || isMobileMenuOpen ? "text-[#1A1315]" : "text-white"
+                lightChrome ? "text-[#1A1315]" : "text-white"
               }`}
               aria-label={`Switch language to ${langToggleLabel}`}
             >
@@ -257,8 +261,9 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={copy.menuAria}
+              aria-expanded={isMobileMenuOpen}
               className={`w-11 h-11 flex items-center justify-center rounded-sm border ${
-                isScrolled || isMobileMenuOpen
+                lightChrome
                   ? "border-[#5B0810]/20 text-[#1A1315]"
                   : "border-white/30 text-white"
               }`}
@@ -298,10 +303,11 @@ export default function Navbar({ pageLang }: { pageLang?: PageLang }) {
           </div>
         </div>
       )}
-      <div
+
+      <motion.div
         aria-hidden="true"
-        className="h-[2px] bg-[#5B0810] transition-[width] duration-150 ease-out"
-        style={{ width: `${scrollProgress}%`, opacity: isScrolled ? 1 : 0 }}
+        className="h-[2px] w-full bg-[#5B0810] origin-left"
+        style={{ scaleX: scrollYProgress, opacity: isScrolled ? 1 : 0 }}
       />
     </header>
   );

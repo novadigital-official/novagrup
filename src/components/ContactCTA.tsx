@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Phone, Mail, MapPin, CheckCircle2, Loader2 } from "lucide-react";
+import { Phone, Mail, MessageCircle, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -21,8 +21,8 @@ const SERVICE_OPTIONS = [
   },
   {
     key: "student_visa",
-    tr: "Yurt Dışı Öğrenci Vizesi Danışmanlığı",
-    en: "Abroad Student Visa Advisory",
+    tr: "Türkiye Öğrenci Vizesi ve Özel Üniversite Danışmanlığı",
+    en: "Turkey Student Visa & Private University Advisory",
   },
   {
     key: "fb_housekeeping",
@@ -43,7 +43,7 @@ const SERVICE_OPTIONS = [
 
 export default function ContactCTA() {
   const { language } = useLanguage();
-  const [formState, setFormState] = useState<"idle" | "sending" | "sent">("idle");
+  const [formState, setFormState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeLegal, setActiveLegal] = useState<LegalModalType>(null);
 
@@ -53,6 +53,7 @@ export default function ContactCTA() {
     phone: "",
     departmentKey: "residence_permit",
     message: "",
+    website: "",
     corpKvkkConsent: false,
     corpWhatsAppConsent: false,
   });
@@ -74,6 +75,16 @@ export default function ContactCTA() {
   const selectedOption =
     SERVICE_OPTIONS.find((opt) => opt.key === corpData.departmentKey) || SERVICE_OPTIONS[0];
   const departmentLabel = selectedOption[language];
+
+  const buildInquiryText = () =>
+    language === "tr"
+      ? `NOVA Global İletişim Talebi\nAd Soyad: ${corpData.name}\nİşletme / Başvuru Sahibi: ${corpData.hotelName}\nTelefon: ${corpData.phone}\nKonu: ${departmentLabel}\n${corpData.message ? `Not: ${corpData.message}` : ""}`
+      : `NOVA Global Inquiry\nName: ${corpData.name}\nCompany / Applicant: ${corpData.hotelName}\nPhone: ${corpData.phone}\nTopic: ${departmentLabel}\n${corpData.message ? `Note: ${corpData.message}` : ""}`;
+
+  const fallbackWaHref = `https://wa.me/905070871789?text=${encodeURIComponent(buildInquiryText())}`;
+  const fallbackMailHref = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
+    `[NOVA Global] ${departmentLabel} - ${corpData.name}`
+  )}&body=${encodeURIComponent(buildInquiryText())}`;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -103,30 +114,47 @@ export default function ContactCTA() {
 
     setFormState("sending");
 
-    if (corpData.corpWhatsAppConsent) {
-      const waText = encodeURIComponent(
-        language === "tr"
-          ? `NOVA GLOBAL İletişim Talebi\nAd Soyad: ${corpData.name}\nİşletme / Başvuru Sahibi: ${corpData.hotelName}\nTelefon: ${corpData.phone}\nKonu: ${departmentLabel}\n${corpData.message ? `Not: ${corpData.message}` : ""}`
-          : `NOVA GLOBAL Inquiry\nName: ${corpData.name}\nCompany / Applicant: ${corpData.hotelName}\nPhone: ${corpData.phone}\nTopic: ${departmentLabel}\n${corpData.message ? `Note: ${corpData.message}` : ""}`
-      );
-      window.open(`https://wa.me/905070871789?text=${waText}`, "_blank");
-    }
-
-    const w = window as Window & { gtag?: (...args: unknown[]) => void };
-    w.gtag?.("event", "generate_lead", {
-      event_category: "Lead_Form",
-      department: departmentLabel,
-    });
-
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...corpData,
+          name: corpData.name,
+          hotelName: corpData.hotelName,
+          phone: corpData.phone,
           department: departmentLabel,
+          message: corpData.message,
+          website: corpData.website,
+          corpKvkkConsent: corpData.corpKvkkConsent,
         }),
       });
+
+      const payload = (await res.json().catch(() => null)) as {
+        success?: boolean;
+        error?: string;
+      } | null;
+
+      if (!res.ok || !payload?.success) {
+        const msg =
+          payload?.error ||
+          (language === "tr"
+            ? "Form bildirimi şu an iletilemedi. Talebinizin kaybolmaması için WhatsApp veya telefonla doğrudan gönderin."
+            : "We could not deliver your email notification right now. Please send your inquiry directly via WhatsApp or phone.");
+        setFormState("failed");
+        setErrorMsg(msg);
+        toast.error(msg);
+        return;
+      }
+
+      const w = window as Window & { gtag?: (...args: unknown[]) => void };
+      w.gtag?.("event", "generate_lead", {
+        event_category: "Lead_Form",
+        department: departmentLabel,
+      });
+
+      if (corpData.corpWhatsAppConsent) {
+        window.open(fallbackWaHref, "_blank", "noopener,noreferrer");
+      }
 
       setFormState("sent");
       toast.success(
@@ -142,17 +170,19 @@ export default function ContactCTA() {
           phone: "",
           departmentKey: "residence_permit",
           message: "",
+          website: "",
           corpKvkkConsent: false,
           corpWhatsAppConsent: false,
         });
-      }, 4500);
+      }, 5000);
     } catch {
-      setFormState("idle");
-      toast.error(
+      const msg =
         language === "tr"
-          ? "Gönderim sırasında bir hata oluştu, lütfen telefon veya WhatsApp ile ulaşın."
-          : "Submission failed. Please reach us directly by phone or WhatsApp."
-      );
+          ? "Bağlantı hatası oluştu. Talebinizi aşağıdaki WhatsApp veya telefon bağlantısıyla doğrudan iletebilirsiniz."
+          : "Connection error. Please send your inquiry directly via WhatsApp or phone below.";
+      setFormState("failed");
+      setErrorMsg(msg);
+      toast.error(msg);
     }
   };
 
@@ -171,8 +201,8 @@ export default function ContactCTA() {
               </h2>
               <p className="text-sm sm:text-base text-white/80 leading-relaxed">
                 {language === "tr"
-                  ? "Saha operasyonları veya ikamet, çalışma izni ve öğrenci vizesi dosya danışmanlığı için bilgilerinizi iletin; aynı iş günü içinde dönüş yapalım."
-                  : "Share your field operations or residence, work permit, and student visa advisory details for a same-day response."}
+                  ? "Saha operasyonları veya ikamet, çalışma izni ve Türkiye öğrenci vizesi / özel üniversite dosya danışmanlığı için bilgilerinizi iletin; aynı iş günü içinde dönüş yapalım."
+                  : "Share your field operations or residence permit, work permit, and Turkey student visa / private university advisory details for a same-day response."}
               </p>
             </div>
 
@@ -188,16 +218,16 @@ export default function ContactCTA() {
             </div>
 
             <div className="rounded-md border border-white/15 bg-[#3B060D] p-5 space-y-3">
-              <div className="flex items-center justify-between text-xs text-[#E8C9CE] uppercase tracking-[0.14em] font-semibold">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#E8C9CE] uppercase tracking-[0.12em] font-semibold">
                 <span>{language === "tr" ? "Hizmet Bölgesi ve Görüşme" : "Service Area & Appointments"}</span>
-                <span>{language === "tr" ? "Antalya ve Ege" : "Antalya & Aegean"}</span>
+                <span className="whitespace-nowrap">{language === "tr" ? "Antalya ve Ege" : "Antalya & Aegean"}</span>
               </div>
               <p className="text-sm text-white/85 leading-relaxed">
                 {language === "tr"
-                  ? "Antalya merkezli ekibimizle işletmelerde yerinde keşif yapıyor; izin ve vize başvuruları için randevulu yüz yüze veya çevrimiçi görüşme sağlıyoruz."
-                  : "Our Antalya-based team provides on-site assessments and scheduled in-person or online consultations."}
+                  ? "Antalya merkezli ekibimizle işletmelerde yerinde keşif yapıyor; izin, özel üniversite kabulü ve öğrenci vizesi başvuruları için randevulu yüz yüze veya çevrimiçi görüşme sağlıyoruz."
+                  : "Our Antalya-based team provides on-site assessments and scheduled in-person or online consultations for permits, private university admissions, and student visas."}
               </p>
-              <p className="text-xs text-white/65">
+              <p className="text-xs text-white/75">
                 {language === "tr" ? "Çalışma Saatleri: Pazartesi - Cumartesi, 09:00 - 18:30" : "Hours: Monday - Saturday, 09:00 - 18:30"}
               </p>
               <a
@@ -210,7 +240,7 @@ export default function ContactCTA() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-sm px-4 py-2.5 transition-colors"
               >
-                <MapPin size={14} className="text-[#E8C9CE]" />
+                <MessageCircle size={14} className="text-[#E8C9CE] shrink-0" />
                 <span>{language === "tr" ? "WhatsApp'tan Randevu Planla" : "Schedule via WhatsApp"}</span>
               </a>
             </div>
@@ -226,20 +256,35 @@ export default function ContactCTA() {
                 {language === "tr" ? "Aynı iş günü içinde dönüş" : "Same-day response"}
               </span>
             </div>
+
             {formState === "sent" ? (
-              <div className="py-14 text-center space-y-3">
+              <div className="py-14 text-center space-y-3" role="status">
                 <CheckCircle2 size={34} className="text-[#5B0810] mx-auto" />
                 <h3 className="text-xl font-semibold text-[#1A1315]">
                   {language === "tr" ? "Talebiniz alındı" : "Request received"}
                 </h3>
                 <p className="text-sm text-neutral-600 max-w-md mx-auto">
                   {language === "tr"
-                    ? "Ekibimiz verdiğiniz iletişim bilgileri üzerinden en kısa sürede dönüş yapacaktır."
-                    : "Our team will respond to your inquiry shortly."}
+                    ? "Ekibimiz verdiğiniz iletişim bilgileri üzerinden aynı iş günü içinde dönüş yapacaktır."
+                    : "Our team will respond to your inquiry within the same business day."}
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6" noValidate={false}>
+                {/* Honeypot anti-spam field */}
+                <div className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="corpWebsite">Website</label>
+                  <input
+                    id="corpWebsite"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={corpData.website}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#5B0810] mb-1.5" htmlFor="corpName">
@@ -252,8 +297,10 @@ export default function ContactCTA() {
                       value={corpData.name}
                       onChange={handleChange}
                       required
-                      placeholder={language === "tr" ? "Adınız soyadınız" : "Your name"}
-                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors rounded-none"
+                      minLength={2}
+                      maxLength={100}
+                      placeholder={language === "tr" ? "Adınız soyadınız" : "Your full name"}
+                      className="w-full h-12 px-1 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] focus-visible:ring-2 focus-visible:ring-[#5B0810]/30 transition-colors rounded-none"
                     />
                   </div>
                   <div>
@@ -267,8 +314,9 @@ export default function ContactCTA() {
                       value={corpData.phone}
                       onChange={handleChange}
                       required
-                      placeholder={language === "tr" ? "+90 5XX XXX XX XX" : "+90 5XX XXX XX XX"}
-                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors rounded-none"
+                      maxLength={32}
+                      placeholder="+90 5XX XXX XX XX"
+                      className="w-full h-12 px-1 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] focus-visible:ring-2 focus-visible:ring-[#5B0810]/30 transition-colors rounded-none"
                     />
                   </div>
                 </div>
@@ -285,8 +333,9 @@ export default function ContactCTA() {
                       value={corpData.hotelName}
                       onChange={handleChange}
                       required
+                      maxLength={120}
                       placeholder={language === "tr" ? "İşletme adı veya bireysel başvuru" : "Company or individual"}
-                      className="w-full h-12 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors rounded-none"
+                      className="w-full h-12 px-1 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] focus-visible:ring-2 focus-visible:ring-[#5B0810]/30 transition-colors rounded-none"
                     />
                   </div>
                   <div>
@@ -298,7 +347,7 @@ export default function ContactCTA() {
                       name="departmentKey"
                       value={corpData.departmentKey}
                       onChange={handleChange}
-                      className="w-full h-12 px-3 bg-white border border-[#5B0810]/20 rounded-sm text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors"
+                      className="w-full h-12 px-3 bg-white border border-[#5B0810]/20 rounded-sm text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] focus-visible:ring-2 focus-visible:ring-[#5B0810]/30 transition-colors"
                     >
                       {SERVICE_OPTIONS.map((opt) => (
                         <option key={opt.key} value={opt.key}>
@@ -317,14 +366,15 @@ export default function ContactCTA() {
                     id="corpMessage"
                     name="message"
                     rows={3}
+                    maxLength={1500}
                     value={corpData.message}
                     onChange={handleChange}
                     placeholder={
                       language === "tr"
-                        ? "İzin/vize başvuru durumunuzu veya tesis operasyon kapsamınızı kısaca yazabilirsiniz."
-                        : "Share permit/visa details or venue operational scope."
+                        ? "İzin/vize başvuru durumunuzu, hedef özel üniversiteyi veya tesis operasyon kapsamınızı kısaca yazabilirsiniz."
+                        : "Share permit/visa details, target private university, or venue operational scope."
                     }
-                    className="w-full py-2.5 px-0 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] transition-colors resize-none rounded-none"
+                    className="w-full py-2.5 px-1 bg-transparent border-b border-[#5B0810]/25 text-base sm:text-sm text-[#1A1315] outline-none focus:border-[#5B0810] focus-visible:ring-2 focus-visible:ring-[#5B0810]/30 transition-colors resize-none rounded-none"
                   />
                 </div>
 
@@ -368,12 +418,49 @@ export default function ContactCTA() {
                   </label>
                 </div>
 
-                {errorMsg && <p className="text-xs text-red-700 font-medium">{errorMsg}</p>}
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="rounded-sm border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-900 space-y-3"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertCircle size={16} className="text-red-700 shrink-0 mt-0.5" />
+                      <p className="leading-relaxed font-medium">{errorMsg}</p>
+                    </div>
+                    {formState === "failed" && (
+                      <div className="flex flex-wrap gap-2 pt-0.5">
+                        <a
+                          href={fallbackWaHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold"
+                        >
+                          <MessageCircle size={14} />
+                          <span>{language === "tr" ? "WhatsApp ile Gönder" : "Send via WhatsApp"}</span>
+                        </a>
+                        <a
+                          href={fallbackMailHref}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-[#5B0810]/30 bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold"
+                        >
+                          <Mail size={14} />
+                          <span>{language === "tr" ? "E-posta ile Gönder" : "Send via Email"}</span>
+                        </a>
+                        <a
+                          href="tel:+905070871789"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-[#5B0810]/30 bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold"
+                        >
+                          <Phone size={14} />
+                          <span>+90 507 087 17 89</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <button
                   type="submit"
                   disabled={formState === "sending"}
-                  className="btn-sheen w-full sm:w-auto min-h-[48px] px-9 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#5B0810]/25 inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-sheen w-full sm:w-auto min-h-[48px] px-9 rounded-sm bg-[#3B060D] hover:bg-[#5B0810] text-white font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#5B0810]/25 inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                 >
                   {formState === "sending" ? (
                     <>

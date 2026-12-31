@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     description:
       "Проверка списка документов, заполнение анкеты e-İkamet, продление ВНЖ и проверка открытых районов Анталии.",
     url: PAGE_URL,
-    siteName: "NOVA GLOBAL",
+    siteName: "NOVA Global",
     type: "website",
     locale: "ru_RU",
     images: [
       {
-        url: "/images/nova-office-advisory.jpg",
+        url: "/images/og-residence.jpg",
         width: 1200,
-        height: 675,
+        height: 630,
         alt: "ВНЖ в Анталии — Консультация NOVA Global",
       },
     ],
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: "ВНЖ в Анталии (Икамет) — Подготовка Документов | NOVA Global",
     description:
       "Подготовка документов на первичный ВНЖ и продление икамета в Анталии, проверка открытых районов.",
-    images: ["/images/nova-office-advisory.jpg"],
+    images: ["/images/og-residence.jpg"],
   },
 };
 

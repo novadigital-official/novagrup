@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, CheckCircle2 } from "lucide-react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
@@ -11,7 +11,6 @@ export interface AdvisoryPageProps {
   defaultStage?: StageKey;
   breadcrumbLabel: string;
   parentBreadcrumb?: { label: string; href: string };
-  eyebrow?: string;
   h1: string;
   lead: string;
   whatsappText: string;
@@ -21,6 +20,8 @@ export interface AdvisoryPageProps {
   extraSectionTitle?: string;
   extraSectionSubtitle?: string;
   extraBlocks?: { heading: string; items: string[] }[];
+  summaryCardTitle?: string;
+  summaryCardItems?: string[];
   processTitle: string;
   processSteps: { title: string; desc: string }[];
   faqs: { q: string; a: string }[];
@@ -36,6 +37,7 @@ const LABELS = {
     faqTitle: "Sık sorulan sorular",
     faqSub: "Evrak listesi, süreler ve başvuru işleyişi hakkında net yanıtlar.",
     updatedLabel: "Güncelleme: 2026 Mevzuatına Uygundur",
+    summaryDefaultTitle: "2026 Hızlı Özet",
     ctaTitle: "Başvuru dosyanız için ön değerlendirme alın",
     ctaSub: "Tüm danışmanlık hizmetleri yazılı sözleşme ve fatura kapsamında sunulur.",
     ctaWa: "WhatsApp'tan Yazın",
@@ -47,6 +49,7 @@ const LABELS = {
     faqTitle: "Frequently Asked Questions",
     faqSub: "Clear answers on document lists, timelines, and application stages.",
     updatedLabel: "Updated for 2026 Regulations",
+    summaryDefaultTitle: "2026 Quick Summary",
     ctaTitle: "Request an initial assessment for your application file",
     ctaSub: "All advisory services are delivered under formal written contracts and invoicing.",
     ctaWa: "Message on WhatsApp",
@@ -58,6 +61,7 @@ const LABELS = {
     faqTitle: "Частые вопросы",
     faqSub: "Понятные ответы по документам, срокам и этапам подачи.",
     updatedLabel: "Актуально на 2026 год",
+    summaryDefaultTitle: "Кратко на 2026 год",
     ctaTitle: "Получите предварительную оценку вашего пакета документов",
     ctaSub: "Все консультационные услуги оказываются по письменному договору с официальным счётом.",
     ctaWa: "Написать в WhatsApp",
@@ -80,6 +84,8 @@ export default function AdvisoryLandingPage({
   extraSectionTitle,
   extraSectionSubtitle,
   extraBlocks,
+  summaryCardTitle,
+  summaryCardItems,
   processTitle,
   processSteps,
   faqs,
@@ -90,8 +96,16 @@ export default function AdvisoryLandingPage({
   const waHref = `https://wa.me/905070871789?text=${encodeURIComponent(whatsappText)}`;
   const l = LABELS[lang];
 
+  const derivedSummary =
+    summaryCardItems && summaryCardItems.length > 0
+      ? summaryCardItems
+      : (extraBlocks || [])
+          .slice(0, 4)
+          .map((b) => `${b.heading}: ${b.items[0] || ""}`)
+          .filter(Boolean);
+
   return (
-    <div lang={lang} className="min-h-screen bg-[#F7F3EE] text-[#1A1315]">
+    <div className="min-h-screen bg-[#F7F3EE] text-[#1A1315]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -99,10 +113,10 @@ export default function AdvisoryLandingPage({
       <Navbar pageLang={lang} />
 
       <main>
-        {/* 1. HERO: DEEP WINE BURGUNDY */}
-        <section className="hero-mesh pt-24 pb-16 sm:pt-36 sm:pb-24 text-white border-b border-white/10">
+        {/* 1. HERO: DEEP WINE BURGUNDY (BALANCED 2-COLUMN DESKTOP) */}
+        <section className="hero-mesh pt-24 pb-14 sm:pt-36 sm:pb-22 text-white border-b border-white/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-5 sm:space-y-6">
-            <nav aria-label="Breadcrumb" className="text-xs text-white/65 flex flex-wrap items-center gap-2">
+            <nav aria-label="Breadcrumb" className="text-xs text-white/75 flex flex-wrap items-center gap-2">
               <Link href="/" className="hover:text-white transition-colors">
                 {l.home}
               </Link>
@@ -118,28 +132,49 @@ export default function AdvisoryLandingPage({
               <span className="text-white">{breadcrumbLabel}</span>
             </nav>
 
-            <div className="max-w-3xl space-y-5">
-              <h1 className="text-3xl sm:text-5xl font-semibold text-white leading-[1.08] tracking-[-0.03em]">
-                {h1}
-              </h1>
-              <p className="text-base sm:text-lg text-white/80 leading-relaxed">{lead}</p>
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-sheen w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold text-sm transition-colors"
-                >
-                  {l.waHero}
-                </a>
-                <a
-                  href="tel:+905070871789"
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
-                >
-                  +90 507 087 17 89
-                </a>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <h1 className="text-3xl sm:text-5xl font-semibold text-white leading-[1.08] tracking-[-0.03em]">
+                  {h1}
+                </h1>
+                <p className="text-base sm:text-lg text-white/85 leading-relaxed">{lead}</p>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-sheen w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-white hover:bg-[#F7F3EE] text-[#2B0409] font-semibold text-sm transition-colors"
+                  >
+                    {l.waHero}
+                  </a>
+                  <a
+                    href="tel:+905070871789"
+                    className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white/35 font-medium text-sm transition-colors"
+                  >
+                    +90 507 087 17 89
+                  </a>
+                </div>
+                <p className="text-xs text-white/75 pt-1">{l.updatedLabel}</p>
               </div>
-              <p className="text-xs text-white/55 pt-1">{l.updatedLabel}</p>
+
+              {derivedSummary.length > 0 && (
+                <aside
+                  aria-label={summaryCardTitle || l.summaryDefaultTitle}
+                  className="lg:col-span-5 rounded-md bg-[#1E0206]/70 border border-white/15 p-5 sm:p-6 space-y-4 backdrop-blur-xs shadow-xl shadow-black/25"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E8C9CE]">
+                    {summaryCardTitle || l.summaryDefaultTitle}
+                  </p>
+                  <ul className="space-y-3 text-sm text-white/90">
+                    {derivedSummary.map((line) => (
+                      <li key={line} className="flex items-start gap-2.5 leading-snug">
+                        <CheckCircle2 size={16} className="text-[#E8C9CE] shrink-0 mt-0.5" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
             </div>
           </div>
         </section>
@@ -152,14 +187,14 @@ export default function AdvisoryLandingPage({
                 <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.03em]">
                   {scopeTitle}
                 </h2>
-                <p className="text-base text-neutral-600 leading-relaxed">{scopeSubtitle}</p>
+                <p className="text-base text-neutral-700 leading-relaxed">{scopeSubtitle}</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
                 {scopeItems.map((item) => (
                   <div key={item.title} className="bg-white border border-[#5B0810]/12 rounded-md p-5 sm:p-6 space-y-2.5">
                     <h3 className="text-base font-semibold text-[#1A1315]">{item.title}</h3>
-                    <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
+                    <p className="text-sm text-neutral-700 leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -173,7 +208,7 @@ export default function AdvisoryLandingPage({
                       {extraSectionTitle}
                     </h2>
                     {extraSectionSubtitle && (
-                      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                      <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
                         {extraSectionSubtitle}
                       </p>
                     )}
@@ -227,7 +262,7 @@ export default function AdvisoryLandingPage({
                 <div key={step.title} className="bg-white border border-[#5B0810]/12 rounded-md p-5 sm:p-6 space-y-2.5">
                   <span className="block text-xl font-medium text-[#5B0810]">0{idx + 1}</span>
                   <h3 className="text-base font-semibold text-[#1A1315]">{step.title}</h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed">{step.desc}</p>
+                  <p className="text-sm text-neutral-700 leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
@@ -242,7 +277,7 @@ export default function AdvisoryLandingPage({
                 <h2 className="text-3xl font-semibold text-white tracking-[-0.03em]">
                   {l.faqTitle}
                 </h2>
-                <p className="text-sm text-white/75">{l.faqSub}</p>
+                <p className="text-sm text-white/80">{l.faqSub}</p>
               </div>
               <div className="lg:col-span-8 bg-[#F7F3EE] text-[#1A1315] rounded-md divide-y divide-[#5B0810]/12">
                 {faqs.map((f, idx) => (
@@ -264,7 +299,7 @@ export default function AdvisoryLandingPage({
               </div>
             </div>
 
-            <p className="pt-6 border-t border-white/10 text-xs text-white/55 leading-relaxed max-w-4xl">
+            <p className="pt-6 border-t border-white/15 text-xs text-white/75 leading-relaxed max-w-4xl">
               {legalNote}
             </p>
 
@@ -275,7 +310,7 @@ export default function AdvisoryLandingPage({
                   <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-[-0.03em]">
                     {l.ctaTitle}
                   </h2>
-                  <p className="text-sm sm:text-base text-white/75">{l.ctaSub}</p>
+                  <p className="text-sm sm:text-base text-white/80">{l.ctaSub}</p>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <a

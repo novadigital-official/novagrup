@@ -5,46 +5,35 @@ export type ServiceCategory = "all" | "operations" | "advisory";
 export const content = {
   tr: {
     nav: {
-      home: "Ana Sayfa",
-      departments: "Hizmetler",
-      workflow: "Süreç",
-      whyUs: "Neden NOVA",
-      contact: "İletişim",
       phone: "+90 507 087 17 89",
-      ctaButton: "Teklif Alın",
-      mobileCta: "Teklif Alın",
     },
     hero: {
-      eyebrow: "NOVA GLOBAL",
       headline: "Antalya’da Saha Operasyonları ve Resmi İzin Danışmanlığı",
       subheadline:
-        "NOVA Global iki ayrı uzmanlık biriminde hizmet verir: otel ve sanayi tesisleri için kendi ekibimizle yürüttüğümüz sözleşmeli saha operasyonları ile bireyler ve işletmeler için ikamet, çalışma izni ve öğrenci vizesi dosya danışmanlığı.",
+        "NOVA Global iki ayrı uzmanlık biriminde hizmet verir: otel ve sanayi tesisleri için kendi ekibimizle yürüttüğümüz sözleşmeli saha operasyonları ile bireyler ve işletmeler için ikamet, çalışma izni ve Türkiye özel üniversite öğrenci vizesi dosya danışmanlığı.",
       badge1: "Otel ve Fabrika Operasyonları",
       badge2: "Antalya İkamet İzni (e-İkamet)",
       badge3: "İşveren Çalışma İzni (6735)",
-      badge4: "Yurt Dışı Öğrenci Vizesi",
+      badge4: "Türkiye Öğrenci Vizesi",
       primaryCta: "Ücretsiz Ön Görüşme Alın",
-      secondaryCta: "Hizmetleri İnceleyin",
     },
     overview: {
-      eyebrow: "İki Uzmanlık Birimi",
       title: "İki ayrı uzmanlık birimi, tek kurumsal muhatap.",
       subtitle:
-        "Antalya merkezli ekibimizle bir yanda işletmelerin sahadaki operasyon yükünü üstleniyor, diğer yanda ikamet, çalışma izni ve öğrenci vizesi başvuru dosyalarını mevzuata uygun hazırlıyoruz.",
+        "Antalya merkezli ekibimizle bir yanda işletmelerin sahadaki operasyon yükünü üstleniyor, diğer yanda ikamet, çalışma izni ve Türkiye’deki özel üniversiteler için öğrenci vizesi dosyalarını mevzuata uygun hazırlıyoruz.",
       track1Title: "Saha ve Etkinlik Operasyonları",
       track1Desc:
         "5 yıldızlı otellerde restoran, banket, kat hizmetleri ve sahne şovları; Antalya OSB ve üretim tesislerinde paketleme ile depo saha operasyonları.",
       track1Cta: "Operasyon hizmetlerini gör",
       track2Title: "İzin ve Vize Dosya Danışmanlığı",
       track2Desc:
-        "Antalya kısa dönem, öğrenci ve aile ikamet izni (e-İkamet), 6735 işveren çalışma izni ve yurt dışı üniversite veya dil okulu öğrenci vizesi dosya hazırlığı.",
+        "Antalya kısa dönem, öğrenci ve aile ikamet izni (e-İkamet), 6735 işveren çalışma izni ve Türkiye’deki özel üniversiteler için öğrenci vizesi dosya hazırlığı.",
       track2Link1: "İkamet İzni",
       track2Link2: "Öğrenci Vizesi",
       photoCaptionLeft: "Kurumsal Organizasyon ve Saha Koordinasyonu",
       photoCaptionRight: "Antalya",
     },
     services: {
-      badge: "Hizmetlerimiz",
       title: "Hangi birimimizden destek arıyorsunuz?",
       subtitle:
         "İhtiyacınıza göre saha operasyonlarımızı veya izin ve vize rehberlerimizi inceleyebilir, aynı iş günü içinde ön değerlendirme alabilirsiniz.",
@@ -93,14 +82,13 @@ export const content = {
         {
           key: "student_visa",
           category: "advisory" as ServiceCategory,
-          title: "Yurt Dışı Öğrenci Vizesi",
+          title: "Türkiye Öğrenci Vizesi ve Özel Üniversite",
           description:
-            "Yurt dışı üniversite ve dil okulu başvuruları için kabul mektubu sonrası konsolosluk dosyası, finansal kanıt, niyet mektubu ve randevu hazırlığı.",
+            "Türkiye’deki özel (vakıf) üniversitelerde ön lisans, lisans, yüksek lisans ve TÖMER eğitimi için kabul mektubu, öğrenci vizesi ve öğrenci e-İkamet dosya hazırlığı.",
         },
       ],
     },
     workflow: {
-      badge: "İşleyiş",
       title: "Süreç nasıl ilerliyor?",
       subtitle:
         "İlk görüşmeden teslimata kadar kapsam, evrak listesi ve hizmet bedeli işe başlamadan önce yazılı olarak netleşir.",
@@ -132,7 +120,6 @@ export const content = {
       ],
     },
     whyUs: {
-      badge: "Kurumsal Güvence",
       title: "Antalya merkez ofisimizden sahaya ve başvuru süreçlerine tek elden takip",
       subtitle:
         "Kayıtlı tüzel kişilik, şeffaf sözleşme, yerel saha deneyimi ve güncel mevzuata uygun düzenli işleyiş.",
@@ -155,12 +142,11 @@ export const content = {
         {
           title: "Güncel Mevzuat Takibi",
           description:
-            "Antalya kapalı mahalle listesi, 6735 çalışma izni eşikleri ve konsolosluk evrak standartları doğrultusunda düzenli dosya hazırlığı.",
+            "Antalya kapalı mahalle listesi, 6735 çalışma izni eşikleri ve öğrenci vizesi / e-İkamet evrak standartları doğrultusunda düzenli dosya hazırlığı.",
         },
       ],
     },
     faq: {
-      badge: "Sık Sorulanlar",
       title: "Karar vermeden önce sık sorulanlar",
       sideNote: "Dosyanız veya tesisiniz için net bilgi almak isterseniz aynı iş günü içinde doğrudan arayabilirsiniz.",
       items: [
@@ -173,8 +159,8 @@ export const content = {
           a: "6735 sayılı kanun kapsamında genel kural olarak her yabancı çalışan için işyerinde en az 5 Türk vatandaşının istihdam edilmesi gerekir. Ayrıca şirketin en az 500.000 TL ödenmiş sermayeye (veya faal şirketlerde 8.000.000 TL net satış ya da 150.000 USD ihracata) sahip olması aranır. Dosya öncesi şirket uygunluk kontrolü yapıp e-İzin başvuru evraklarını eksiksiz hazırlıyoruz.",
         },
         {
-          q: "Yurt dışı öğrenci vizesi dosyası nasıl hazırlanır?",
-          a: "Üniversite veya dil okulundan resmi kabul mektubu (Letter of Acceptance) alındıktan sonra hedef ülkenin güncel konsolosluk standartlarına göre bloke hesap/sponsor finansal kanıtları, niyet mektubu (SOP), apostilli tercümeler, sağlık sigortası ve randevu dosyası tek tek kontrol edilerek hazırlanır.",
+          q: "Türkiye’deki özel üniversiteler için öğrenci vizesi dosyası nasıl hazırlanır?",
+          a: "Türkiye’deki özel (vakıf) üniversiteden şartlı veya kesin kabul mektubu (Acceptance Letter) ve ön ödeme dekontu alındıktan sonra ilgili ülkedeki T.C. dış temsilciliği öğrenci vizesi evrakları ile Türkiye’ye giriş sonrası öğrenci ikamet izni (e-İkamet), sağlık sigortası ve yurt/adres belgeleri tek tek kontrol edilerek hazırlanır.",
         },
         {
           q: "Otel ve fabrika operasyon hizmetleriniz nasıl yürütülür?",
@@ -186,76 +172,46 @@ export const content = {
         },
         {
           q: "Ön değerlendirme ve teklif ne kadar sürede iletilir?",
-          a: "Form, telefon (0507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor, kapsam netleştikten sonra yazılı teklifimizi paylaşıyoruz.",
+          a: "Form, telefon (+90 507 087 17 89) veya WhatsApp üzerinden ulaştığınızda aynı iş günü içinde dönüş yapıyor, kapsam netleştikten sonra yazılı teklifimizi paylaşıyoruz.",
         },
       ],
     },
     whatsapp: {
       prefilledText:
-        "Merhaba, NOVA Global ikamet izni, çalışma izni, öğrenci vizesi danışmanlığı veya otel/fabrika operasyon hizmetleri hakkında bilgi almak istiyorum.",
-    },
-    footer: {
-      col1Title: "İzin ve Vize Rehberleri",
-      col1Link1: "Otel Restoran, Banket ve Kat Hizmetleri",
-      col1Link2: "Fabrika, Paketleme ve Depo Operasyonu",
-      col1Link3: "Antalya İkamet İzni Danışmanlığı",
-      col1Link4: "Öğrenci Vizesi Danışmanlığı",
-      col1Link5: "Çalışma İzni Dosya Danışmanlığı",
-      col2Title: "Kurumsal",
-      col2Link1: "Neden NOVA Global?",
-      col2Link2: "Çalışma Süreci",
-      col2Link3: "Sık Sorulan Sorular",
-      col2Link4: "Teklif ve İletişim",
-      col3Title: "İletişim",
-      col3Link1: "Teklif Alın",
-      col3Link2: "WhatsApp",
-      col3Link3: "0507 087 17 89",
-      col3Link4: "E-Posta",
-      col3Link5: "Instagram",
+        "Merhaba, NOVA Global ikamet izni, çalışma izni, Türkiye özel üniversite öğrenci vizesi danışmanlığı veya otel/fabrika operasyon hizmetleri hakkında bilgi almak istiyorum.",
     },
   },
   en: {
     nav: {
-      home: "Home",
-      departments: "Services",
-      workflow: "Process",
-      whyUs: "Why NOVA",
-      contact: "Contact",
       phone: "+90 507 087 17 89",
-      ctaButton: "Request Proposal",
-      mobileCta: "Request Proposal",
     },
     hero: {
-      eyebrow: "NOVA GLOBAL",
       headline: "Field Operations and Permit Advisory in Antalya",
       subheadline:
-        "NOVA Global operates through two dedicated divisions: contracted field operations for hotels and industrial plants with our own teams, and file preparation advisory for Antalya residence permits, work permits, and student visas.",
+        "NOVA Global operates through two dedicated divisions: contracted field operations for hotels and industrial plants with our own teams, and file preparation advisory for Antalya residence permits, work permits, and Turkish private university student visas.",
       badge1: "Hotel & Factory Operations",
       badge2: "Antalya Residence Permit",
       badge3: "Work Permits (Law 6735)",
-      badge4: "Abroad Student Visa",
+      badge4: "Turkey Student Visa",
       primaryCta: "Request Free Consultation",
-      secondaryCta: "Explore Services",
     },
     overview: {
-      eyebrow: "Two Dedicated Divisions",
       title: "Two specialized divisions, one accountable corporate partner.",
       subtitle:
-        "From our Antalya headquarters, we manage on-site hospitality and industrial operations while guiding residents, students, and employers through compliant permit files.",
+        "From our Antalya headquarters, we manage on-site hospitality and industrial operations while guiding residents, employers, and international students enrolling at private universities in Turkey.",
       track1Title: "Field & Event Operations",
       track1Desc:
         "Hotel dining, banquet, housekeeping, and evening stage shows alongside Antalya OIZ packaging and warehouse operations.",
       track1Cta: "View operational services",
       track2Title: "Permit & Visa File Advisory",
       track2Desc:
-        "Antalya e-Ikamet residence permits and renewals, Law 6735 employer work permits, and abroad university or language school student visas.",
+        "Antalya e-Ikamet residence permits and renewals, Law 6735 employer work permits, and Turkish private university student visas.",
       track2Link1: "Residence Permit",
       track2Link2: "Student Visa",
       photoCaptionLeft: "Corporate Events & Field Coordination",
       photoCaptionRight: "Antalya",
     },
     services: {
-      badge: "Our Services",
       title: "Which division can assist you?",
       subtitle:
         "Explore our operational services or dedicated permit and visa guides and receive a written assessment within the same business day.",
@@ -304,14 +260,13 @@ export const content = {
         {
           key: "student_visa",
           category: "advisory" as ServiceCategory,
-          title: "Abroad Student Visa Advisory",
+          title: "Turkey Student Visa & Private Universities",
           description:
-            "Post-acceptance consular file assembly, financial proof/blocked account checks, statement of purpose, and appointment prep.",
+            "Admission dossier prep for private (foundation) universities in Turkey, consulate student visa checklists, and post-arrival e-Ikamet filing.",
         },
       ],
     },
     workflow: {
-      badge: "Process",
       title: "How we move from inquiry to delivery",
       subtitle:
         "Scope, document checklists, and transparent pricing are confirmed in writing before any work starts.",
@@ -343,7 +298,6 @@ export const content = {
       ],
     },
     whyUs: {
-      badge: "Corporate Assurance",
       title: "Single-point coordination from our Antalya office",
       subtitle:
         "Registered corporate entity, formal service contracts, regional reach, and up-to-date regulatory tracking.",
@@ -366,12 +320,11 @@ export const content = {
         {
           title: "Up-to-Date Compliance",
           description:
-            "Current tracking of Antalya closed neighborhoods, Law 6735 thresholds, and consular file standards.",
+            "Current tracking of Antalya closed neighborhoods, Law 6735 thresholds, and Turkish student visa / e-Ikamet standards.",
         },
       ],
     },
     faq: {
-      badge: "FAQ",
       title: "Frequently asked questions",
       sideNote: "Need clear details for your file or venue? Call us directly for a same-day response.",
       items: [
@@ -384,8 +337,8 @@ export const content = {
           a: "Employers generally need at least 5 Turkish employees per foreign worker and 500,000 TL paid-in capital (or 8M TL net sales / 150K USD exports for active companies). We verify eligibility and prepare complete e-Permit files.",
         },
         {
-          q: "How is an abroad student visa file prepared?",
-          a: "Once you receive your university or language school acceptance letter, we verify financial proofs or blocked accounts, statement of purpose, apostilled translations, insurance, and consular appointment documents.",
+          q: "How is a Turkey student visa file prepared for private universities?",
+          a: "After receiving an official Acceptance Letter and tuition deposit receipt from a private (foundation) university in Turkey, we check Turkish consulate student visa papers and post-arrival student e-Ikamet, health insurance, and dormitory/address documents.",
         },
         {
           q: "How are hotel and factory operations delivered?",
@@ -397,32 +350,13 @@ export const content = {
         },
         {
           q: "How quickly do you respond to inquiries?",
-          a: "We reply within the same business day via form, phone (0507 087 17 89), or WhatsApp and share a written proposal once scope is clear.",
+          a: "We reply within the same business day via form, phone (+90 507 087 17 89), or WhatsApp and share a written proposal once scope is clear.",
         },
       ],
     },
     whatsapp: {
       prefilledText:
-        "Hello, I would like information about NOVA Global Antalya residence permit, work permit, student visa advisory, or hotel/factory operations.",
-    },
-    footer: {
-      col1Title: "Permit & Visa Guides",
-      col1Link1: "Hotel Dining, Banquet & Housekeeping",
-      col1Link2: "Factory & Warehouse Operations",
-      col1Link3: "Antalya Residence Permit Advisory",
-      col1Link4: "Student Visa Advisory",
-      col1Link5: "Work Permit File Advisory",
-      col2Title: "Company",
-      col2Link1: "Why NOVA Global?",
-      col2Link2: "Workflow",
-      col2Link3: "FAQ",
-      col2Link4: "Contact & Proposals",
-      col3Title: "Contact",
-      col3Link1: "Request Proposal",
-      col3Link2: "WhatsApp",
-      col3Link3: "0507 087 17 89",
-      col3Link4: "Email",
-      col3Link5: "Instagram",
+        "Hello, I would like information about NOVA Global Antalya residence permit, work permit, Turkey student visa (private universities), or hotel/factory operations.",
     },
   },
 };

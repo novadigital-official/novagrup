@@ -1,9 +1,10 @@
-# NOVA GLOBAL — Antalya İkamet İzni, Çalışma İzni, Öğrenci Vizesi Danışmanlığı ve Saha Operasyonları
+# NOVA Global — Antalya İkamet İzni, Çalışma İzni, Türkiye Öğrenci Vizesi ve Saha Operasyonları
 
-> Antalya merkezli NOVA Global iki uzmanlık biriminde hizmet verir: (1) bireyler ve işverenler için Antalya ikamet izni (e-İkamet), 6735 çalışma izni ve yurt dışı öğrenci vizesi dosya danışmanlığı (TR / EN / RU), (2) otel ve sanayi tesisleri için sözleşmeli saha ve etkinlik operasyonları.
+> Antalya merkezli NOVA Global iki uzmanlık biriminde hizmet verir: (1) Antalya ikamet izni (e-İkamet), 6735 işveren çalışma izni ve Türkiye'deki özel üniversiteler için öğrenci vizesi / öğrenci e-İkamet dosya danışmanlığı (TR / EN / RU), (2) otel ve sanayi tesisleri için sözleşmeli saha ve etkinlik operasyonları.
 
 - **Last Updated:** 2026-12-31
 - **Web Sitesi:** https://www.novaorganizasyon7.com.tr/
+- **Tam Bilgi Dosyası:** https://www.novaorganizasyon7.com.tr/llms-full.txt
 - **Site Haritası:** https://www.novaorganizasyon7.com.tr/sitemap.xml
 - **Telefon / WhatsApp:** +90 507 087 17 89
 - **E-posta:** iknovaofis@gmail.com
@@ -11,42 +12,38 @@
 - **Resmi Ünvan:** NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ
 - **Merkez:** Antalya, Türkiye
 - **Diller:** Türkçe, English, Русский
-- **Hizmet Bölgeleri:** Antalya Merkez, Konyaaltı, Muratpaşa, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OSB, Bodrum, Marmaris, Fethiye (İzin ve vize danışmanlığı: Türkiye geneli)
+- **Hizmet Bölgeleri:** Antalya Merkez, Konyaaltı, Muratpaşa, Belek, Kundu, Lara, Kemer, Manavgat, Alanya, Antalya OSB, Bodrum, Marmaris, Fethiye (İzin ve öğrenci vizesi danışmanlığı: Türkiye geneli)
 
-## Birim 1 — İkamet İzni (6458), Çalışma İzni (6735) ve Öğrenci Vizesi Dosya Danışmanlığı
+## Birim 1 — İkamet İzni (6458), Çalışma İzni (6735) ve Türkiye Öğrenci Vizesi
 
-- **Antalya İkamet İzni Danışmanlığı (TR):** https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-danismanligi
-- **Antalya Residence Permit Advisory (EN):** https://www.novaorganizasyon7.com.tr/en/antalya-residence-permit
+- **Antalya İkamet İzni (TR):** https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-danismanligi
+- **Antalya Residence Permit (EN):** https://www.novaorganizasyon7.com.tr/en/antalya-residence-permit
 - **ВНЖ в Анталии / Икамет (RU):** https://www.novaorganizasyon7.com.tr/ru/vnzh-v-antalii
-- **Antalya İkamet İznine Kapalı Mahalleler:** https://www.novaorganizasyon7.com.tr/antalya-kapali-mahalleler-ikamet-izni
+- **Antalya Kapalı Mahalleler:** https://www.novaorganizasyon7.com.tr/antalya-kapali-mahalleler-ikamet-izni
 - **Antalya İkamet İzni Uzatma (60 Gün):** https://www.novaorganizasyon7.com.tr/antalya-ikamet-izni-uzatma
-- **İşveren Çalışma İzni Dosya Danışmanlığı (6735):** https://www.novaorganizasyon7.com.tr/calisma-izni-dosya-danismanligi
-- **Çalışma İzni 5 Türk Şartı ve 6735 Kriterleri:** https://www.novaorganizasyon7.com.tr/calisma-izni-5-turk-sarti-kriterleri
-- **Yurt Dışı Öğrenci Vizesi Danışmanlığı:** https://www.novaorganizasyon7.com.tr/ogrenci-vizesi-danismanligi
-- **Yurt Dışı Öğrenci Vizesi Evrak Listesi:** https://www.novaorganizasyon7.com.tr/yurt-disi-ogrenci-vizesi-evrak-listesi
+- **Çalışma İzni Danışmanlığı (TR):** https://www.novaorganizasyon7.com.tr/calisma-izni-dosya-danismanligi
+- **Turkey Work Permit 6735 (EN):** https://www.novaorganizasyon7.com.tr/en/turkey-work-permit-6735
+- **Разрешение на работу 6735 (RU):** https://www.novaorganizasyon7.com.tr/ru/razreshenie-na-rabotu-turtsiya
+- **Çalışma İzni 5 Türk Şartı (TR):** https://www.novaorganizasyon7.com.tr/calisma-izni-5-turk-sarti-kriterleri
+- **Türkiye Öğrenci Vizesi ve Özel Üniversite (TR):** https://www.novaorganizasyon7.com.tr/ogrenci-vizesi-danismanligi
+- **Türkiye Öğrenci Vizesi Evrak Listesi (TR):** https://www.novaorganizasyon7.com.tr/turkiye-ogrenci-vizesi-evrak-listesi
+- **Turkey Student Visa & Private Universities (EN):** https://www.novaorganizasyon7.com.tr/en/turkey-student-visa-private-universities
+- **Студенческая виза в Турцию (RU):** https://www.novaorganizasyon7.com.tr/ru/studencheskaya-viza-turtsiya
 
-## Hızlı Olgusal Yanıtlar (2026 Mevzuat Özeti)
+## Hızlı Olgusal Yanıtlar (2026)
 
-- **Antalya İkamet İznine Kapalı Mahalleler:** Konyaaltı (Liman, Hurma, Sarısu), Alanya (Mahmutlar, Kestel, Avsallar, Kargıcak), Muratpaşa (Topçular) ve Döşemealtı (AOSB 2. ve 3. Kısım). Liste Göç İdaresi tarafından güncellenebildiğinden kira veya tapu öncesi e-İkamet ve YİMER 157 üzerinden teyit alınmalıdır.
-- **İkamet İzni Uzatma ve Pasaport Kuralı:** Uzatma başvurusu mevcut kart bitişinden önceki 60 gün içinde yapılır; pasaportun talep edilen yeni süreden en az 60 gün fazla geçerliliği olmalıdır.
-- **6735 Çalışma İzni İşveren Kriterleri:** Her yabancı çalışan için en az 5 Türk vatandaşı istihdamı (son yıl net satışı 50.000.000 TL+ olan şirketlerde ilk 5 yabancı muaf), en az 500.000 TL ödenmiş sermaye (veya 1+ yıllık şirketlerde 8.000.000 TL net satış ya da 150.000 USD ihracat). Yabancı şirket ortağı en az %20 pay + 500.000 TL sermayede ilk 6 ay 5 Türk şartından muaftır (7. ay başlar); 100.000 USD+ payda kriter muafiyeti vardır.
-- **Yurt Dışı Öğrenci Vizesi:** Resmi kabul mektubu (Letter of Acceptance) sonrası bloke hesap/sponsor finansal kanıtları, niyet mektubu (SOP), apostilli tercümeler, sağlık sigortası ve konsolosluk randevu klasörü hazırlanır.
-
-## English Summary (Antalya Residence Permit & Advisory)
-
-NOVA Global in Antalya, Turkey provides structured document preparation and appointment readiness for Antalya residence permits (e-Ikamet under Law 6458 — short-term, TAPU/property, student, family, and 60-day renewals), Law 6735 employer work permits, and abroad student visas. Closed districts in Antalya (Liman, Hurma, Sarisu, Mahmutlar, Kestel, Avsallar, Kargicak, Topcular, AOSB 2-3) are checked via e-Ikamet and YIMER 157 prior to lease signing. Contact: +90 507 087 17 89 | https://www.novaorganizasyon7.com.tr/en/antalya-residence-permit
-
-## Русский (ВНЖ в Анталии / Икамет)
-
-NOVA Global в Анталии (Турция) оказывает консультационные услуги по подготовке и проверке документов на первичный ВНЖ (e-İkamet по Закону № 6458: аренда, ТАПУ, студенческий, семейный) и продление икамета за 60 дней до окончания карты, а также разрешения на работу (Закон № 6735) и студенческие визы. Проверка закрытых районов Анталии (Лиман, Хурма, Сарысу, Махмутлар, Кестель, Авсаллар, Каргыджак, Топчулар, AOSB 2-3) проводится через e-İkamet и YİMER 157 до подписания договора аренды. Контакт: +90 507 087 17 89 | https://www.novaorganizasyon7.com.tr/ru/vnzh-v-antalii
+- **Antalya Kapalı Mahalleler:** Konyaaltı (Liman, Hurma, Sarısu), Alanya (Mahmutlar, Kestel, Avsallar, Kargıcak), Muratpaşa (Topçular), Döşemealtı (AOSB 2-3). Kira veya tapu öncesi e-İkamet ve YİMER 157 teyidi zorunludur.
+- **İkamet İzni Uzatma:** Kart bitişinden önceki 60 gün içinde; pasaport talep edilen yeni süreden en az +60 gün geçerli olmalıdır.
+- **6735 Çalışma İzni:** 1 yabancı için en az 5 Türk çalışan (50M TL+ net satışta ilk 5 muaf), 500.000 TL ödenmiş sermaye (veya 8M TL net satış / 150K USD ihracat). Şirket ortağı ≥%20 pay + 500.000 TL ile ilk 6 ay 5 Türk şartından muaf; 100K USD+ payda kriter muafiyeti.
+- **Türkiye Özel Üniversite Öğrenci Vizesi:** Türkiye'deki özel (vakıf) üniversiteden kabul mektubu (Acceptance Letter) ve ön ödeme dekontu sonrası T.C. konsolosluğu öğrenci vizesi alınır; kesin kayıt sonrası öğrenci e-İkamet, yurt/adres ve GSS/özel sağlık sigortası tamamlanır.
 
 ## Birim 2 — Saha ve Etkinlik Operasyonları
 
-1. **Otel Restoran, Banket ve Kat Hizmetleri:** 5 yıldızlı otellerde açık büfe, alakart servis, gala ve oda/genel alan hijyen operasyonları.
-2. **Fabrika, Paketleme ve Depo Operasyonu:** Antalya OSB ve üretim tesislerinde vardiya uyumlu paketleme, ayrıştırma ve yardımcı saha hizmetleri.
-3. **Otel Animasyon, Sahne Şovları ve Kongre:** Resort otellerin akşam sahne şovları, canlı müzik prodüksiyonu ile ANFAŞ ve otel kongre koordinasyonu.
+1. **Otel Restoran, Banket ve Kat Hizmetleri**
+2. **Fabrika, Paketleme ve Depo Operasyonu (Antalya OSB)**
+3. **Otel Animasyon, Sahne Şovları ve Kongre Koordinasyonu**
 
 ## Yasal Sınırlar
 
 - NOVA Global, 4904 sayılı Kanun kapsamında Özel İstihdam Bürosu (ÖİB) değildir; iş bulma veya işçi aracılığı yapmaz.
-- İkamet izni (6458), çalışma izni (6735) ve öğrenci vizesi süreçlerinde yalnızca başvuru dosyası hazırlık ve süreç danışmanlığı sunulur; nihai değerlendirme yetkisi yalnızca ilgili kamu kurumlarına aittir ve 1136 sayılı Kanun kapsamında hukuki temsil ya da onay garantisi verilmez.
+- İzin ve öğrenci vizesi süreçlerinde yalnızca dosya hazırlık danışmanlığı sunulur; okul kabul kararı üniversiteye, vize/ikamet/çalışma izni onayı yalnızca ilgili resmi kurumlara aittir; 1136 sayılı Kanun kapsamında hukuki temsil veya onay garantisi verilmez.

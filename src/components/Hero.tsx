@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { scrollToSection } from "@/lib/scroll";
 import { siteConfig } from "@/config/site";
@@ -18,46 +18,40 @@ export default function Hero() {
 
   const residenceHref =
     language === "en" ? "/en/antalya-residence-permit" : "/antalya-ikamet-izni-danismanligi";
+  const workPermitHref =
+    language === "en" ? "/en/turkey-work-permit-6735" : "/calisma-izni-dosya-danismanligi";
+  const studentVisaHref =
+    language === "en"
+      ? "/en/turkey-student-visa-private-universities"
+      : "/ogrenci-vizesi-danismanligi";
 
   return (
     <section
       id="hero"
       className="relative md:min-h-[82vh] flex flex-col justify-between bg-[#240307] text-white overflow-hidden border-b border-white/10"
     >
-      {/* Desktop Full-Bleed Documentary Photography */}
-      <div className="hidden md:block">
+      {/* Single Priority Image (avoids double preload across mobile & desktop) */}
+      <div className="relative mx-5 mt-20 h-[185px] rounded-md overflow-hidden ring-1 ring-white/15 bg-black/30 md:mx-0 md:mt-0 md:h-auto md:rounded-none md:ring-0 md:absolute md:inset-0">
         <Image
           src="/images/nova-hero-service.jpg"
           alt="Antalya 5 yıldızlı otel restoranında servis hazırlığı yapan saha ekibi"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[68%_center] lg:object-right animate-hero-drift"
+          className="object-cover object-center md:object-[68%_center] lg:object-right md:animate-hero-drift"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1F0206]/95 via-[#2B0409]/80 to-[#1F0206]/15"
+          className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#1F0206]/95 via-[#2B0409]/80 to-[#1F0206]/15"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1F0206]/85 via-transparent to-black/30"
+          className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#1F0206]/85 via-transparent to-black/30"
         />
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-6 pt-20 pb-8 md:pt-38 md:pb-20">
-        {/* Compact Mobile Frame So Primary CTAs Stay Above The Fold */}
-        <div className="md:hidden relative h-[185px] w-full rounded-md overflow-hidden mb-5 ring-1 ring-white/15 bg-black/30 animate-hero-in">
-          <Image
-            src="/images/nova-hero-service.jpg"
-            alt="Antalya 5 yıldızlı otel restoranında servis hazırlığı yapan saha ekibi"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-6 pt-5 pb-8 md:pt-38 md:pb-20">
         <div className="max-w-xl space-y-4 sm:space-y-6">
           <h1 className="text-[28px] sm:text-5xl lg:text-[52px] font-semibold text-white leading-[1.1] tracking-[-0.03em] animate-hero-in">
             {t.hero.headline}
@@ -95,35 +89,35 @@ export default function Hero() {
 
       {/* Direct Routing Bar: Operations + All 3 Permit/Visa Hubs */}
       <div className="relative z-10 border-t border-white/15 bg-[#1E0206]/85 backdrop-blur-xs">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 text-xs sm:text-[13px] text-white/85">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 py-4 pr-20 sm:pr-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 text-xs sm:text-[13px] text-white/90">
           <a
             href="#hizmetler"
             onClick={jumpToOperations}
             className="group flex items-center justify-between lg:justify-start gap-2.5 hover:text-white transition-colors"
           >
             <span>{t.hero.badge1}</span>
-            <ArrowDownRight size={14} className="text-[#E8C9CE]/70 group-hover:text-white transition-transform shrink-0" />
+            <ArrowRight size={14} className="text-[#E8C9CE]/80 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
           </a>
           <Link
             href={residenceHref}
             className="group flex items-center justify-between lg:justify-start gap-2.5 hover:text-white transition-colors"
           >
             <span>{t.hero.badge2}</span>
-            <ArrowRight size={14} className="text-[#E8C9CE]/70 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
+            <ArrowRight size={14} className="text-[#E8C9CE]/80 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
           </Link>
           <Link
-            href="/calisma-izni-dosya-danismanligi"
+            href={workPermitHref}
             className="group flex items-center justify-between lg:justify-start gap-2.5 hover:text-white transition-colors"
           >
             <span>{t.hero.badge3}</span>
-            <ArrowRight size={14} className="text-[#E8C9CE]/70 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
+            <ArrowRight size={14} className="text-[#E8C9CE]/80 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
           </Link>
           <Link
-            href="/ogrenci-vizesi-danismanligi"
+            href={studentVisaHref}
             className="group flex items-center justify-between lg:justify-start gap-2.5 hover:text-white transition-colors"
           >
             <span>{t.hero.badge4}</span>
-            <ArrowRight size={14} className="text-[#E8C9CE]/70 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
+            <ArrowRight size={14} className="text-[#E8C9CE]/80 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
           </Link>
         </div>
       </div>

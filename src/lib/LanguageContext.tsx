@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useSyncExternalStore } from "react";
 import { content, Language } from "@/lib/i18n";
 
 type LanguageContextType = {
@@ -9,21 +9,45 @@ type LanguageContextType = {
   t: typeof content.tr;
 };
 
+const STORAGE_KEY = "nova_lang";
+const LANG_EVENT = "nova-lang-change";
+
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("tr");
+function subscribe(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handler = () => callback();
+  window.addEventListener("storage", handler);
+  window.addEventListener(LANG_EVENT, handler);
+  return () => {
+    window.removeEventListener("storage", handler);
+    window.removeEventListener(LANG_EVENT, handler);
+  };
+}
 
-  useEffect(() => {
-    const saved = localStorage.getItem("nova_lang") as Language | null;
-    if (saved && (saved === "tr" || saved === "en")) {
-      setLanguageState(saved);
-    }
-  }, []);
+function getSnapshot(): Language {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === "en" ? "en" : "tr";
+  } catch {
+    return "tr";
+  }
+}
+
+function getServerSnapshot(): Language {
+  return "tr";
+}
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const language = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem("nova_lang", lang);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+      window.dispatchEvent(new Event(LANG_EVENT));
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
   };
 
   const t = content[language];

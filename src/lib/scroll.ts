@@ -27,7 +27,5 @@ export function scrollToSection(e: React.MouseEvent<HTMLElement> | null, id: str
     }
 
     window.history.pushState(null, "", `/#${targetId}`);
-  } else if (!e) {
-    window.location.href = `/#${targetId}`;
   }
 }

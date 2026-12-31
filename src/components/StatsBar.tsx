@@ -17,6 +17,12 @@ export default function StatsBar() {
 
   const residenceHref =
     language === "en" ? "/en/antalya-residence-permit" : "/antalya-ikamet-izni-danismanligi";
+  const workPermitHref =
+    language === "en" ? "/en/turkey-work-permit-6735" : "/calisma-izni-dosya-danismanligi";
+  const studentVisaHref =
+    language === "en"
+      ? "/en/turkey-student-visa-private-universities"
+      : "/ogrenci-vizesi-danismanligi";
 
   return (
     <section
@@ -25,7 +31,6 @@ export default function StatsBar() {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left: Clear Two-Division Architecture */}
           <Reveal className="lg:col-span-6 space-y-6 sm:space-y-8">
             <div className="space-y-3">
               <h2 className="text-2xl sm:text-4xl font-semibold text-[#1A1315] leading-[1.15] tracking-[-0.025em]">
@@ -69,10 +74,10 @@ export default function StatsBar() {
                   <Link href={residenceHref} className="hover:underline">
                     {t.overview.track2Link1}
                   </Link>
-                  <Link href="/calisma-izni-dosya-danismanligi" className="hover:underline">
+                  <Link href={workPermitHref} className="hover:underline">
                     {language === "tr" ? "Çalışma İzni" : "Work Permit"}
                   </Link>
-                  <Link href="/ogrenci-vizesi-danismanligi" className="hover:underline">
+                  <Link href={studentVisaHref} className="hover:underline">
                     {t.overview.track2Link2}
                   </Link>
                 </div>
@@ -80,7 +85,6 @@ export default function StatsBar() {
             </div>
           </Reveal>
 
-          {/* Right: Dedicated Corporate Event & Operations Visual (No Duplicate Image) */}
           <Reveal delayMs={120} className="lg:col-span-6 space-y-2.5">
             <div className="relative aspect-[16/10] w-full rounded-md overflow-hidden bg-[#2B0409] ring-1 ring-[#5B0810]/15">
               <Image
@@ -91,7 +95,7 @@ export default function StatsBar() {
                 className="object-cover object-center"
               />
             </div>
-            <div className="flex items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-[#5B0810]/80 pt-0.5">
+            <div className="flex items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-[#5B0810]/85 pt-0.5">
               <span>{t.overview.photoCaptionLeft}</span>
               <span className="whitespace-nowrap shrink-0">{t.overview.photoCaptionRight}</span>
             </div>

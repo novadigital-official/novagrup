@@ -2,7 +2,7 @@ export const siteConfig = {
   domain: "www.novaorganizasyon7.com.tr",
   url: "https://www.novaorganizasyon7.com.tr",
   company: {
-    name: "NOVA GLOBAL",
+    name: "NOVA Global",
     legalName: "NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON VE DANIŞMANLIK LİMİTED ŞİRKETİ",
     city: "Antalya, Türkiye",
     address: "Antalya, Türkiye",

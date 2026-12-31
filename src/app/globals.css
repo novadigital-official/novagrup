@@ -99,7 +99,7 @@ h1, h2, h3 {
   will-change: transform;
 }
 
-/* Crisp Staggered Entrance for Hero & Filtered Cards */
+/* Crisp Staggered Entrance for Hero */
 @keyframes fadeSlideUp {
   0% {
     opacity: 0;
@@ -113,31 +113,6 @@ h1, h2, h3 {
 
 .animate-hero-in {
   animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-card-in {
-  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Continuous Tasteful Marquee Ribbon */
-@keyframes novaMarquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-nova-marquee {
-  display: flex;
-  width: max-content;
-  animation: novaMarquee 34s linear infinite;
-  will-change: transform;
-}
-
-.animate-nova-marquee:hover {
-  animation-play-state: paused;
 }
 
 /* Tactile Button Sheen Sweep */
@@ -160,49 +135,17 @@ h1, h2, h3 {
   transform: translateX(120%) skewX(-18deg);
 }
 
-/* Subtle WhatsApp Pulse Halo */
-@keyframes softPulseRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  70% {
-    transform: scale(1.42);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.42);
-    opacity: 0;
-  }
-}
-
-.animate-soft-pulse {
-  animation: softPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
 
   .animate-hero-drift,
-  .animate-hero-in,
-  .animate-card-in,
-  .animate-nova-marquee,
-  .animate-soft-pulse {
+  .animate-hero-in {
     animation: none !important;
   }
 
   .btn-sheen::after {
     display: none !important;
   }
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
