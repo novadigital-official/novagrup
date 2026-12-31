@@ -9,10 +9,10 @@ export default function Workflow() {
   return (
     <section
       id="is-akisi"
-      className="py-16 sm:py-24 lg:py-28 bg-ivory-editorial text-[#1A1315] border-b border-[#5B0810]/12 scroll-mt-16 sm:scroll-mt-20"
+      className="py-12 sm:py-16 lg:py-20 bg-ivory-editorial text-[#1A1315] border-b border-[#5B0810]/12 scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        <Reveal className="max-w-2xl mx-auto text-center space-y-2.5 mb-10 sm:mb-14">
+        <Reveal className="max-w-2xl mx-auto text-center space-y-2 mb-8 sm:mb-10">
           <h2 className="text-2xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.025em]">
             {t.workflow.title}
           </h2>

@@ -150,7 +150,7 @@ export default function ContactCTA() {
   return (
     <section
       id="iletisim"
-      className="py-16 sm:py-24 lg:py-28 bg-wine-deep text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
+      className="py-12 sm:py-16 lg:py-20 bg-wine-deep text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

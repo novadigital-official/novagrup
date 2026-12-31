@@ -22,7 +22,7 @@ export default function WhyUs() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       id="neden-nova"
-      className="spotlight-surface py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20 overflow-hidden"
+      className="spotlight-surface py-12 sm:py-16 lg:py-20 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20 overflow-hidden"
     >
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

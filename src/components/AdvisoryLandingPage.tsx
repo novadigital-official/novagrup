@@ -114,7 +114,7 @@ export default function AdvisoryLandingPage({
 
       <main>
         {/* 1. HERO: DEEP WINE BURGUNDY (BALANCED 2-COLUMN DESKTOP) */}
-        <section className="hero-mesh pt-24 pb-14 sm:pt-36 sm:pb-22 text-white border-b border-white/10">
+        <section className="hero-mesh pt-24 pb-11 sm:pt-32 sm:pb-16 text-white border-b border-white/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-5 sm:space-y-6">
             <nav aria-label="Breadcrumb" className="text-xs text-white/75 flex flex-wrap items-center gap-2">
               <Link href="/" className="hover:text-white transition-colors">
@@ -180,10 +180,10 @@ export default function AdvisoryLandingPage({
         </section>
 
         {/* 2. SCOPE + STATIC SSR FACT BLOCKS (AI & SEARCH EXTRACTABLE): WARM IVORY */}
-        <section className="py-16 sm:py-24 bg-ivory-editorial border-b border-[#5B0810]/12">
-          <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-14">
+        <section className="py-11 sm:py-16 bg-ivory-editorial border-b border-[#5B0810]/12">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-10">
             <div>
-              <div className="max-w-2xl space-y-3 mb-10">
+              <div className="max-w-2xl space-y-2.5 mb-7">
                 <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.03em]">
                   {scopeTitle}
                 </h2>
@@ -237,7 +237,7 @@ export default function AdvisoryLandingPage({
         </section>
 
         {/* 3. FOCUSED DOCUMENT CHECKLIST ON DEEP WINE BURGUNDY */}
-        <section className="py-16 sm:py-24 bg-wine-editorial border-b border-white/10">
+        <section className="py-11 sm:py-16 bg-wine-editorial border-b border-white/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <DocumentCheckWizard
               lang={lang}
@@ -249,9 +249,9 @@ export default function AdvisoryLandingPage({
         </section>
 
         {/* 4. PROCESS: WARM IVORY */}
-        <section className="py-16 sm:py-24 bg-ivory-editorial border-b border-[#5B0810]/12">
+        <section className="py-11 sm:py-16 bg-ivory-editorial border-b border-[#5B0810]/12">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
-            <div className="max-w-2xl space-y-2 mb-10">
+            <div className="max-w-2xl space-y-2 mb-7">
               <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1315] tracking-[-0.03em]">
                 {processTitle}
               </h2>
@@ -270,8 +270,8 @@ export default function AdvisoryLandingPage({
         </section>
 
         {/* 5. ACCORDION FAQ & DIRECT CTA: DEEP WINE BURGUNDY */}
-        <section className="py-16 sm:py-24 bg-wine-deep text-white border-b border-white/10">
-          <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-12">
+        <section className="py-11 sm:py-16 bg-wine-deep text-white border-b border-white/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-4 space-y-2">
                 <h2 className="text-3xl font-semibold text-white tracking-[-0.03em]">

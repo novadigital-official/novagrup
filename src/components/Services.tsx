@@ -108,10 +108,10 @@ export default function Services() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       id="hizmetler"
-      className="spotlight-surface py-16 sm:py-24 lg:py-28 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20 overflow-hidden"
+      className="spotlight-surface py-12 sm:py-16 lg:py-20 bg-wine-editorial text-white border-b border-white/10 scroll-mt-16 sm:scroll-mt-20 overflow-hidden"
     >
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6">
-        <Reveal className="max-w-2xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
+        <Reveal className="max-w-2xl mx-auto text-center space-y-3 mb-8 sm:mb-10">
           <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
             {t.services.title}
           </h2>

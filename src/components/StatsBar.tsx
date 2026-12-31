@@ -27,7 +27,7 @@ export default function StatsBar() {
   return (
     <section
       aria-label={language === "tr" ? "Hizmet birimleri" : "Service divisions"}
-      className="py-16 sm:py-24 lg:py-28 bg-ivory-editorial text-[#1A1315] border-b border-[#5B0810]/12"
+      className="py-12 sm:py-16 lg:py-20 bg-ivory-editorial text-[#1A1315] border-b border-[#5B0810]/12"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
