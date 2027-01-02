@@ -32,7 +32,11 @@ const baseJsonLd = {
       logo: "https://www.novaorganizasyon7.com.tr/images/nova-emblem-transparent.png",
       telephone: "+905070871789",
       email: "iknovaofis@gmail.com",
-      sameAs: ["https://instagram.com/novaofisss", "https://novadigital.com.tr"],
+      sameAs: [
+        "https://instagram.com/novaofisss",
+        "https://novadigital.com.tr",
+        "https://novadigital.com.tr/markalarimiz",
+      ],
       parentOrganization: {
         "@type": "Organization",
         "@id": "https://novadigital.com.tr/#organization",
@@ -57,7 +61,11 @@ const baseJsonLd = {
       email: "iknovaofis@gmail.com",
       priceRange: "₺₺",
       knowsLanguage: ["tr", "en", "ru"],
-      sameAs: ["https://instagram.com/novaofisss", "https://novadigital.com.tr"],
+      sameAs: [
+        "https://instagram.com/novaofisss",
+        "https://novadigital.com.tr",
+        "https://novadigital.com.tr/markalarimiz",
+      ],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -92,6 +100,7 @@ const baseJsonLd = {
       name: "NOVA Global",
       publisher: { "@id": "https://www.novaorganizasyon7.com.tr/#organization" },
       inLanguage: ["tr-TR", "en-US", "ru-RU"],
+      dateModified: "2027-01-02",
     },
   ],
 };
